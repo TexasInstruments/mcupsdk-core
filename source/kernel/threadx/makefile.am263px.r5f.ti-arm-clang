@@ -20,7 +20,7 @@ FILES_common := \
     DebugP_uartScanf.c \
     DebugP_memTraceLogWriter.c \
     DebugP_log.c \
-    TimerP.c \
+    TimerP_rti_priv.c \
     HwiP_armv7r_vim.c \
     MpuP_armv7r.c \
     CacheP_armv7r.c \
@@ -37,6 +37,7 @@ FILES_common := \
     HeapP_threadx.c \
     SemaphoreP_threadx.c \
     TaskP_threadx.c \
+    TimerP_rti_threadx.c \
     ClockP_threadx_r5.c \
     HwiP_armv7r_handlers_threadx.c \
     tx_block_allocate.c \

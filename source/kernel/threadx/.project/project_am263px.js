@@ -12,7 +12,7 @@ const files = {
         "DebugP_uartScanf.c",
         "DebugP_memTraceLogWriter.c",
         "DebugP_log.c",
-        "TimerP.c",
+        "TimerP_rti_priv.c",
         "HwiP_armv7r_vim.c",
         "MpuP_armv7r.c",
         "CacheP_armv7r.c",
@@ -30,6 +30,7 @@ const files = {
         "HeapP_threadx.c",
         "SemaphoreP_threadx.c",
         "TaskP_threadx.c",
+        "TimerP_rti_threadx.c",
         // DPL R5
         "ClockP_threadx_r5.c",
         "HwiP_armv7r_handlers_threadx.c",
