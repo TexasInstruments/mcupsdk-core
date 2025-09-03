@@ -112,6 +112,10 @@ function addOsIncludes(project, os, buildOption) {
             includes.push("${MCU_PLUS_SDK_PATH}/source/kernel/safertos/safeRTOS/kernel/include_api");
             includes.push("${MCU_PLUS_SDK_PATH}/source/kernel/safertos/safeRTOS/config");
             break;
+        case "threadx":
+            includes.push("${MCU_PLUS_SDK_PATH}/source/kernel/threadx/threadx_src/common/inc");
+            includes.push("${MCU_PLUS_SDK_PATH}/source/kernel/threadx/ports/TI_ARM_CLANG/ARM_CR5F/inc");
+            break;
         case "nortos":
         default: 
             break;

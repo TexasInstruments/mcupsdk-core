@@ -13,6 +13,7 @@ const component_file_list = [
     "source/middleware/.project/project.js",
     "source/kernel/nortos/.project/project.js",
     "source/kernel/freertos/.project/project.js",
+    "source/kernel/threadx/.project/project.js",
     "source/mathlib/.project/project.js",
     "source/networking/enet/.project/project_cpsw.js",
     "source/networking/enet/.project/project_cpsw_lwipif_freertos.js",
@@ -635,7 +636,7 @@ function getFlashAddr() {
 }
 
 function getOsList(cpu) {
-    return ["nortos", "freertos", "freertos_mpu"];
+    return ["nortos", "freertos", "freertos_mpu", "threadx"];    
 }
 
 module.exports = {

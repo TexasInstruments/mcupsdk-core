@@ -49,6 +49,7 @@ source/kernel/freertos/FreeRTOS-Kernel
 source/kernel/freertos/FreeRTOS-Kernel-smp
 source/kernel/freertos/FreeRTOS-POSIX
 source/kernel/safertos/safeRTOS
+source/kernel/threadx/threadx_src
 source/industrial_comms/ethercat_slave/beckhoff_stack/stack_sources/*.c
 source/industrial_comms/ethercat_slave/beckhoff_stack/stack_sources/*.h
 source/industrial_comms/ethercat_slave/beckhoff_stack/stack_sources/*.dll
