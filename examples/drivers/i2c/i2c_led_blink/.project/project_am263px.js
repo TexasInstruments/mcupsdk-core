@@ -40,6 +40,16 @@ const libdirs_freertos = {
     ],
 };
 
+const libdirs_threadx = {
+    common: [
+        "${MCU_PLUS_SDK_PATH}/source/kernel/threadx/lib",
+        "${MCU_PLUS_SDK_PATH}/source/drivers/lib",
+        "${MCU_PLUS_SDK_PATH}/source/board/lib",
+        "${MCU_PLUS_SDK_PATH}/source/board/pmic/lib",
+        "${MCU_PLUS_SDK_PATH}/source/board/pmic/lib",
+    ],
+};
+
 const includes_freertos_r5f = {
     common: [
         "${MCU_PLUS_SDK_PATH}/source/kernel/freertos/FreeRTOS-Kernel/include",
@@ -69,6 +79,15 @@ const libs_freertos_r5f = {
     ],
 };
 
+const libs_threadx_r5f = {
+    common: [
+        "threadx.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
+        "drivers.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
+        "board.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
+        "pmic_blackbird.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
+        "pmic_blackbird.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
+    ],
+};
 
 const lnkfiles = {
     common: [
@@ -111,11 +130,29 @@ const templates_freertos_r5f =
 ];
 
 
+const templates_threadx_r5f =
+[
+    {
+        input: ".project/templates/am263px/threadx/main_threadx.c.xdt",
+        output: "../main.c",
+        options: {
+            entryFunction: "i2c_led_blink_main",
+        },
+    },
+    {
+        input: ".project/templates/am263px/i2c/board_i2c.c.xdt",
+        output: "../board.c",
+    }
+];
+
+
 const buildOptionCombos = [
     { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am263px-cc", os: "nortos"},
     { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am263px-cc", os: "freertos"},
+    { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am263px-cc", os: "threadx"},
     { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am263px-lp", os: "nortos"},
     { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am263px-lp", os: "freertos"},
+    { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am263px-lp", os: "threadx"},
 ];
 
 function getComponentProperty() {
@@ -148,6 +185,12 @@ function getComponentBuildProperty(buildOption) {
             build_property.libdirs = libdirs_freertos;
             build_property.libs = libs_freertos_r5f;
             build_property.templates = templates_freertos_r5f;
+        }
+        else if(buildOption.os.match(/threadx*/) )
+        {
+            build_property.libdirs = libdirs_threadx;
+            build_property.libs = libs_threadx_r5f;
+            build_property.templates = templates_threadx_r5f;
         }
         else
         {
