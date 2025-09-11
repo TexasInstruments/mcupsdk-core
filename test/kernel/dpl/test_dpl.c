@@ -1546,7 +1546,7 @@ void test_main(void *args)
     RUN_TEST(test_clockConfig, 10782, NULL);
 
     /* tasks are not supported in nortos */
-    #if defined (OS_FREERTOS) || defined (OS_SAFERTOS)
+    #if defined (OS_FREERTOS) || defined (OS_SAFERTOS) || defined (OS_THREADX)
     RUN_TEST(test_task, 294, NULL);
     RUN_TEST(test_event, 805, NULL);
     #endif
@@ -1555,7 +1555,7 @@ void test_main(void *args)
     RUN_TEST(test_mailbox, 13390, NULL);
     #endif
 
-    #if (defined(__ARM_ARCH_7R__) || defined(__ARM7R__)) && defined(OS_FREERTOS)
+    #if (defined(__ARM_ARCH_7R__) || defined(__ARM7R__)) && (defined(OS_FREERTOS) || defined(OS_THREADX))
     /* nested ISR not supported for now */
     #elif defined(_TMS320C6X)
     /* nested ISR not supported in C66x */
