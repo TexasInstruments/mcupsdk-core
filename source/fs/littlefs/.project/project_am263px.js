@@ -33,6 +33,7 @@ const cflags = {
     ],
     release: [
         "-DLFS_NO_DEBUG",
+        "-O0",
     ],
 };
 

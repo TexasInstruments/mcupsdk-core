@@ -19,7 +19,7 @@ const filedirs = {
     ],
 };
 
-const libdirs = {
+const libdirs_nortos = {
     common: [
         "${MCU_PLUS_SDK_PATH}/source/kernel/nortos/lib",
         "${MCU_PLUS_SDK_PATH}/source/drivers/lib",
@@ -27,9 +27,26 @@ const libdirs = {
     ],
 };
 
-const libs_r5f = {
+
+const libdirs_threadx = {
+    common: [
+        "${MCU_PLUS_SDK_PATH}/source/kernel/threadx/lib",
+        "${MCU_PLUS_SDK_PATH}/source/drivers/lib",
+        "${MCU_PLUS_SDK_PATH}/source/board/lib",
+    ],
+};
+
+const libs_nortos_r5f = {
     common: [
         "nortos.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
+        "drivers.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
+        "board.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
+    ],
+};
+
+const libs_threadx_r5f = {
+    common: [
+        "threadx.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
         "drivers.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
         "board.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
     ],
@@ -56,9 +73,23 @@ const templates_nortos_r5f =
     }
 ];
 
+
+const templates_threadx_r5f =
+[
+    {
+        input: ".project/templates/am263px/threadx/main_threadx.c.xdt",
+        output: "../main.c",
+        options: {
+            entryFunction: "ospi_flash_diag_main",
+        },
+    }
+];
+
 const buildOptionCombos = [
     { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am263px-cc", os: "nortos"},
+    { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am263px-cc", os: "threadx"},
     { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am263px-lp", os: "nortos"},
+    { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am263px-lp", os: "threadx"},
 ];
 
 function getComponentProperty() {
@@ -78,14 +109,23 @@ function getComponentBuildProperty(buildOption) {
 
     build_property.files = files;
     build_property.filedirs = filedirs;
-    build_property.libdirs = libdirs;
     build_property.lnkfiles = lnkfiles;
     build_property.syscfgfile = syscfgfile;
     build_property.readmeDoxygenPageTag = readmeDoxygenPageTag;
 
     if(buildOption.cpu.match(/r5f*/)) {
-        build_property.libs = libs_r5f;
-        build_property.templates = templates_nortos_r5f;
+        if(buildOption.os.match(/threadx*/) )
+            {
+                build_property.libdirs = libdirs_threadx;
+                build_property.libs = libs_threadx_r5f;
+                build_property.templates = templates_threadx_r5f;
+            }
+            else
+            {
+                build_property.libdirs = libdirs_nortos;
+                build_property.libs = libs_nortos_r5f;
+                build_property.templates = templates_nortos_r5f;
+            }
     }
 
     return build_property;

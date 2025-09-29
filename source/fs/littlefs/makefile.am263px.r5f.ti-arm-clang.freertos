@@ -51,6 +51,7 @@ CFLAGS_common := \
 CFLAGS_release := \
     -Os \
     -DLFS_NO_DEBUG \
+    -O0 \
 
 CFLAGS_cpp_common := \
     -Wno-c99-designator \
