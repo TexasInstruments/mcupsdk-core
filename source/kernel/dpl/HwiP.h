@@ -55,7 +55,7 @@ extern "C" {
   // #define HWIP_FPU_CONTEXT_SAVE_RESTORE_ENABLE
   
   /* compile flag to enable or disable interrupt nesting */
-  #define HWIP_NESTED_INTERRUPTS_IRQ_ENABLE
+//   #define HWIP_NESTED_INTERRUPTS_IRQ_ENABLE
   
   #if defined (OS_NORTOS)
   
