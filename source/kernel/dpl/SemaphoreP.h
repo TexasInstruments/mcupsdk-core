@@ -91,7 +91,7 @@
 typedef struct SemaphoreP_Object_ {
     TX_SEMAPHORE semObj;
     TX_MUTEX mutexObj;
-    uint32_t isRecursiveMutex;
+    uint32_t maxCount;
     uint32_t isMutex;
     uint32_t isCounting;
 } SemaphoreP_Object;

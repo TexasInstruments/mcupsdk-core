@@ -83,7 +83,6 @@ const libs_threadx_r5f = {
         "threadx.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
         "drivers.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
         "board.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
-        "littlefs.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
     ],
 };
 

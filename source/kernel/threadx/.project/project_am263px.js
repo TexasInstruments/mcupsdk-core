@@ -25,12 +25,12 @@ const files = {
         // DPL common
         "ClockP_threadx.c",
         "DebugP_shmLogReader_threadx.c",
-        "DebugP_threadx.c",
+        "DebugP_freertos.c",
         "EventP_threadx.c",
         "HeapP_threadx.c",
         "SemaphoreP_threadx.c",
         "TaskP_threadx.c",
-        "TimerP_rti_threadx.c",
+        "TimerP_rti_nortos.c",
         // DPL R5
         "ClockP_threadx_r5.c",
         "HwiP_armv7r_handlers_threadx.c",
@@ -263,6 +263,8 @@ const filedirs = {
         "${MCU_PLUS_SDK_PATH}/source/kernel/threadx/ports/TI_ARM_CLANG/ARM_CR5F/src",
         "${MCU_PLUS_SDK_PATH}/source/kernel/threadx/dpl/common",
         "${MCU_PLUS_SDK_PATH}/source/kernel/threadx/dpl/r5",
+        "${MCU_PLUS_SDK_PATH}/source/kernel/freertos/dpl/common",
+        "${MCU_PLUS_SDK_PATH}/source/kernel/freertos/dpl/r5",
     ],
 };
 

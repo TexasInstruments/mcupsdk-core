@@ -46,11 +46,11 @@
  * Alignment of stack is not strictly needed for R5F but debug is easier if stack is nicely
  * aligned.
  *
- * Task priority, 0 is lowest priority, TX_MAX_PRIORITIES-1 is highest
+ * Task priority, 0 is highest priority, TX_MAX_PRIORITIES-1 is lowest
  * For this example any valid task priority can be set.
  *
  * See tx_port.h for TX_MAX_PRIORITIES.
- * tx_port.h can be found under eclipse_threadx/threadx/threadx_src/ports_module/${cpu}/${toolchain}/inc
+ * tx_port.h can be found under source/kernel/threadx/ports/TI_ARM_CLANG/ARM_CR5F/inc/tx_port.h
  *
  */
 

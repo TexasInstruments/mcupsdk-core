@@ -76,7 +76,6 @@
                 -lthreadx.am263px.r5f.ti-arm-clang.debug.lib
                 -ldrivers.am263px.r5f.ti-arm-clang.threadx.debug.lib
                 -lboard.am263px.r5f.ti-arm-clang.threadx.debug.lib
-                -llittlefs.am263px.r5f.ti-arm-clang.threadx.debug.lib
                 -llibc.a
                 -llibsysbm.a
             "
@@ -89,7 +88,6 @@
                 -lthreadx.am263px.r5f.ti-arm-clang.release.lib
                 -ldrivers.am263px.r5f.ti-arm-clang.threadx.release.lib
                 -lboard.am263px.r5f.ti-arm-clang.threadx.release.lib
-                -llittlefs.am263px.r5f.ti-arm-clang.threadx.release.lib
                 -llibc.a
                 -llibsysbm.a
             "

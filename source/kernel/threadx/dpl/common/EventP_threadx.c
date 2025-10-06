@@ -70,12 +70,13 @@ int32_t EventP_waitBits(EventP_Object  *pEvent,
     UINT            get_option;
     ULONG           actual_flags_ptr;
 
-    if((pEvent == NULL) || (clearOnExit > 2U) || (waitForAll > 2U) || (eventBits == NULL))
+    if((pEvent == NULL) || (clearOnExit >= 2U) || (waitForAll >= 2U) || (eventBits == NULL))
     {
         status = SystemP_FAILURE;
     }
     else
     {
+        *eventBits = 0U;
 
         if(waitForAll == 1U) {
             if(clearOnExit == 1U) {
@@ -97,16 +98,14 @@ int32_t EventP_waitBits(EventP_Object  *pEvent,
 
         tx_ret = tx_event_flags_get(&pEvent->eventObj, bitsToWaitFor, get_option, &actual_flags_ptr, timeToWaitInTicks);
 
-        if(eventBits != NULL) {
-            *eventBits = actual_flags_ptr;
-        }
 
-        if(tx_ret != TX_SUCCESS) {
-            status = SystemP_FAILURE;
+        if(tx_ret == TX_SUCCESS) {
+            *eventBits = (uint32_t)actual_flags_ptr;
+            status = SystemP_SUCCESS;
         }
         else
         {
-            status = SystemP_SUCCESS;
+            status = SystemP_FAILURE;
         }
 
     }
@@ -174,13 +173,15 @@ int32_t EventP_getBits(EventP_Object *pEvent, uint32_t *eventBits)
     }
     else
     {
+        *eventBits = 0U;
+
         tx_ret = tx_event_flags_info_get(&pEvent->eventObj, NULL, &flags, NULL, NULL, NULL);
         if(tx_ret != TX_SUCCESS) {
             status = SystemP_FAILURE;
         }
         else
         {
-            *eventBits = flags;
+            *eventBits = (uint32_t)flags;
             status = SystemP_SUCCESS;
         }
     }

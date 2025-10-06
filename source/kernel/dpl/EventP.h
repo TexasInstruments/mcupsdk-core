@@ -80,7 +80,7 @@ typedef struct EventP_Object_
     TX_EVENT_FLAGS_GROUP eventObj;
 } EventP_Object;
 #else 
-#error "Define OS_NORTOS, OS_FREERTOS or OS_SAFERTOS"
+#error "Define OS_NORTOS, OS_FREERTOS or OS_SAFERTOS or OS_THREADX"
 #endif
 /**
  * \brief Create an Event object

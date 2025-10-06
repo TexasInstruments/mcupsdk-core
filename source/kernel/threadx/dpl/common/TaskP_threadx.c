@@ -38,7 +38,7 @@ void vApplicationLoadHook(void);
 
 #define TaskP_LOAD_CPU_LOAD_SCALE   (10000U)
 #define TaskP_REGISTRY_MAX_ENTRIES  (32u)
-#define TaskP_STACK_SIZE_MIN        (128U)
+#define TaskP_STACK_SIZE_MIN        (TX_MINIMUM_STACK)
 
 
 typedef struct {
@@ -132,7 +132,7 @@ static uint32_t TaskP_calcCpuLoad(uint64_t taskTime, uint64_t totalTime)
     return cpuLoad;
 }
 
-static VOID task_wrapper(ULONG args)
+static VOID TaskP_wrapper(ULONG args)
 {
     TaskP_Object *task;
 
@@ -162,9 +162,9 @@ int32_t TaskP_construct(TaskP_Object *taskObj, const TaskP_Params *params)
     DebugP_assert(taskObj != NULL);
 
     DebugP_assert(params->stackSize >= TaskP_STACK_SIZE_MIN);
-    DebugP_assert( (params->stackSize & (sizeof(4u) - 1U)) == 0U); // TODO - Improve.
+    DebugP_assert( (params->stackSize & (8U - 1U)) == 0U);  // Check for 8 byte alignment
     DebugP_assert(params->stack != NULL);
-    DebugP_assert( ((uintptr_t)params->stack & (sizeof(4u) - 1U)) == 0U); // TODO - Improve.
+    DebugP_assert( ((uintptr_t)params->stack & (8U - 1U)) == 0U); // Check for 8 byte alignment
 
     DebugP_assert(params->taskMain != NULL );
 
@@ -181,14 +181,14 @@ int32_t TaskP_construct(TaskP_Object *taskObj, const TaskP_Params *params)
 
     tx_ret = tx_thread_create(&taskObj->taskObj,
                               (CHAR *)params->name,
-                              task_wrapper,
+                              TaskP_wrapper,
                               (ULONG)taskObj,
                               params->stack,
                               params->stackSize,
                               priority,
                               priority,
-                              0u,
-                              TX_TRUE);
+                              TX_NO_TIME_SLICE,
+                              TX_AUTO_START);
 
     if(tx_ret != TX_SUCCESS)
     {
@@ -200,13 +200,10 @@ int32_t TaskP_construct(TaskP_Object *taskObj, const TaskP_Params *params)
 
 void TaskP_destruct(TaskP_Object *taskObj)
 {
-
     if(taskObj != NULL)
     {
         tx_thread_delete(&taskObj->taskObj);
-    }
-    if(taskObj != NULL)
-    {
+
         TaskP_removeFromRegistry(taskObj);
     }
 }
@@ -223,6 +220,7 @@ void TaskP_yield(void)
 
 void TaskP_exit(void)
 {
-
+    TX_THREAD *thread = tx_thread_identify();
+    tx_thread_delete(thread);
 }
 

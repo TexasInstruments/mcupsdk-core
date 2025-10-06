@@ -33,7 +33,7 @@ const cflags = {
     ],
     release: [
         "-DLFS_NO_DEBUG",
-        "-O0",
+        "-O0",          // Optimization is disabled as little fs not working with optimization enabled in threadx. To be fixed later.
     ],
 };
 

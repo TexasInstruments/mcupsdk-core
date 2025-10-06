@@ -47,9 +47,9 @@ int32_t SemaphoreP_constructBinary(SemaphoreP_Object *pSemaphore, uint32_t initC
 
     if (SystemP_SUCCESS == status)
     {
-        pSemaphore->isRecursiveMutex = 0;
         pSemaphore->isMutex = 0;
-        pSemaphore->isCounting = 1;
+        pSemaphore->isCounting = 0;
+        pSemaphore->maxCount = 1;
 
         tx_ret = tx_semaphore_create(&pSemaphore->semObj, "Binary Sem (DPL)", initCount);
         if(tx_ret != TX_SUCCESS) {
@@ -76,9 +76,9 @@ int32_t SemaphoreP_constructCounting(SemaphoreP_Object *pSemaphore, uint32_t ini
 
     if(status == SystemP_SUCCESS)
     {
-        pSemaphore->isRecursiveMutex = 0;
         pSemaphore->isMutex = 0;
-        pSemaphore->isCounting = 0;
+        pSemaphore->isCounting = 1;
+        pSemaphore->maxCount = maxCount;
 
         tx_ret = tx_semaphore_create(&pSemaphore->semObj, "Counting Sem (DPL)", initCount);
         if(tx_ret != TX_SUCCESS) {
@@ -105,9 +105,9 @@ int32_t SemaphoreP_constructMutex(SemaphoreP_Object *pSemaphore)
 
     if(status == SystemP_SUCCESS)
     {
-        pSemaphore->isRecursiveMutex = 1;
         pSemaphore->isMutex = 1;
         pSemaphore->isCounting = 0;
+        pSemaphore->maxCount = 1;
 
         tx_ret = tx_mutex_create(&pSemaphore->mutexObj, "Mutex (DPL)", TX_TRUE);
         if(tx_ret != TX_SUCCESS) {
@@ -177,9 +177,10 @@ void SemaphoreP_post(SemaphoreP_Object *pSemaphore)
     {
         tx_ret = tx_mutex_put(&pSemaphore->mutexObj);
     }
-    else
+    else if(SemaphoreP_getCount(pSemaphore) < (int32_t)pSemaphore->maxCount)
     {
-        if(pSemaphore->isCounting == 1U)
+        /* Semaphore count is below max, proceed to post */
+        if(pSemaphore->isCounting == 0U)
         {
             tx_ret = tx_semaphore_ceiling_put(&pSemaphore->semObj, 1U);
         }
@@ -187,6 +188,11 @@ void SemaphoreP_post(SemaphoreP_Object *pSemaphore)
         {
             tx_ret = tx_semaphore_put(&pSemaphore->semObj);
         }
+    }
+    else
+    {
+        /* Semaphore count is already at max, do not post */
+        tx_ret = TX_SEMAPHORE_ERROR;
     }
 
     (void)tx_ret; // Can't return an error.
@@ -198,19 +204,23 @@ void SemaphoreP_post(SemaphoreP_Object *pSemaphore)
 int32_t SemaphoreP_getCount(SemaphoreP_Object *pSemaphore)
 {
     ULONG current_value;
-    uint32_t count;
+    int32_t count = 0;
+    UINT tx_ret;
 
     if(pSemaphore->isMutex == 1U)
     {
-        (void)tx_mutex_info_get(&pSemaphore->mutexObj, NULL, &current_value, NULL, NULL, NULL, NULL);
+        tx_ret = tx_mutex_info_get(&pSemaphore->mutexObj, NULL, &current_value, NULL, NULL, NULL, NULL);
     }
     else
     {
-        (void)tx_semaphore_info_get(&pSemaphore->semObj, NULL, &current_value, NULL, NULL, NULL);
+        tx_ret = tx_semaphore_info_get(&pSemaphore->semObj, NULL, &current_value, NULL, NULL, NULL);
     }
 
-    count = current_value;
+    if(tx_ret == TX_SUCCESS)
+    {
+        count = (int32_t)current_value;
+    }
 
-    return (int32_t)count;
+    return count;
 }
 

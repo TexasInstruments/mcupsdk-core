@@ -142,7 +142,7 @@ typedef struct TaskP_Object_ {
 
 #else 
 
-#error "Define OS_FREERTOS or OS_FREERTOS_SMP or OS_FREERTOS_MPU or OS_SAFERTOS or OS_NORTOS"
+#error "Define OS_FREERTOS or OS_FREERTOS_SMP or OS_FREERTOS_MPU or OS_SAFERTOS or OS_NORTOS or OS_THREADX"
 
 #endif
 

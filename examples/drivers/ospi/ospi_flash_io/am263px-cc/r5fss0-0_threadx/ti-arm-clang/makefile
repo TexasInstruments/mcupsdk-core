@@ -106,7 +106,6 @@ LIBS_common = \
 	-lthreadx.am263px.r5f.ti-arm-clang.${ConfigName}.lib \
 	-ldrivers.am263px.r5f.ti-arm-clang.threadx.${ConfigName}.lib \
 	-lboard.am263px.r5f.ti-arm-clang.threadx.${ConfigName}.lib \
-	-llittlefs.am263px.r5f.ti-arm-clang.threadx.${ConfigName}.lib \
 	-llibc.a \
 	-llibsysbm.a \
 
@@ -121,7 +120,6 @@ LIBS_NAME = \
 	threadx.am263px.r5f.ti-arm-clang.${ConfigName}.lib \
 	drivers.am263px.r5f.ti-arm-clang.threadx.${ConfigName}.lib \
 	board.am263px.r5f.ti-arm-clang.threadx.${ConfigName}.lib \
-	littlefs.am263px.r5f.ti-arm-clang.threadx.${ConfigName}.lib \
 	libc.a \
 	libsysbm.a \
 

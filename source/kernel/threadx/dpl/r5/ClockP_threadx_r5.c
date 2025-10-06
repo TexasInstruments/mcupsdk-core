@@ -33,6 +33,8 @@
 #include <kernel/threadx/dpl/common/ClockP_threadx_priv.h>
 #include <kernel/dpl/TimerP.h>
 
+#define MS_TO_TICKS(timeInMs) ((uint32_t) ((timeInMs * TX_TIMER_TICKS_PER_SECOND) / 1000))
+
 void ClockP_timerClearOverflowInt(uint32_t timerBaseAddr)
 {
     TimerP_clearOverflowInt(timerBaseAddr);
@@ -58,6 +60,17 @@ void ClockP_init(void)
     gClockCtrl.ticks = 0;
     gClockCtrl.usecPerTick = gClockConfig.usecPerTick;
     gClockCtrl.timerBaseAddr = gClockConfig.timerBaseAddr;
+
+    /* Check if tick period set in Threadx config matches the value that is passed to this function
+     * A mismatch will affect when calculating delays
+     */
+    if( MS_TO_TICKS (TIME_IN_MILLI_SECONDS ) != ClockP_usecToTicks( TIME_IN_MICRO_SECONDS ) )
+    {
+        DebugP_logWarn("Threadx TX_TIMER_TICKS_PER_SECOND (%d), does not match ClockP tick rate Hz (%d)\r\n",
+            TX_TIMER_TICKS_PER_SECOND,
+            TIME_IN_MICRO_SECONDS / (gClockConfig.usecPerTick)
+            );
+    }
 
     /* setup timer but dont start it */
     TimerP_Params_init(&timerParams);

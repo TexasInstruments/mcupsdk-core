@@ -58,13 +58,17 @@ static inline  void Hwip_restore_fpu_context(void)
     __asm__ __volatile__ ( "VMSR  FPSCR, R0"  "\n\t": : : "memory");
 }
 
-void __attribute__((section(".text.hwi"))) HwiP_irq_handler_c(void);
-void __attribute__((interrupt("UNDEF"), section(".text.hwi"))) HwiP_reserved_handler(void);
-void __attribute__((interrupt("UNDEF"), section(".text.hwi"))) HwiP_undefined_handler(void);
-void __attribute__((interrupt("ABORT"), section(".text.hwi"))) HwiP_prefetch_abort_handler(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+/* Following handlers are set directly in vector table, hence use interrupt attribute */
+void TEXT_HWI __attribute__((interrupt("UNDEF"))) HwiP_reserved_handler(void);
+void TEXT_HWI __attribute__((interrupt("FIQ"))) HwiP_fiq_handler(void);
+
+/** Following handlers starts in assembly and switch to C implementation. 
+ * Hence DON'T use interrupt attribute. Else it will result in re-entry */ 
+void TEXT_HWI HwiP_irq_handler_c(void);
 void TEXT_HWI HwiP_undefined_handler_c(volatile uint32_t LR);
 void TEXT_HWI HwiP_prefetch_abort_handler_c(volatile uint32_t LR);
 void TEXT_HWI HwiP_data_abort_handler_c(volatile uint32_t LR);
@@ -88,7 +92,7 @@ volatile uint32_t GET_SPSR(void);
 #endif
 
 #ifdef INTR_PROF
-void __attribute__((section(".text.hwi"))) HwiP_irq_profile_c(uint32_t intNum)
+void TEXT_HWI HwiP_irq_profile_c(uint32_t intNum)
 {
     uint32_t idx = 0, exists = 1;
 
@@ -128,7 +132,7 @@ void __attribute__((section(".text.hwi"))) HwiP_irq_profile_c(uint32_t intNum)
  * After exiting this function it does some more assembly including
  * doing task switch if requested.
  */
-void __attribute__((section(".text.hwi"))) HwiP_irq_handler_c(void)
+void TEXT_HWI HwiP_irq_handler_c(void)
 {
     int32_t status;
     uint32_t intNum, priority;
@@ -143,9 +147,9 @@ void __attribute__((section(".text.hwi"))) HwiP_irq_handler_c(void)
     status = HwiP_getIRQ(&intNum, &priority);
     if(status==SystemP_SUCCESS)
     {
-        /* Store the current active interrupt priority in software,
-        *  This is required for usecases like `vPortValidateInterruptPriority`.
+        /* Store the current active interrupt priority in software for any later use.
          * `oldPriority` will be used to restore upon exiting from this handler. */
+        
         uint32_t oldPriority = HwiP_updateActivePrioritySW(priority);
         #ifdef INTR_PROF
         if(gHwiCtrlProf.profileIntr == 1)
@@ -260,7 +264,7 @@ void TEXT_HWI __attribute__((interrupt("FIQ"))) HwiP_fiq_handler(void)
     #endif
 }
 
-void __attribute__((interrupt("UNDEF"), section(".text.hwi"))) HwiP_reserved_handler(void)
+void TEXT_HWI __attribute__((interrupt("UNDEF"))) HwiP_reserved_handler(void)
 {
     volatile uint32_t loop = 1;
     while(loop != 0U) { ; }
@@ -268,7 +272,7 @@ void __attribute__((interrupt("UNDEF"), section(".text.hwi"))) HwiP_reserved_han
 }
 
 /* Undefined handler starts execution in HwiP_undefined_handler, defined in
- * HwiP_armv7r_handlers_freertos_asm.S
+ * HwiP_armv7r_handlers_threadx_asm.S
  * After some initial assembly logic it then branches to this function.
  * After exiting this function it does some more assembly before exiting
  */
@@ -289,7 +293,7 @@ void TEXT_HWI HwiP_undefined_handler_c(volatile uint32_t LR)
 }
 
 /* Prefetch abort handler starts execution in HwiP_prefetch_abort_handler, defined in
- * HwiP_armv7r_handlers_freertos_asm.S
+ * HwiP_armv7r_handlers_threadx_asm.S
  * After some initial assembly logic it then branches to this function.
  * After exiting this function it does some more assembly before exiting
  */
@@ -346,7 +350,7 @@ void TEXT_HWI HwiP_prefetch_abort_handler_c(volatile uint32_t LR)
 }
 
 /* Data abort handler starts execution in HwiP_data_abort_handler, defined in
- * HwiP_armv7r_handlers_freertos_asm.S
+ * HwiP_armv7r_handlers_threadx_asm.S
  * After some initial assembly logic it then branches to this function.
  * After exiting this function it does some more assembly before exiting
  */

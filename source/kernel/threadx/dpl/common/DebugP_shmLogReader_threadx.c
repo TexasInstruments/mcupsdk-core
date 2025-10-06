@@ -34,8 +34,8 @@
 #include "tx_api.h"
 
 #define DEBUG_SHM_LOG_READER_TASK_PRI  ((unsigned)TX_MAX_PRIORITIES - 1u) /* lowest priority */
-#define DEBUG_SHM_LOG_READER_TASK_STACK_SIZE (4U*1024U/sizeof(uint32_t))
-static uint32_t  gDebugShmLogReaderTaskStack[DEBUG_SHM_LOG_READER_TASK_STACK_SIZE] __attribute__((aligned(32)));
+#define DEBUG_SHM_LOG_READER_TASK_STACK_SIZE_BYTES (4U*1024U)
+static uint32_t  gDebugShmLogReaderTaskStack[DEBUG_SHM_LOG_READER_TASK_STACK_SIZE_BYTES] __attribute__((aligned(32)));
 static TX_THREAD gDebugShmLogReaderTaskObj;
 
 void DebugP_shmLogReaderTaskCreate(void);
@@ -53,11 +53,11 @@ void DebugP_shmLogReaderTaskCreate(void)
                               DebugP_shmLogReaderTaskMain_Wrapper,
                               0u,
                               gDebugShmLogReaderTaskStack,
-                              DEBUG_SHM_LOG_READER_TASK_STACK_SIZE,
+                              DEBUG_SHM_LOG_READER_TASK_STACK_SIZE_BYTES,
                               DEBUG_SHM_LOG_READER_TASK_PRI,
                               DEBUG_SHM_LOG_READER_TASK_PRI,
-                              0u,
-                              TX_TRUE);
+                              TX_NO_TIME_SLICE,
+                              TX_AUTO_START);
 
     DebugP_assertNoLog(tx_ret == TX_SUCCESS);
 }

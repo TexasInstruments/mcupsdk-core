@@ -80,7 +80,7 @@ HwiP_data_abort_handler:
 /* HwiP_irq_handler(), calls the C IRQ handling function. */
 .global HwiP_irq_handler
 .global __tx_irq_processing_return
-.global _tx_thread_context_restore
+.global _tx_thread_context_save
 .global _tx_thread_context_restore
 .global HwiP_irq_handler_c
 
