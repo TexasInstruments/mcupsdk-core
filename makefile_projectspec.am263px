@@ -699,6 +699,8 @@ BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += tmu_cores_support_am263px-cc_system
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += tmu_cores_support_am263px-lp_system_nortos_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += empty_am263px-cc_system_freertos_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += empty_am263px-lp_system_freertos_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += empty_am263px-cc_system_threadx_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += empty_am263px-lp_system_threadx_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += empty_am263px-cc_system_nortos_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += empty_am263px-lp_system_nortos_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += wfi_standby_demo_am263px-cc_system_nortos_build
@@ -2854,6 +2856,12 @@ all-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_PRIVATE_ALL)
  empty_am263px-lp_system_freertos_build:
 	$(MAKE) -C examples/empty/am263px-lp/system_freertos -f makefile_projectspec all
 
+ empty_am263px-cc_system_threadx_build:
+	$(MAKE) -C examples/empty/am263px-cc/system_threadx -f makefile_projectspec all
+
+ empty_am263px-lp_system_threadx_build:
+	$(MAKE) -C examples/empty/am263px-lp/system_threadx -f makefile_projectspec all
+
  empty_am263px-cc_system_nortos_build:
 	$(MAKE) -C examples/empty/am263px-cc/system_nortos -f makefile_projectspec all
 
@@ -3568,6 +3576,8 @@ BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += tmu_cores_support_am263px-cc_system
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += tmu_cores_support_am263px-lp_system_nortos_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += empty_am263px-cc_system_freertos_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += empty_am263px-lp_system_freertos_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += empty_am263px-cc_system_threadx_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += empty_am263px-lp_system_threadx_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += empty_am263px-cc_system_nortos_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += empty_am263px-lp_system_nortos_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += wfi_standby_demo_am263px-cc_system_nortos_clean
@@ -5723,6 +5733,12 @@ clean-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_PRIVATE_ALL)
  empty_am263px-lp_system_freertos_clean:
 	$(MAKE) -C examples/empty/am263px-lp/system_freertos -f makefile_projectspec clean
 
+ empty_am263px-cc_system_threadx_clean:
+	$(MAKE) -C examples/empty/am263px-cc/system_threadx -f makefile_projectspec clean
+
+ empty_am263px-lp_system_threadx_clean:
+	$(MAKE) -C examples/empty/am263px-lp/system_threadx -f makefile_projectspec clean
+
  empty_am263px-cc_system_nortos_clean:
 	$(MAKE) -C examples/empty/am263px-cc/system_nortos -f makefile_projectspec clean
 
@@ -6437,6 +6453,8 @@ BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += tmu_cores_support_am263px-cc_syste
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += tmu_cores_support_am263px-lp_system_nortos_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += empty_am263px-cc_system_freertos_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += empty_am263px-lp_system_freertos_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += empty_am263px-cc_system_threadx_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += empty_am263px-lp_system_threadx_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += empty_am263px-cc_system_nortos_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += empty_am263px-lp_system_nortos_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += wfi_standby_demo_am263px-cc_system_nortos_export
@@ -8592,6 +8610,12 @@ export-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_PRIVATE_ALL)
  empty_am263px-lp_system_freertos_export:
 	$(MAKE) -C examples/empty/am263px-lp/system_freertos -f makefile_projectspec export
 
+ empty_am263px-cc_system_threadx_export:
+	$(MAKE) -C examples/empty/am263px-cc/system_threadx -f makefile_projectspec export
+
+ empty_am263px-lp_system_threadx_export:
+	$(MAKE) -C examples/empty/am263px-lp/system_threadx -f makefile_projectspec export
+
  empty_am263px-cc_system_nortos_export:
 	$(MAKE) -C examples/empty/am263px-cc/system_nortos -f makefile_projectspec export
 
@@ -9337,6 +9361,8 @@ help:
 	@echo  $(MAKE) -s -C examples/drivers/tmu/tmu_cores_support/am263px-lp/system_nortos -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/empty/am263px-cc/system_freertos -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/empty/am263px-lp/system_freertos -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/empty/am263px-cc/system_threadx -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/empty/am263px-lp/system_threadx -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/empty/am263px-cc/system_nortos -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/empty/am263px-lp/system_nortos -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/kernel/nortos/wfi_standby_demo/am263px-cc/system_nortos -f makefile_projectspec [export all clean]

@@ -57,9 +57,6 @@ void threadx_main(ULONG arg)
 
 int main(void)
 {
-    /* init SOC specific modules */
-    System_init();
-    Board_init();
 
     /* Enter the ThreadX kernel.  */
     tx_kernel_enter();
@@ -68,6 +65,10 @@ int main(void)
 void tx_application_define(void *first_unused_memory)
 {
     UINT status;
+    
+    /* init SOC specific modules */
+    System_init();
+    Board_init();
 
     status = tx_thread_create(&main_thread,           /* Pointer to the main thread object. */ 
                               "main_thread",          /* Name of the task for debugging purposes. */
