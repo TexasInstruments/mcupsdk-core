@@ -161,7 +161,7 @@ __tx_thread_schedule_loop:
 @    /* Determine if an interrupt frame or a synchronous task suspension frame
 @   is present.  */
 @
-    LDMIA   sp!, {r4}                           @ Pickup the stack type and saved CPSR
+    LDMIA   sp!, {r4}                           @ Pickup the stack type
     CMP     r4, #0                              @ Check for synchronous context switch
     BEQ     _tx_solicited_return
 #if !defined(__SOFT_FP__) && defined(__ARM_FP)

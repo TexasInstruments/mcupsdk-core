@@ -39,7 +39,7 @@
 
 #define MAIN_TASK_PRI  (1)
 
-#define MAIN_TASK_STACK_SIZE (8192U)
+#define MAIN_TASK_STACK_SIZE (16384U)
 
 uint8_t main_thread_stack[MAIN_TASK_STACK_SIZE] __attribute__((aligned(32)));
 

@@ -143,10 +143,10 @@ _tx_thread_stack_build:
     LDR     r2, [r0, #16]                   @ Pickup end of stack area
     BIC     r2, r2, #7                      @ Ensure 8-byte alignment
 #if !defined(__SOFT_FP__) && defined(__ARM_FP)
-    SUB     r2, r2, #204                    @ Allocate space for the stack frame
+    SUB     r2, r2, #208                    @ Allocate space for the stack frame
 #define FP_OFF 132
 #else
-    SUB     r2, r2, #72                     @ Allocate space for the stack frame
+    SUB     r2, r2, #76                     @ Allocate space for the stack frame
 #define FP_OFF 0
 #endif // #if !defined(__SOFT_FP__) && defined(__ARM_FP)
 @
