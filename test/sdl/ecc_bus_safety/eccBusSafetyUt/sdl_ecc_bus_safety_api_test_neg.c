@@ -435,7 +435,7 @@ SDL_ECC_BUS_SAFETY_staticRegs regs;
 
     if (testStatus == SDL_APP_TEST_PASS)
     {
-        if (SDL_ECC_BUS_SAFETY_MSS_secErrorClear(SDL_ECC_BUS_SAFETY_DAP+20U) != SDL_EBADARGS)
+        if (SDL_ECC_BUS_SAFETY_MSS_secErrorClear(SDL_ECC_BUS_SAFETY_DAP+SDL_ECC_BUS_SAFETY_INVALID) != SDL_EBADARGS)
         {
             testStatus = SDL_APP_TEST_FAILED;
         }
@@ -447,7 +447,7 @@ SDL_ECC_BUS_SAFETY_staticRegs regs;
     }
     if (testStatus == SDL_APP_TEST_PASS)
     {
-        if (SDL_ECC_BUS_SAFETY_MSS_getSecErrorStatus(SDL_ECC_BUS_SAFETY_DAP+20U, &status) != SDL_EBADARGS)
+        if (SDL_ECC_BUS_SAFETY_MSS_getSecErrorStatus(SDL_ECC_BUS_SAFETY_DAP+SDL_ECC_BUS_SAFETY_INVALID, &status) != SDL_EBADARGS)
         {
             testStatus = SDL_APP_TEST_FAILED;
         }
@@ -471,7 +471,7 @@ SDL_ECC_BUS_SAFETY_staticRegs regs;
     }
     if (testStatus == SDL_APP_TEST_PASS)
     {
-        if (SDL_ECC_BUS_SAFETY_MSS_dedErrorClear(SDL_ECC_BUS_SAFETY_DAP+20U) != SDL_EBADARGS)
+        if (SDL_ECC_BUS_SAFETY_MSS_dedErrorClear(SDL_ECC_BUS_SAFETY_DAP+SDL_ECC_BUS_SAFETY_INVALID) != SDL_EBADARGS)
         {
             testStatus = SDL_APP_TEST_FAILED;
         }
@@ -483,7 +483,7 @@ SDL_ECC_BUS_SAFETY_staticRegs regs;
     }
     if (testStatus == SDL_APP_TEST_PASS)
     {
-        if (SDL_ECC_BUS_SAFETY_MSS_getDedErrorStatus(SDL_ECC_BUS_SAFETY_DAP+20U, &status) != SDL_EBADARGS)
+        if (SDL_ECC_BUS_SAFETY_MSS_getDedErrorStatus(SDL_ECC_BUS_SAFETY_DAP+SDL_ECC_BUS_SAFETY_INVALID, &status) != SDL_EBADARGS)
         {
             testStatus = SDL_APP_TEST_FAILED;
         }
@@ -507,7 +507,7 @@ SDL_ECC_BUS_SAFETY_staticRegs regs;
     }
     if (testStatus == SDL_APP_TEST_PASS)
     {
-        if (SDL_ECC_BUS_SAFETY_MSS_redErrorClear(SDL_ECC_BUS_SAFETY_DAP+20U) != SDL_EBADARGS)
+        if (SDL_ECC_BUS_SAFETY_MSS_redErrorClear(SDL_ECC_BUS_SAFETY_DAP+SDL_ECC_BUS_SAFETY_INVALID) != SDL_EBADARGS)
         {
             testStatus = SDL_APP_TEST_FAILED;
         }
@@ -519,19 +519,21 @@ SDL_ECC_BUS_SAFETY_staticRegs regs;
     }
     if (testStatus == SDL_APP_TEST_PASS)
     {
-#if defined (SOC_AM261X)
-        if (SDL_ECC_BUS_SAFETY_MSS_getRedErrorStatus(SDL_ECC_BUS_SAFETY_DAP+30U, &status) != SDL_EBADARGS)
-#else
-        if (SDL_ECC_BUS_SAFETY_MSS_getRedErrorStatus(SDL_ECC_BUS_SAFETY_DAP+2U, &status) != SDL_EBADARGS)
-#endif
+        if (SDL_ECC_BUS_SAFETY_MSS_getRedErrorStatus(SDL_ECC_BUS_SAFETY_DAP+SDL_ECC_BUS_SAFETY_INVALID, &status) != SDL_EBADARGS)
         {
             testStatus = SDL_APP_TEST_FAILED;
         }
     }
     if (testStatus == SDL_APP_TEST_PASS)
     {
-        if (SDL_ECC_BUS_SAFETY_MSS_dedExecute(SDL_ECC_BUS_SAFETY_MSS_PERI_VBUSP,0U,0U) != SDL_EBADARGS)
-        if (SDL_ECC_BUS_SAFETY_MSS_getRedErrorStatus(SDL_ECC_BUS_SAFETY_DAP+20U, &status) != SDL_EBADARGS)
+        if (SDL_ECC_BUS_SAFETY_MSS_dedExecute(SDL_ECC_BUS_SAFETY_MSS_PERI_VBUSP+SDL_ECC_BUS_SAFETY_INVALID,0U,0U) != SDL_EBADARGS)
+        {
+            testStatus = SDL_APP_TEST_FAILED;
+        }
+    }
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
+        if (SDL_ECC_BUS_SAFETY_MSS_getRedErrorStatus(SDL_ECC_BUS_SAFETY_DAP+SDL_ECC_BUS_SAFETY_INVALID, &status) != SDL_EBADARGS)
         {
             testStatus = SDL_APP_TEST_FAILED;
         }
@@ -544,7 +546,13 @@ SDL_ECC_BUS_SAFETY_staticRegs regs;
     /* SDL_ECC_BUS_SAFETY_MSS_readStaticRegs test with invalid parameter */
     if (testStatus == SDL_APP_TEST_PASS)
     {
-        if (SDL_ECC_BUS_SAFETY_MSS_readStaticRegs(SDL_ECC_BUS_SAFETY_MSS_STM_STIM+10U,&regs ) != SDL_EBADARGS)
+        if (SDL_ECC_BUS_SAFETY_MSS_readStaticRegs(SDL_ECC_BUS_SAFETY_MSS_STM_STIM+SDL_ECC_BUS_SAFETY_INVALID,&regs ) != SDL_EBADARGS)
+        {
+            testStatus = SDL_APP_TEST_FAILED;
+        }
+    }
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
         if (SDL_ECC_BUS_SAFETY_MSS_getRedErrorStatus(SDL_ECC_BUS_SAFETY_MSS_MBOX, NULL_PTR) != SDL_EBADARGS)
         {
             testStatus = SDL_APP_TEST_FAILED;
@@ -572,7 +580,7 @@ SDL_ECC_BUS_SAFETY_staticRegs regs;
 /*SEC*/
     if (testStatus == SDL_APP_TEST_PASS)
     {
-        if (SDL_ECC_BUS_SAFETY_MSS_secExecute(SDL_ECC_BUS_SAFETY_DAP+20U,0U,writeData) != SDL_EBADARGS)
+        if (SDL_ECC_BUS_SAFETY_MSS_secExecute(SDL_ECC_BUS_SAFETY_DAP+SDL_ECC_BUS_SAFETY_INVALID,0U,writeData) != SDL_EBADARGS)
         {
             testStatus = SDL_APP_TEST_FAILED;
         }
@@ -732,7 +740,7 @@ SDL_ECC_BUS_SAFETY_staticRegs regs;
 #endif
     if (testStatus == SDL_APP_TEST_PASS)
     {
-        if (SDL_ECC_BUS_SAFETY_MSS_secExecute(SDL_ECC_BUS_SAFETY_MSS_TPTC_A1_RD,0U, 0) != SDL_PASS)
+        if (SDL_ECC_BUS_SAFETY_MSS_secExecute(SDL_ECC_BUS_SAFETY_MSS_TPTC_A1_RD,SDL_MSS_CTRL_TPCC_A1_RD_BASE, 0) != SDL_PASS)
         {
             testStatus = SDL_APP_TEST_FAILED;
         }
@@ -756,7 +764,7 @@ SDL_ECC_BUS_SAFETY_staticRegs regs;
     }
     if (testStatus == SDL_APP_TEST_PASS)
     {
-        if (SDL_ECC_BUS_SAFETY_MSS_secExecute(SDL_ECC_BUS_SAFETY_DAP+20U,0U,0) != SDL_EBADARGS)
+        if (SDL_ECC_BUS_SAFETY_MSS_secExecute(SDL_ECC_BUS_SAFETY_DAP+SDL_ECC_BUS_SAFETY_INVALID,0U,0) != SDL_EBADARGS)
         {
             testStatus = SDL_APP_TEST_FAILED;
         }
@@ -794,7 +802,7 @@ SDL_ECC_BUS_SAFETY_staticRegs regs;
     }
     if (testStatus == SDL_APP_TEST_PASS)
     {
-        if (SDL_ECC_BUS_SAFETY_MSS_dedExecute(SDL_ECC_BUS_SAFETY_DAP+20U,0U,0) != SDL_EBADARGS)
+        if (SDL_ECC_BUS_SAFETY_MSS_dedExecute(SDL_ECC_BUS_SAFETY_DAP+SDL_ECC_BUS_SAFETY_INVALID,0U,0) != SDL_EBADARGS)
         {
             testStatus = SDL_APP_TEST_FAILED;
         }
@@ -806,7 +814,7 @@ SDL_ECC_BUS_SAFETY_staticRegs regs;
     }
     if (testStatus == SDL_APP_TEST_PASS)
     {
-        if (SDL_ECC_BUS_SAFETY_MSS_dedExecute(SDL_ECC_BUS_SAFETY_DAP+20U,0U,writeData) != SDL_EBADARGS)
+        if (SDL_ECC_BUS_SAFETY_MSS_dedExecute(SDL_ECC_BUS_SAFETY_DAP+SDL_ECC_BUS_SAFETY_INVALID,0U,writeData) != SDL_EBADARGS)
         {
             testStatus = SDL_APP_TEST_FAILED;
         }
@@ -884,17 +892,36 @@ SDL_ECC_BUS_SAFETY_staticRegs regs;
 /* RED */
     if (testStatus == SDL_APP_TEST_PASS)
     {
-        if (SDL_ECC_BUS_SAFETY_MSS_redExecute(SDL_ECC_BUS_SAFETY_DAP+20U,SDL_ECC_BUS_SAFETY_FI_GLOBAL_SAFE, SDL_ECC_BUS_SAFETY_MAIN_CMD_INTERFACE ) != SDL_EBADARGS)
+        if (SDL_ECC_BUS_SAFETY_MSS_redExecute(SDL_ECC_BUS_SAFETY_DAP,SDL_ECC_BUS_SAFETY_FI_GLOBAL_SAFE, SDL_ECC_BUS_SAFETY_FI_TYPE_INVALID ) != SDL_EBADARGS)
         {
+            DebugP_log("SDL_ECC_BUS_SAFETY_Neg_Test: failure on line no. %d \r\n", __LINE__);
             testStatus = SDL_APP_TEST_FAILED;
         }
     }
-    if (testStatus != SDL_APP_TEST_PASS)
+    if (testStatus == SDL_APP_TEST_PASS)
     {
-        DebugP_log("SDL_ECC_BUS_SAFETY_Neg_Test: failure on line no. %d \r\n", __LINE__);
-        return (testStatus);
+        if (SDL_ECC_BUS_SAFETY_MSS_redExecute(SDL_ECC_BUS_SAFETY_DAP+SDL_ECC_BUS_SAFETY_INVALID,SDL_ECC_BUS_SAFETY_FI_GLOBAL_SAFE, SDL_ECC_BUS_SAFETY_FI_TYPE_INVALID ) != SDL_EBADARGS)
+        {
+            DebugP_log("SDL_ECC_BUS_SAFETY_Neg_Test: failure on line no. %d \r\n", __LINE__);
+            testStatus = SDL_APP_TEST_FAILED;
+        }
     }
-
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
+        if (SDL_ECC_BUS_SAFETY_MSS_secExecute(SDL_ECC_BUS_SAFETY_MSS_CR5A_AXI_RD,0xFFFFFFFF, writeData) != SDL_EBADARGS)
+        {
+            DebugP_log("SDL_ECC_BUS_SAFETY_Neg_Test: failure on line no. %d \r\n", __LINE__);
+            testStatus = SDL_APP_TEST_FAILED;
+        }
+    }
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
+        if (SDL_ECC_BUS_SAFETY_MSS_dedExecute(SDL_ECC_BUS_SAFETY_MSS_CR5A_AXI_RD,0xFFFFFFFF, writeData) != SDL_EBADARGS)
+        {
+            DebugP_log("SDL_ECC_BUS_SAFETY_Neg_Test: failure on line no. %d \r\n", __LINE__);
+            testStatus = SDL_APP_TEST_FAILED;
+        }
+    }
     if (testStatus == SDL_APP_TEST_PASS)
     {
         if (SDL_ECC_BUS_SAFETY_MSS_redExecute(SDL_ECC_BUS_SAFETY_MSS_TPTC_A1_RD,SDL_ECC_BUS_SAFETY_FI_INVALID, SDL_ECC_BUS_SAFETY_MAIN_CMD_INTERFACE ) != SDL_EBADARGS)

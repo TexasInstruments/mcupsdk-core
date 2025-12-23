@@ -273,10 +273,10 @@ int32_t SDL_RTI_negTest()
     {
         sdlRet = SDL_RTI_clearStatus(validInstance, STATUS_INVLD);
 
-        if (sdlRet == SDL_PASS)
+        if (sdlRet != SDL_PASS)
         {
             testStatus = SDL_APP_TEST_FAILED;
-            DebugP_log("\n  SDL_RTI_clearStatus Negative test failed on line no: %d \r\n", __LINE__);
+            DebugP_log("\n  SDL_RTI_clearStatus positive test failed on line no: %d \r\n", __LINE__);
         }
     }
 

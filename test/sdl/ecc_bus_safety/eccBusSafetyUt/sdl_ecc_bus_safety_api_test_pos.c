@@ -802,7 +802,60 @@ int32_t sdl_ecc_bus_safety_posTest(void)
 #endif
 #endif
 
-
+#if defined (SOC_AM261X)
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
+        if (SDL_ECC_BUS_SAFETY_MSS_getRedErrorStatus(SDL_ECC_BUS_SAFETY_DAP, &status) != SDL_PASS)
+        {
+            DebugP_log("SDL_ECC_BUS_SAFETY_Pos_Test: failure on line no. %d \r\n", __LINE__);
+            testStatus = SDL_APP_TEST_FAILED;
+        }
+    }
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
+        if (SDL_ECC_BUS_SAFETY_MSS_redErrorClear(SDL_ECC_BUS_SAFETY_MSS_CR5A_AXI_RD) != SDL_PASS)
+        {
+            DebugP_log("SDL_ECC_BUS_SAFETY_Pos_Test: failure on line no. %d \r\n", __LINE__);
+            testStatus = SDL_APP_TEST_FAILED;
+        }
+    }
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
+        (void)SDL_ECC_BUS_SAFETY_MSS_redExecute(SDL_ECC_BUS_SAFETY_MSS_TPTC_A0_WR, SDL_ECC_BUS_SAFETY_FI_GLOBAL_SAFE, SDL_ECC_BUS_SAFETY_MAIN_WRITE_INTERFACE);
+        if (SDL_ECC_BUS_SAFETY_MSS_getRedErrorStatus(SDL_ECC_BUS_SAFETY_MSS_TPTC_A0_WR, &status) != SDL_PASS)
+        {
+            DebugP_log("SDL_ECC_BUS_SAFETY_Pos_Test: failure on line no. %d \r\n", __LINE__);
+            testStatus = SDL_APP_TEST_FAILED;
+        }
+        //Clear the error status
+        (void)SDL_ECC_BUS_SAFETY_MSS_redErrorClear(SDL_ECC_BUS_SAFETY_MSS_TPTC_A0_WR);
+        (void)SDL_ECC_BUS_SAFETY_MSS_dedErrorClear(SDL_ECC_BUS_SAFETY_MSS_TPTC_A0_WR);
+    }
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
+        (void)SDL_ECC_BUS_SAFETY_MSS_redExecute(SDL_ECC_BUS_SAFETY_MSS_TPTC_A0_WR, SDL_ECC_BUS_SAFETY_FI_GLOBAL_SAFE, SDL_ECC_BUS_SAFETY_MAIN_READ_INTERFACE);
+        if (SDL_ECC_BUS_SAFETY_MSS_getRedErrorStatus(SDL_ECC_BUS_SAFETY_MSS_TPTC_A0_WR, &status) != SDL_PASS)
+        {
+            DebugP_log("SDL_ECC_BUS_SAFETY_Pos_Test: failure on line no. %d \r\n", __LINE__);
+            testStatus = SDL_APP_TEST_FAILED;
+        }
+        //Clear the error status
+        (void)SDL_ECC_BUS_SAFETY_MSS_redErrorClear(SDL_ECC_BUS_SAFETY_MSS_TPTC_A0_WR);
+        (void)SDL_ECC_BUS_SAFETY_MSS_dedErrorClear(SDL_ECC_BUS_SAFETY_MSS_TPTC_A0_WR);
+    }
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
+        (void)SDL_ECC_BUS_SAFETY_MSS_redExecute(SDL_ECC_BUS_SAFETY_MSS_TPTC_A0_WR, SDL_ECC_BUS_SAFETY_FI_GLOBAL_SAFE, SDL_ECC_BUS_SAFETY_MAIN_WRITE_STATUS_INTERFACE);
+        if (SDL_ECC_BUS_SAFETY_MSS_getRedErrorStatus(SDL_ECC_BUS_SAFETY_MSS_TPTC_A0_WR, &status) != SDL_PASS)
+        {
+            DebugP_log("SDL_ECC_BUS_SAFETY_Pos_Test: failure on line no. %d \r\n", __LINE__);
+            testStatus = SDL_APP_TEST_FAILED;
+        }
+        //Clear the error status
+        (void)SDL_ECC_BUS_SAFETY_MSS_redErrorClear(SDL_ECC_BUS_SAFETY_MSS_TPTC_A0_WR);
+        (void)SDL_ECC_BUS_SAFETY_MSS_dedErrorClear(SDL_ECC_BUS_SAFETY_MSS_TPTC_A0_WR);
+    }
+#endif
 #if defined (SOC_AM263X) || defined (SOC_AM263PX)
     if (testStatus == SDL_APP_TEST_PASS)
     {
@@ -1535,7 +1588,7 @@ int32_t sdl_ecc_bus_safety_posTest(void)
     }
     if (testStatus == SDL_APP_TEST_PASS)
     {
-        if (SDL_ECC_BUS_SAFETY_MSS_secExecute(SDL_ECC_BUS_SAFETY_MSS_TPTC_A0_RD,0U, writeData) != SDL_PASS)
+        if (SDL_ECC_BUS_SAFETY_MSS_secExecute(SDL_ECC_BUS_SAFETY_MSS_TPTC_A0_RD,SDL_MSS_CTRL_TPCC_A0_RD_BASE, writeData) != SDL_PASS)
         {
             testStatus = SDL_APP_TEST_FAILED;
         }
@@ -1768,6 +1821,37 @@ int32_t sdl_ecc_bus_safety_posTest(void)
         return (testStatus);
     }
 #endif
+#if defined (SOC_AM263PX) || defined (SOC_AM261X)
+    /* Test cases for SDL_ECC_BUS_SAFETY_MSS_secErrorClear with different input parameter */
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
+        if (SDL_ECC_BUS_SAFETY_MSS_secErrorClear(SDL_ECC_BUS_SAFETY_MSS_OSPI) != SDL_PASS)
+        {
+            DebugP_log("SDL_ECC_BUS_SAFETY_Pos_Test: failure on line no. %d \r\n", __LINE__);
+            testStatus = SDL_APP_TEST_FAILED;
+        }
+    }
+#endif
+#if defined (SOC_AM263PX)
+    /* Test cases for SDL_ECC_BUS_SAFETY_MSS_secErrorClear with different input parameter */
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
+        if (SDL_ECC_BUS_SAFETY_MSS_secErrorClear(SDL_ECC_BUS_SAFETY_MSS_L2_E) != SDL_PASS)
+        {
+            DebugP_log("SDL_ECC_BUS_SAFETY_Pos_Test: failure on line no. %d \r\n", __LINE__);
+            testStatus = SDL_APP_TEST_FAILED;
+        }
+    }
+    /* Test cases for SDL_ECC_BUS_SAFETY_MSS_secErrorClear with different input parameter */
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
+        if (SDL_ECC_BUS_SAFETY_MSS_secErrorClear(SDL_ECC_BUS_SAFETY_MSS_L2_F) != SDL_PASS)
+        {
+            DebugP_log("SDL_ECC_BUS_SAFETY_Pos_Test: failure on line no. %d \r\n", __LINE__);
+            testStatus = SDL_APP_TEST_FAILED;
+        }
+    }
+#endif
     /* Test cases for SDL_ECC_BUS_SAFETY_MSS_secErrorClear with different input parameter */
     if (testStatus == SDL_APP_TEST_PASS)
     {
@@ -1833,6 +1917,22 @@ int32_t sdl_ecc_bus_safety_posTest(void)
     {
         DebugP_log("SDL_ECC_BUS_SAFETY_Pos_Test: failure on line no. %d \r\n", __LINE__);
         return (testStatus);
+    }
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
+        if (SDL_ECC_BUS_SAFETY_MSS_dedErrorClear(SDL_ECC_BUS_SAFETY_MSS_MMC) != SDL_PASS)
+        {
+            DebugP_log("SDL_ECC_BUS_SAFETY_Pos_Test: failure on line no. %d \r\n", __LINE__);
+            testStatus = SDL_APP_TEST_FAILED;
+        }
+    }
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
+        if (SDL_ECC_BUS_SAFETY_MSS_redErrorClear(SDL_ECC_BUS_SAFETY_MSS_MMC) != SDL_PASS)
+        {
+            DebugP_log("SDL_ECC_BUS_SAFETY_Pos_Test: failure on line no. %d \r\n", __LINE__);
+            testStatus = SDL_APP_TEST_FAILED;
+        }
     }
     if (testStatus == SDL_APP_TEST_PASS)
     {
@@ -1991,6 +2091,19 @@ int32_t sdl_ecc_bus_safety_posTest(void)
         {
             testStatus = SDL_APP_TEST_FAILED;
         }
+    }
+    if (testStatus != SDL_APP_TEST_PASS)
+    {
+        DebugP_log("SDL_ECC_BUS_SAFETY_Pos_Test: failure on line no. %d \r\n", __LINE__);
+        return (testStatus);
+    }
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
+        if (SDL_ECC_BUS_SAFETY_MSS_secExecute(SDL_ECC_BUS_SAFETY_MSS_CR5A_AXI_RD,SDL_MSS_CR5A_AXI_RD_START, writeData) != SDL_PASS)
+        {
+            testStatus = SDL_APP_TEST_FAILED;
+        }
+        (void)SDL_ECC_BUS_SAFETY_MSS_secErrorClear(SDL_ECC_BUS_SAFETY_MSS_CR5A_AXI_RD);
     }
     if (testStatus != SDL_APP_TEST_PASS)
     {

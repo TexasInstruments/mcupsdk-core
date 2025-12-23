@@ -79,7 +79,7 @@ typedef struct sdldssl3Test_s
 #define SDL_APP_TEST_NOT_RUN        (-(int32_t) (2))
 #define SDL_APP_TEST_FAILED         (-(int32_t) (1))
 #define SDL_APP_TEST_PASS           ( (int32_t) (0))
-
+#define SDL_ECC_BUS_SAFETY_INVALID  (SDL_ECC_BUS_SAFETY_SEC_END_NODE + 1U)
 
 /*===========================================================================*/
 /*                         Internal function declarations                    */
