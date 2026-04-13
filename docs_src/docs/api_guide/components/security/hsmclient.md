@@ -41,6 +41,7 @@ note that the terms 1.**HSMRt Firmware** and 2.**HSMRt** are synonymous to **TIF
   | Read SW Revision | Get the software revision for SBL, HSM, Application | HS-SE only |
   | Write SW Revision | Write the software revision for SBL, HSM, Application | HS-SE only |
   | Get DKEK | Get Derived KEK | HS-SE only |
+  | Crypto Services (MAC Operations) | Provides Message Authentication Code (MAC) operations including AES-CMAC, HMAC-SHA256/SHA512, and GMAC | HS-SE only |
   | Import Keyring | Import keyring in TIFS-MCU | HS-SE only |
   | Key Writer | Converting device from HSFS to HSSE | HS-SE only |
 \endcond
@@ -66,6 +67,7 @@ note that the terms 1.**HSMRt Firmware** and 2.**HSMRt** are synonymous to **TIF
   | Read SW Revision | Get the software revision for SBL, HSM, Application | HS-SE only |
   | Write SW Revision | Write the software revision for SBL, HSM, Application | HS-SE only |
   | Get DKEK | Get Derived KEK | HS-SE only |
+  | Crypto Services (MAC Operations) | Provides Message Authentication Code (MAC) operations including AES-CMAC, HMAC-SHA256/SHA512, and GMAC | HS-SE only |
   | Import Keyring | Import keyring in TIFS-MCU | HS-SE only |
   | Key Writer | Converting device from HSFS to HSSE | HS-SE only |
   | Configure OTFA | Configures OTFA generic and region-specific parameters. | HS-SE only |
@@ -362,6 +364,14 @@ table below
 - This service is available on **HS-SE** devices.
 - The service issued to HSM Server retrieves the derived KEK based on identifier as param.
 - User needs to instantiate DKEK_t object and call HsmClient_getDKEK() API to get KEK.
+
+## HSM Client Crypto Service (MAC Operations). {#DRIVERS_HSMCLIENT_CRYPTO_SERVICE}
+
+- This service is available on **HS-SE** devices.
+- The service issued to HSM Server computes or verifies a Message Authentication Code (MAC) using a symmetric key from the HSM keyring. Supported algorithms are AES-CMAC (16-byte tag), HMAC-SHA256 (32-byte tag), HMAC-SHA512 (64-byte tag), and GMAC (16-byte tag, requires a 12-byte IV).
+- User needs to instantiate a `CryptoServiceReq_t` object, set `algoId` to the desired algorithm (`HSM_CRYPTO_SVC_MAC_CMAC`, `HSM_CRYPTO_SVC_MAC_HMAC`, or `HSM_CRYPTO_SVC_MAC_GMAC`), set `subSvcId` to `HSM_CRYPTO_SVC_MAC_GENERATE` or `HSM_CRYPTO_SVC_MAC_VERIFY`, set `keyId` to the keyring index, and point `ptrArgs` at the corresponding args struct (`CMACArgs_t`, `HMACArgs_t`, or `GMACArgs_t`). Then call `HsmClient_CryptoService()`.
+- On a generate request, HSM writes the computed tag to `ptrTag` on ACK. On a verify request, HSM computes the tag internally and compares it against the caller-supplied `ptrTag`, returning ACK on match and NACK on mismatch.
+- Note: Ensure that the key that is being used has the `keyRights` to perform the crypto services operation.
 
 ## HSM Client Key Writer Service. {#DRIVERS_HSMCLIENT_KEYWRITER}
 
