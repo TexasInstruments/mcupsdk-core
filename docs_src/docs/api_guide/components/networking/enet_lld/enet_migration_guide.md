@@ -286,8 +286,23 @@ The board specific file should contain the following
 - **EnetBoard_getId()**: This function should return the board id. This is not used anywhere outside this file so the board id returned 
   will depend on the implementation of EnetBoard_setupPorts()/EnetBoard_getPhyCfg()  for the custom board if it refers the boardId to 
   determine PHY config/setup ports.
+\cond SOC_AM263X
+- Refer to enet_custom_board_config.c (located at ${MCU_PLUS_SDK_PATH}/source/networking/enet/core/examples/examples/enet_layer2_cpsw/am263x-cc/r5fss0-0_freertos/) as an example of custom board integration.
+\endcond
+\cond SOC_AM263PX
+- Refer to enet_custom_board_config.c (located at ${MCU_PLUS_SDK_PATH}/source/networking/enet/core/enet_layer2_cpsw/am263px-cc-dp83869/am263px-cc/r5fss0-0_freertos/) 
+  as an example of custom board integration. Note that the IO expander function (EnetBoard_setMacPort2IOExpanderCfg) is specific to TI EVMs and should be 
+  updated or modified to match the target board design
+\endcond
+\cond SOC_AM261X
+- Refer to enet_custom_board_config.c (located at ${MCU_PLUS_SDK_PATH}/source/networking/enet/core/examples/examples/enet_layer2_cpsw/am261x-lp/r5fss0-0_freertos/) 
+  as an example of custom board integration. Note that the IO expander functions (EnetBoard_setMacPort1IOExpanderCfg,EnetBoard_setMacPort2IOExpanderCfg) 
+  are specific to TI EVMs and should be updated or modified to match the target board design
+\endcond
+\cond SOC_AM64X || SOC_AM243X
 - Refer mcu_plus_sdk/source/networking/enet/core/examples/enet_layer2_multi_channel
     + enet_custom_board_config.c for example illustrating custom board integration
+\endcond
 
 ### Ethernet MAC address Management
 Typically, one unique MAC address in burnt into efuse during device fabrication. Furthermore, additional MAC addresses are programmed in EEPROM on evaluation boards (EVM and launchpads) that are supported by TI.
@@ -307,7 +322,9 @@ To use this option:
 + Keeping  "MAC Address Assignment Method" to "Auto Assign", shall use the MAC address from EEPROM and EFUSE.
 
 ![MACAddressAuto Assign](enet_mac_addr_config_auto.png "MAC Address Auto Assign")
+\cond SOC_AM273X || SOC_AWR294X
 Please note that"Auto Assign" is not supported on AM273x and AWR294x due to EVM limitation.
+\endcond
 
 ### 2. Using Custom Board Option
 
