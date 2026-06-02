@@ -1,13 +1,26 @@
 /**
  * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
  * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
- * @cliArgs --device "AM243x_ALX_beta" --package "ALX" --part "ALX" --context "m4fss0-0" --product "MCU_PLUS_SDK@07.03.01"
- * @versions {"tool":"1.9.0+2015","templates":null}
+ * @cliArgs --device "AM243x_ALX_beta" --part "ALX" --package "ALX" --context "m4fss0-0" --product "MCU_PLUS_SDK@07.03.01"
+ * @v2CliArgs --device "AM2434" --package "FCCSP (ALX)" --variant "AM2434-E" --context "m4fss0-0" --product "MCU_PLUS_SDK@07.03.01"
+ * @versions {"tool":"1.27.0+4565"}
  */
 
 /**
  * Import the modules used in this configuration.
  */
+const ipc                       = scripting.addModule("/drivers/ipc/ipc");
+const addr_translate            = scripting.addModule("/kernel/dpl/addr_translate", {}, false);
+const addr_translate1           = addr_translate.addInstance();
+const addr_translate2           = addr_translate.addInstance();
+const addr_translate3           = addr_translate.addInstance();
+const addr_translate4           = addr_translate.addInstance();
+const clock                     = scripting.addModule("/kernel/dpl/clock");
+const debug_log                 = scripting.addModule("/kernel/dpl/debug_log");
+const dpl_cfg                   = scripting.addModule("/kernel/dpl/dpl_cfg");
+const mpu_armv7                 = scripting.addModule("/kernel/dpl/mpu_armv7", {}, false);
+const mpu_armv71                = mpu_armv7.addInstance();
+const mpu_armv72                = mpu_armv7.addInstance();
 const default_linker            = scripting.addModule("/memory_configurator/default_linker", {}, false);
 const default_linker1           = default_linker.addInstance();
 const general                   = scripting.addModule("/memory_configurator/general", {}, false);
@@ -26,22 +39,34 @@ const section8                  = section.addInstance();
 const shared_region_references  = scripting.addModule("/memory_configurator/shared_region_references", {}, false);
 const shared_region_references1 = shared_region_references.addInstance();
 
-const ipc             = scripting.addModule("/drivers/ipc/ipc");
-const addr_translate  = scripting.addModule("/kernel/dpl/addr_translate", {}, false);
-const addr_translate1 = addr_translate.addInstance();
-const addr_translate2 = addr_translate.addInstance();
-const addr_translate3 = addr_translate.addInstance();
-const addr_translate4 = addr_translate.addInstance();
-const clock           = scripting.addModule("/kernel/dpl/clock");
-const debug_log       = scripting.addModule("/kernel/dpl/debug_log");
-const dpl_cfg = scripting.addModule("/kernel/dpl/dpl_cfg");
-const mpu_armv7       = scripting.addModule("/kernel/dpl/mpu_armv7", {}, false);
-const mpu_armv71      = mpu_armv7.addInstance();
-const mpu_armv72      = mpu_armv7.addInstance();
-
 /**
  * Write custom configuration values to the imported modules.
  */
+addr_translate1.$name     = "CONFIG_ADDR_TRANSLATE_REGION0";
+addr_translate1.localAddr = 0x80000000;
+
+addr_translate2.$name      = "CONFIG_ADDR_TRANSLATE_REGION1";
+addr_translate2.systemAddr = 0x20000000;
+addr_translate2.localAddr  = 0xA0000000;
+
+addr_translate3.$name      = "CONFIG_ADDR_TRANSLATE_REGION2";
+addr_translate3.systemAddr = 0x40000000;
+addr_translate3.localAddr  = 0xC0000000;
+
+addr_translate4.$name      = "CONFIG_ADDR_TRANSLATE_REGION3";
+addr_translate4.systemAddr = 0x60000000;
+addr_translate4.localAddr  = 0x60000000;
+
+debug_log.enableCssLog       = false;
+debug_log.enableSharedMemLog = true;
+
+mpu_armv71.$name        = "CONFIG_MPU_REGION0";
+mpu_armv71.attributes   = "Device";
+mpu_armv71.allowExecute = false;
+
+mpu_armv72.$name = "CONFIG_MPU_REGION1";
+mpu_armv72.size  = 18;
+
 default_linker1.$name = "memory_configurator_default_linker0";
 
 general1.$name        = "CONFIG_GENERAL0";
@@ -77,8 +102,8 @@ section2.output_section[0].$name      = ".text";
 section2.output_section[0].palignment = true;
 
 section3.group                                   = false;
-section3.load_memory                             = "M4F_DRAM";
 section3.$name                                   = "Bss Segment";
+section3.load_memory                             = "M4F_IRAM";
 section3.output_section.create(1);
 section3.output_section[0].$name                 = ".bss";
 section3.output_section[0].output_sections_start = "__BSS_START";
@@ -135,28 +160,3 @@ section8.output_section[0].alignment = 0;
 shared_region_references1.$name                     = "CONFIG_SHARED0";
 shared_region_references1.shared_region             = "RTOS_NORTOS_IPC_SHM_MEM";
 shared_region_references1.shared_region_name_change = "IPC_VRING_MEM";
-
-addr_translate1.$name     = "CONFIG_ADDR_TRANSLATE_REGION0";
-addr_translate1.localAddr = 0x80000000;
-
-addr_translate2.$name      = "CONFIG_ADDR_TRANSLATE_REGION1";
-addr_translate2.systemAddr = 0x20000000;
-addr_translate2.localAddr  = 0xA0000000;
-
-addr_translate3.$name      = "CONFIG_ADDR_TRANSLATE_REGION2";
-addr_translate3.systemAddr = 0x40000000;
-addr_translate3.localAddr  = 0xC0000000;
-
-addr_translate4.$name      = "CONFIG_ADDR_TRANSLATE_REGION3";
-addr_translate4.systemAddr = 0x60000000;
-addr_translate4.localAddr  = 0x60000000;
-
-debug_log.enableCssLog       = false;
-debug_log.enableSharedMemLog = true;
-
-mpu_armv71.$name        = "CONFIG_MPU_REGION0";
-mpu_armv71.attributes   = "Device";
-mpu_armv71.allowExecute = false;
-
-mpu_armv72.$name = "CONFIG_MPU_REGION1";
-mpu_armv72.size  = 18;
