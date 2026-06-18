@@ -54,7 +54,9 @@ const files = {
 		"httpd.c",
 		"lwiperf.c",
 		"fs.c",
-		"err.c"
+		"err.c",
+        "sys_arch.c",
+        "tcpip.c"
     ],
 };
 
@@ -78,6 +80,7 @@ const filedirs = {
 		"../../networking/lwip/lwip-stack/src/netif",
 		"../../networking/lwip/lwip-stack/src/apps/http/",
 		"../../networking/lwip/lwip-stack/src/apps/lwiperf/",
+		"../../networking/lwip/lwip-port/freertos/src/",
     ],
 };
 
@@ -112,6 +115,9 @@ const includes_common = {
 		"../../networking/lwip/lwip-stack/src/include/lwip",
 		"../../networking/lwip/lwip-config/am261x/usb/",
 		"../../networking/lwip/lwip-port/include/",
+        "../../networking/lwip/lwip-port/freertos/include",
+        "../../networking/mbedtls_library/mbedtls/include",
+        "../../networking/mbedtls_library/mbedtls_ti",
     ],
 };
 
@@ -149,7 +155,9 @@ const cflags_ti_arm_clang = {
 
 const cflags_iar_arm = {
     common: [
-        "--diag_suppress=Pe111"
+        "--dlib_config $(CGT_IAR_ARM_PATH)/inc/c/DLib_Config_Full.h",
+        "--diag_suppress=Pe111",
+        "--diag_suppress=Pe231",
     ],
 };
 

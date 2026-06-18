@@ -61,6 +61,7 @@ const includes_nortos_r5f = {
         "${MCU_PLUS_SDK_PATH}/source/networking/lwip/lwip-config/am261x/usb/",
         "${MCU_PLUS_SDK_PATH}/source/networking/lwip/lwip-port/include/",
         "${MCU_PLUS_SDK_PATH}/source/networking/lwip/lwip-stack/src/include/lwip/apps",
+        "${MCU_PLUS_SDK_PATH}/source/networking/lwip/lwip-port/nortos/include/",
     ],
 };
 
@@ -75,6 +76,7 @@ const includes_freertos_r5f_common = {
         "${MCU_PLUS_SDK_PATH}/source/networking/lwip/lwip-config/am261x/usb/",
         "${MCU_PLUS_SDK_PATH}/source/networking/lwip/lwip-port/include/",
         "${MCU_PLUS_SDK_PATH}/source/networking/lwip/lwip-stack/src/include/lwip/apps",
+        "${MCU_PLUS_SDK_PATH}/source/networking/lwip/lwip-port/freertos/include/",
     ],
 };
 
@@ -120,7 +122,7 @@ const libs_freertos_r5f_ti_arm_clang = {
         "drivers.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
         "board.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
         "usbd_synp_freertos.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
-        "usbd_tusb_ncm_nortos.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
+        "usbd_tusb_ncm_freertos.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
     ],
 };
 
@@ -130,7 +132,12 @@ const libs_freertos_r5f_iar_arm = {
         "drivers.am261x.r5f.iar-arm.${ConfigName}.lib",
         "board.am261x.r5f.iar-arm.${ConfigName}.lib",
         "usbd_synp_freertos.am261x.r5f.iar-arm.${ConfigName}.lib",
-        "usbd_tusb_ncm_nortos.am261x.r5f.iar-arm.${ConfigName}.lib",
+        "usbd_tusb_ncm_freertos.am261x.r5f.iar-arm.${ConfigName}.lib",
+    ],
+};
+const cflags_iar_arm = {
+    common: [
+        "--diag_suppress=Pe111",
     ],
 };
 
@@ -232,6 +239,7 @@ function getComponentBuildProperty(buildOption) {
                 build_property.libdirs = libdirs_freertos;
                 build_property.libs = libs_freertos_r5f_iar_arm;
                 build_property.templates = templates_freertos_r5f;
+                build_property.cflags = cflags_iar_arm;
             }
             else
             {
