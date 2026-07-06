@@ -1325,24 +1325,13 @@ int32_t OSPI_lld_phyTuneSDR(OSPILLD_Handle hOspi, uint32_t flashOffset)
     int32_t status = OSPI_SYSTEM_SUCCESS;
     OSPI_PhyConfig otp;
 
-    const CSL_ospi_flash_cfgRegs *pReg = (const CSL_ospi_flash_cfgRegs *)(hOspi->baseAddr);
 
-    /* Set Internal loopback mode */
-    CSL_REG32_FINS(&pReg->RD_DATA_CAPTURE_REG, OSPI_FLASH_CFG_RD_DATA_CAPTURE_REG_BYPASS_FLD, TRUE);
-
-    /* Set the baud rate div to zero. */
-    CSL_REG32_FINS(&pReg->CONFIG_REG, OSPI_FLASH_CFG_CONFIG_REG_MSTR_BAUD_DIV_FLD, 0);
-
-    /* Enable phy mode. */
-    CSL_REG32_FINS(&pReg->CONFIG_REG, OSPI_FLASH_CFG_CONFIG_REG_PHY_MODE_ENABLE_FLD, TRUE);
-
-    /* Disable PHY pipeline */
-    CSL_REG32_FINS(&pReg->CONFIG_REG, OSPI_FLASH_CFG_CONFIG_REG_PIPELINE_PHY_FLD, FALSE);
-
-    /* PHY DLL master operational mode */
-    CSL_REG32_FINS(&pReg->PHY_MASTER_CONTROL_REG,
-                    OSPI_FLASH_CFG_PHY_MASTER_CONTROL_REG_PHY_MASTER_BYPASS_MODE_FLD,
-                    FALSE);
+    /* Enable PHY */
+    OSPI_lld_enablePhy(hOspi);
+    /* keep phy pipeline disabled */
+    OSPI_lld_disablePhyPipeline(hOspi);
+    /* Perform the Basic PHY configuration for the OSPI controller */
+    OSPI_lld_phyBasicConfig(hOspi);
 
     /* Use the normal algorithm */
     status = OSPI_lld_phyFindOTP1(hOspi, flashOffset, &otp);
@@ -1352,6 +1341,8 @@ int32_t OSPI_lld_phyTuneSDR(OSPILLD_Handle hOspi, uint32_t flashOffset)
 
     /* Update the phyRdDelay book-keeping. This is needed when we enable PHY later */
     hOspi->phyRdDataCapDelay = otp.rdDelay;
+
+    OSPI_lld_disablePhy(hOspi);
 
     return status;
 }

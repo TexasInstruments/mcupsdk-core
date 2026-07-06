@@ -1,8 +1,9 @@
 /**
  * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
  * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
- * @cliArgs --device "AM243x_ALX_beta" --package "ALX" --part "ALX" --context "r5fss0-0" --product "MCU_PLUS_SDK@07.03.01"
- * @versions {"tool":"1.18.0+3266"}
+ * @cliArgs --device "AM243x_ALX_beta" --part "ALX" --package "ALX" --context "r5fss0-0" --product "MCU_PLUS_SDK@07.03.01"
+ * @v2CliArgs --device "AM2434" --package "FCCSP (ALX)" --variant "AM2434-E" --context "r5fss0-0" --product "MCU_PLUS_SDK@07.03.01"
+ * @versions {"tool":"1.27.0+4565"}
  */
 
 /**
@@ -13,7 +14,7 @@ const flash1          = flash.addInstance();
 const bootloader      = scripting.addModule("/drivers/bootloader/bootloader", {}, false);
 const bootloader1     = bootloader.addInstance();
 const debug_log       = scripting.addModule("/kernel/dpl/debug_log");
-const dpl_cfg = scripting.addModule("/kernel/dpl/dpl_cfg");
+const dpl_cfg         = scripting.addModule("/kernel/dpl/dpl_cfg");
 const mpu_armv7       = scripting.addModule("/kernel/dpl/mpu_armv7", {}, false);
 const mpu_armv71      = mpu_armv7.addInstance();
 const mpu_armv72      = mpu_armv7.addInstance();
@@ -39,6 +40,7 @@ flash1.$name                         = "CONFIG_FLASH0";
 flash1.bootQuirks                    = "Flash_quirkQSPIEarlyFixup";
 flash1.peripheralDriver.$name        = "CONFIG_OSPI0";
 flash1.peripheralDriver.inputClkFreq = 100000000;
+flash1.peripheralDriver.child.$name  = "drivers_ospi_v0_ospi_v0_template0";
 
 bootloader1.bootMedia = "MEM";
 bootloader1.$name     = "CONFIG_BOOTLOADER_MEM";
@@ -92,15 +94,15 @@ region1.memory_region[3].size               = 0x100;
 region1.memory_region[4].$name              = "MSRAM_0";
 region1.memory_region[4].auto               = false;
 region1.memory_region[4].manualStartAddress = 0x70000100;
-region1.memory_region[4].size               = 0x17F00;
+region1.memory_region[4].size               = 0x18F00;
 region1.memory_region[5].$name              = "MSRAM_1";
-region1.memory_region[5].auto               = false;
-region1.memory_region[5].manualStartAddress = 0x70018000;
 region1.memory_region[5].size               = 0x20000;
+region1.memory_region[5].auto               = false;
+region1.memory_region[5].manualStartAddress = 0x70019000;
 region1.memory_region[6].$name              = "MSRAM_2";
-region1.memory_region[6].auto               = false;
-region1.memory_region[6].manualStartAddress = 0x70038000;
 region1.memory_region[6].size               = 0x40100;
+region1.memory_region[6].auto               = false;
+region1.memory_region[6].manualStartAddress = 0x70039000;
 
 section1.$name                        = "Vector Table";
 section1.group                        = false;
