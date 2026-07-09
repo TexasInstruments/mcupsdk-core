@@ -242,6 +242,13 @@ Integrated Example  | R5F             | NA                |FreeRTOS | Integrated
     <td> Fixed in header file
 </tr>
 <tr>
+    <td> PROC_SDL-9896
+    <td> Removal of incorrect DCC examples
+    <td> SDL
+    <td> 11.01.00 onwards
+    <td> None
+</tr>
+<tr>
     <td> MCUSDK-15576
     <td> I2C Target doesn't work with 0 write size interaction
     <td> I2C
@@ -413,13 +420,6 @@ Integrated Example  | R5F             | NA                |FreeRTOS | Integrated
     <td> The ESM callback is happening even before ECC injection for ATCM and BTCM memories
     <td> SDL
     <td> 11.00.00 onwards
-    <td> None
-</tr>
-<tr>
-    <td> PROC_SDL-9896
-    <td> Removal of incorrect DCC examples
-    <td> SDL
-    <td> 11.01.00 onwards
     <td> None
 </tr>
 <tr>

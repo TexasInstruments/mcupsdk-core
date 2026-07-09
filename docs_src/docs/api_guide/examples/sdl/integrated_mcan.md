@@ -176,7 +176,7 @@ Polled: 2000 TxBytes: 800000  RxBytes:800000  TxErr: 0  RxErr: 0  BadID: 0  Mism
 
 # Steps to Test the Example
 
-- Integrated example should only be tested in QSPI boot mode and should not be tested in no boot mode with debugger connected.
+- Integrated example should only be tested in QSPI/OSPI boot mode and should not be tested in no boot mode with debugger connected.
 - Follow the below procedure to test the Integrated example.
   1. A quick recap of steps done so far that are needed for the flashing to work
      - Make sure the UART port used for terminal is identified as mentioned in \ref CCS_UART_TERMINAL
@@ -186,18 +186,23 @@ Polled: 2000 TxBytes: 800000  RxBytes:800000  TxErr: 0  RxErr: 0  BadID: 0  Mism
   3. As part of the build process in the final step a file with extension .appimage is generated. This is the file we need to flash.
   4. When building with makefiles and single-core projects, this file can be found here
 
-			${SDK_INSTALL_PATH}/examples/sdl/integrtaed_examples/{board}/r5fss0-0_freertos/ti-arm-clang/mcan_sdl.release.appimage
+			${SDK_INSTALL_PATH}/examples/sdl/integrated_examples/{board}/r5fss0-0_freertos/ti-arm-clang/mcan_sdl.release.appimage
 
   5. A default configuration file can be found at below path. You can edit this file directly or take a copy and edit this file.
 
-			${SDK_INSTALL_PATH}/tools/boot/sbl_prebuilt/{board}/default_sbl_qspi.cfg
+\cond SOC_AM263X
+            ${SDK_INSTALL_PATH}/tools/boot/sbl_prebuilt/{board}/mcelf_sbl_qspi.cfg
+\endcond
+\cond SOC_AM263PX || SOC_AM261X
+            ${SDK_INSTALL_PATH}/tools/boot/sbl_prebuilt/{board}/mcelf_sbl_ospi.cfg
+\endcond
 
   6. Edit below line in the config file to point to your application .appimage file. Give the absolute path to the .appimage file
     or path relative to ${SDK_INSTALL_PATH}/tools/boot. **Make sure to use forward slash / in the filename path**.
 \if SOC_AM263PX
-			--file=../../examples/sdl/integrtaed_examples/{board}/r5fss0-0_freertos/ti-arm-clang/mcan_sdl.release.appimage --operation=flash-sector-write --flash-offset=0x81000
+			--file=../../examples/sdl/integrated_examples/{board}/r5fss0-0_freertos/ti-arm-clang/mcan_sdl.release.appimage --operation=flash-sector-write --flash-offset=0x81000
 \else 
-			--file=../../examples/sdl/integrtaed_examples/{board}/r5fss0-0_freertos/ti-arm-clang/mcan_sdl.release.appimage --operation=flash --flash-offset=0x80000
+			--file=../../examples/sdl/integrated_examples/{board}/r5fss0-0_freertos/ti-arm-clang/mcan_sdl.release.appimage --operation=flash --flash-offset=0x80000
 \endif 
   7. Save and close the config file.
   8. Flash the application by follow the steps mentioned in the page, \ref GETTING_STARTED_FLASH
