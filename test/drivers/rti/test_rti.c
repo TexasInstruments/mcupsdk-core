@@ -312,7 +312,9 @@ static void rti_test_cos_bit(void *args)
 
     RTI_intDisable(CONFIG_RTI0_BASE_ADDR, RTI_TMR_INT_DMA0_FLAG);
 
+    SOC_controlModuleUnlockMMR(SOC_DOMAIN_ID_MAIN, MSS_CTRL_PARTITION0);
     HW_WR_FIELD32(CSL_MSS_CTRL_U_BASE + CSL_MSS_CTRL_RTI1_HALTEN, CSL_MSS_CTRL_RTI1_HALTEN_CR5A0_HALTEN, testParams->enableHalt);
+    SOC_controlModuleLockMMR(SOC_DOMAIN_ID_MAIN, MSS_CTRL_PARTITION0);
 
     /* Enable/Disable Continue on Suspend */
     RTIG_setStallMode(CONFIG_RTI0_BASE_ADDR, testParams->enableContinueOnSuspend);
