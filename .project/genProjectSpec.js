@@ -183,7 +183,7 @@ const utils = {
     },
 
     getSysCfgVersionProjectSpec: () => {
-        return "1.27.0";
+        return "1.28.0";
     },
 
     getCCSVersionProjectSpec: () => {
