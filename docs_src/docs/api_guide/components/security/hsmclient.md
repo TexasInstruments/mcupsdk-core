@@ -124,6 +124,8 @@ One way to define such boundary is to protect some predefined memory region in O
 
 ## HSM Client generic service flow.
 
+\note HsmClient now auto-stages IPC buffers via a driver-owned cache-aligned buffer when arguments aren't cache-line aligned. There is going to be a hit in the performance for the application, against the consistant behaviour. To disable the same disable this setting from hsmclient.h : `HSMCLIENT_HOST_BUFF_ENABLE` (and security library to be rebuilt). Alternatively, user can choose to place the buffer `gHsmClientHostBuff` in shared memory (non-cached), if the Cache Ops are expected to be out of scope of HsmClient drivers. This needs to be taken care by system integrator via the linker settings. This also requires the security library to be rebuilt with the following settings disabled : `HSMCLIENT_CACHE_ENABLE`. Also note that the secure boot message queue is expected to be aligned by the design of secure boot and the size of the secure boot input data cannot fit in the buffer memory and hence no buffer management is enabled for the same.
+
 - Below mentioned are the generic steps that every service request made by HSM client follows except @ref HSM_MSG_BOOT_NOTIFY
 
 
