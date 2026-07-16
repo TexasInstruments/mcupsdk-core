@@ -39,8 +39,15 @@ Below features are supported in the SDK
 \cond SOC_AM243X || SOC_AM64X
 - USB RNDIS Class 
 \endcond
+\cond SOC_AM261X
+- USB Vendor Specific Class 
+\endcond
 
-\note Supported TinyUSB version is [0.14.0](https://github.com/hathach/tinyusb/tree/0.14.0) 
+\if SOC_AM261X
+\note Supported TinyUSB version is [0.20.0](https://github.com/hathach/tinyusb/tree/0.20.0) 
+\else
+\note Supported TinyUSB version is [0.14.0](https://github.com/hathach/tinyusb/tree/0.20.0) 
+\endif
 
 ### USB Device Driver
 \cond SOC_AM243X || SOC_AM64X
@@ -81,7 +88,7 @@ and does the below,
 \endcond
 
 \cond SOC_AM261X
-- TinyUSB Class Drivers Other Than CDC, DFU & NCM.
+- TinyUSB Class Drivers Other Than CDC, DFU, NCM & VSC.
 \endcond
 
 - TinyUSB Host Core Driver and Class Drivers
@@ -128,6 +135,14 @@ and does the below,
 \note 
 	- Due to timings issue UART logs may not give expected performance in debug profile as the code is not optimized. If user needs high verbose logs is recommended to use UART logs in **release profile or use shared memory logging.**
 	- refer \ref KERNEL_DPL_DEBUG_PAGE for more information on **shared memory logging** and how to use it. 
+
+\cond SOC_AM261X
+## USB Benchmarking Performance
+
+For detailed USB performance benchmarking information on AM261x, including throughput measurements, optimization opportunities, and host testing tools, refer to \ref USB_BENCHMARKING_PERFORMANCE.
+
+- \subpage USB_BENCHMARKING_PERFORMANCE
+\endcond
 
 ## Important files and directory structure
 
@@ -205,6 +220,11 @@ and does the below,
 \cond SOC_AM243X || SOC_AM64X
 <tr>
     <td>\ref EXAMPLES_USB_RNDIS
+</tr>
+\endcond
+\cond SOC_AM261X
+<tr>
+    <td>\ref EXAMPLES_USB_VENDOR_ECHO
 </tr>
 \endcond
 <tr><td colspan="1" bgcolor=#F0F0F0> TinyUSB </td></tr>

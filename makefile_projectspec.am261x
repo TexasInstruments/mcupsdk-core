@@ -361,6 +361,16 @@ BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += optiflash_xip_benchmark_l2_64k_am26
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += optiflash_xip_benchmark_l2_64k_am261x-som_r5fss0-0_freertos_ti-arm-clang_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += ocmc_benchmarking_am261x-lp_r5fss0-0_freertos_ti-arm-clang_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += ocmc_benchmarking_am261x-som_r5fss0-0_freertos_ti-arm-clang_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += usb_bulk_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += usb_bulk_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += usb_vendor_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += usb_vendor_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += usb_cdc_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += usb_cdc_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += usb_dfu_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += usb_dfu_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += usb_ncm_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += usb_ncm_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += pmic_esm_level_mode_am261x-lp_r5fss0-0_nortos_ti-arm-clang_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += pmic_esm_level_mode_am261x-lp_r5fss0-0_freertos_ti-arm-clang_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += pmic_esm_level_mode_am261x-som_r5fss0-0_nortos_ti-arm-clang_build
@@ -1752,6 +1762,36 @@ all-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_PRIVATE_ALL)
  ocmc_benchmarking_am261x-som_r5fss0-0_freertos_ti-arm-clang_build:
 	$(MAKE) -C examples/benchmarks/optiflash_benchmark/flash_xip_smart_placement/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec all
 
+ usb_bulk_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_build:
+	$(MAKE) -C examples/benchmarks/usb/usb_bulk_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec all
+
+ usb_bulk_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_build:
+	$(MAKE) -C examples/benchmarks/usb/usb_bulk_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec all
+
+ usb_vendor_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_build:
+	$(MAKE) -C examples/benchmarks/usb/usb_vendor_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec all
+
+ usb_vendor_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_build:
+	$(MAKE) -C examples/benchmarks/usb/usb_vendor_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec all
+
+ usb_cdc_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_build:
+	$(MAKE) -C examples/benchmarks/usb/usb_cdc_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec all
+
+ usb_cdc_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_build:
+	$(MAKE) -C examples/benchmarks/usb/usb_cdc_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec all
+
+ usb_dfu_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_build:
+	$(MAKE) -C examples/benchmarks/usb/usb_dfu_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec all
+
+ usb_dfu_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_build:
+	$(MAKE) -C examples/benchmarks/usb/usb_dfu_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec all
+
+ usb_ncm_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_build:
+	$(MAKE) -C examples/benchmarks/usb/usb_ncm_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec all
+
+ usb_ncm_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_build:
+	$(MAKE) -C examples/benchmarks/usb/usb_ncm_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec all
+
  pmic_esm_level_mode_am261x-lp_r5fss0-0_nortos_ti-arm-clang_build:
 	$(MAKE) -C examples/drivers/pmic/pmic_esm_level_mode/am261x-lp/r5fss0-0_nortos/ti-arm-clang -f makefile_projectspec all
 
@@ -3019,6 +3059,16 @@ BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += optiflash_xip_benchmark_l2_64k_am26
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += optiflash_xip_benchmark_l2_64k_am261x-som_r5fss0-0_freertos_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += ocmc_benchmarking_am261x-lp_r5fss0-0_freertos_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += ocmc_benchmarking_am261x-som_r5fss0-0_freertos_ti-arm-clang_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += usb_bulk_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += usb_bulk_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += usb_vendor_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += usb_vendor_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += usb_cdc_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += usb_cdc_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += usb_dfu_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += usb_dfu_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += usb_ncm_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += usb_ncm_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += pmic_esm_level_mode_am261x-lp_r5fss0-0_nortos_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += pmic_esm_level_mode_am261x-lp_r5fss0-0_freertos_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += pmic_esm_level_mode_am261x-som_r5fss0-0_nortos_ti-arm-clang_clean
@@ -4410,6 +4460,36 @@ clean-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_PRIVATE_ALL)
  ocmc_benchmarking_am261x-som_r5fss0-0_freertos_ti-arm-clang_clean:
 	$(MAKE) -C examples/benchmarks/optiflash_benchmark/flash_xip_smart_placement/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec clean
 
+ usb_bulk_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_clean:
+	$(MAKE) -C examples/benchmarks/usb/usb_bulk_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec clean
+
+ usb_bulk_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_clean:
+	$(MAKE) -C examples/benchmarks/usb/usb_bulk_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec clean
+
+ usb_vendor_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_clean:
+	$(MAKE) -C examples/benchmarks/usb/usb_vendor_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec clean
+
+ usb_vendor_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_clean:
+	$(MAKE) -C examples/benchmarks/usb/usb_vendor_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec clean
+
+ usb_cdc_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_clean:
+	$(MAKE) -C examples/benchmarks/usb/usb_cdc_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec clean
+
+ usb_cdc_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_clean:
+	$(MAKE) -C examples/benchmarks/usb/usb_cdc_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec clean
+
+ usb_dfu_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_clean:
+	$(MAKE) -C examples/benchmarks/usb/usb_dfu_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec clean
+
+ usb_dfu_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_clean:
+	$(MAKE) -C examples/benchmarks/usb/usb_dfu_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec clean
+
+ usb_ncm_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_clean:
+	$(MAKE) -C examples/benchmarks/usb/usb_ncm_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec clean
+
+ usb_ncm_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_clean:
+	$(MAKE) -C examples/benchmarks/usb/usb_ncm_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec clean
+
  pmic_esm_level_mode_am261x-lp_r5fss0-0_nortos_ti-arm-clang_clean:
 	$(MAKE) -C examples/drivers/pmic/pmic_esm_level_mode/am261x-lp/r5fss0-0_nortos/ti-arm-clang -f makefile_projectspec clean
 
@@ -5677,6 +5757,16 @@ BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += optiflash_xip_benchmark_l2_64k_am2
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += optiflash_xip_benchmark_l2_64k_am261x-som_r5fss0-0_freertos_ti-arm-clang_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += ocmc_benchmarking_am261x-lp_r5fss0-0_freertos_ti-arm-clang_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += ocmc_benchmarking_am261x-som_r5fss0-0_freertos_ti-arm-clang_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += usb_bulk_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += usb_bulk_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += usb_vendor_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += usb_vendor_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += usb_cdc_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += usb_cdc_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += usb_dfu_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += usb_dfu_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += usb_ncm_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += usb_ncm_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += pmic_esm_level_mode_am261x-lp_r5fss0-0_nortos_ti-arm-clang_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += pmic_esm_level_mode_am261x-lp_r5fss0-0_freertos_ti-arm-clang_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += pmic_esm_level_mode_am261x-som_r5fss0-0_nortos_ti-arm-clang_export
@@ -7068,6 +7158,36 @@ export-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_PRIVATE_ALL)
  ocmc_benchmarking_am261x-som_r5fss0-0_freertos_ti-arm-clang_export:
 	$(MAKE) -C examples/benchmarks/optiflash_benchmark/flash_xip_smart_placement/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec export
 
+ usb_bulk_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_export:
+	$(MAKE) -C examples/benchmarks/usb/usb_bulk_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec export
+
+ usb_bulk_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_export:
+	$(MAKE) -C examples/benchmarks/usb/usb_bulk_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec export
+
+ usb_vendor_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_export:
+	$(MAKE) -C examples/benchmarks/usb/usb_vendor_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec export
+
+ usb_vendor_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_export:
+	$(MAKE) -C examples/benchmarks/usb/usb_vendor_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec export
+
+ usb_cdc_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_export:
+	$(MAKE) -C examples/benchmarks/usb/usb_cdc_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec export
+
+ usb_cdc_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_export:
+	$(MAKE) -C examples/benchmarks/usb/usb_cdc_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec export
+
+ usb_dfu_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_export:
+	$(MAKE) -C examples/benchmarks/usb/usb_dfu_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec export
+
+ usb_dfu_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_export:
+	$(MAKE) -C examples/benchmarks/usb/usb_dfu_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec export
+
+ usb_ncm_benchmark_am261x-som_r5fss0-0_freertos_ti-arm-clang_export:
+	$(MAKE) -C examples/benchmarks/usb/usb_ncm_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec export
+
+ usb_ncm_benchmark_am261x-lp_r5fss0-0_freertos_ti-arm-clang_export:
+	$(MAKE) -C examples/benchmarks/usb/usb_ncm_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec export
+
  pmic_esm_level_mode_am261x-lp_r5fss0-0_nortos_ti-arm-clang_export:
 	$(MAKE) -C examples/drivers/pmic/pmic_esm_level_mode/am261x-lp/r5fss0-0_nortos/ti-arm-clang -f makefile_projectspec export
 
@@ -8351,6 +8471,16 @@ help:
 	@echo  $(MAKE) -s -C examples/benchmarks/optiflash_benchmark/flash_xip_l2_cache_64k/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/benchmarks/optiflash_benchmark/flash_xip_smart_placement/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/benchmarks/optiflash_benchmark/flash_xip_smart_placement/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/benchmarks/usb/usb_bulk_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/benchmarks/usb/usb_bulk_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/benchmarks/usb/usb_vendor_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/benchmarks/usb/usb_vendor_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/benchmarks/usb/usb_cdc_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/benchmarks/usb/usb_cdc_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/benchmarks/usb/usb_dfu_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/benchmarks/usb/usb_dfu_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/benchmarks/usb/usb_ncm_benchmark/am261x-som/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/benchmarks/usb/usb_ncm_benchmark/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/drivers/pmic/pmic_esm_level_mode/am261x-lp/r5fss0-0_nortos/ti-arm-clang -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/drivers/pmic/pmic_esm_level_mode/am261x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/drivers/pmic/pmic_esm_level_mode/am261x-som/r5fss0-0_nortos/ti-arm-clang -f makefile_projectspec [export all clean]

@@ -29,3 +29,11 @@ This page lists all the examples related to benchmarks of SOC and board peripher
    -# \subpage EXAMPLES_COREMARK
    -# \subpage EXAMPLES_DHRYSTONE
 \endcond
+
+\cond SOC_AM261X
+   -# \subpage EXAMPLES_USB_BULK_BENCHMARK
+   -# \subpage EXAMPLES_USB_VENDOR_BENCHMARK
+   -# \subpage EXAMPLES_USB_CDC_BENCHMARK
+   -# \subpage EXAMPLES_USB_DFU_BENCHMARK
+   -# \subpage EXAMPLES_USB_NCM_BENCHMARK
+\endcond
