@@ -841,7 +841,7 @@ void OSPI_lld_setWriteDummyCycles(OSPILLD_Handle hOspi, uint32_t dummyCycles)
         CSL_REG32_FINS(&pReg->DEV_INSTR_WR_CONFIG_REG, OSPI_FLASH_CFG_DEV_INSTR_WR_CONFIG_REG_DUMMY_WR_CLK_CYCLES_FLD, dummyCycles);
 
         /* Update book-keeping variable in OSPI object */
-        hOspi->rdDummyCycles = dummyCycles;
+        hOspi->wrDummyCycles = dummyCycles;
     }
     else
     {
@@ -1344,7 +1344,7 @@ int32_t OSPI_lld_readDirectDma(OSPILLD_Handle hOspi, OSPI_Transaction *trans)
         /* DMA Copy fails when copying to to certain memory regions. So in this case we switch to normal memcpy
         for copying even if dmaEnable is true. Also do DMA copy only if size > 1KB*/
         uint32_t isDmaCopy = (OSPI_isDmaRestrictedRegion(hOspi, (uint32_t)pDst) == FALSE) &&
-                             (trans->count > OSPI_DMA_COPY_LOWER_LIMIT);
+                             (trans->count >= OSPI_DMA_COPY_LOWER_LIMIT);
 
         if(isDmaCopy == TRUE)
         {
@@ -1609,6 +1609,85 @@ int32_t OSPI_lld_writeCmd(OSPILLD_Handle hOspi, OSPI_WriteCmdParams *wrParams)
     {
         status = OSPI_SYSTEM_FAILURE;
     }
+    return status;
+}
+
+int32_t OSPI_lld_writeDirectDma(OSPILLD_Handle hOspi, OSPI_Transaction *trans)
+{
+    int32_t status = OSPI_SYSTEM_SUCCESS;
+    uint8_t *pSrc;
+    uint8_t *pDst;
+    uint32_t addrOffset;
+    const CSL_ospi_flash_cfgRegs *pReg;
+    OSPILLD_InitHandle hOspiInit;
+
+    if((NULL != hOspi) && (NULL != trans))
+    {
+        pReg = (const CSL_ospi_flash_cfgRegs *)(hOspi->baseAddr);
+        hOspiInit = hOspi->hOspiInit;
+        addrOffset = trans->addrOffset;
+        pSrc = (uint8_t *) trans->buf;
+
+        /* Enable Direct Access Mode */
+        CSL_REG32_FINS(&pReg->CONFIG_REG,
+                    OSPI_FLASH_CFG_CONFIG_REG_ENB_DIR_ACC_CTLR_FLD,
+                    1);
+        CSL_REG32_WR(&pReg->IND_AHB_ADDR_TRIGGER_REG, 0x04000000);
+
+        pDst = (uint8_t *)(hOspiInit->dataBaseAddr + addrOffset);
+
+        uint32_t isDmaCopy = (OSPI_isDmaRestrictedRegion(hOspi, (uint32_t)pSrc) == FALSE) &&
+                             (trans->count >= OSPI_DMA_COPY_LOWER_LIMIT);
+
+        if(isDmaCopy == TRUE)
+        {
+            uint8_t *tempSrc = pSrc;
+            uint8_t *tempDst = pDst;
+            uint32_t remainingBytes = trans->count;
+
+            /* Handle src address alignment to 32B */
+            if(((uint32_t)pSrc % OSPI_DMA_COPY_SRC_ALIGNMENT) != 0)
+            {
+                uint32_t initResidualBytes = OSPI_DMA_COPY_SRC_ALIGNMENT - (((uint32_t)pSrc) % OSPI_DMA_COPY_SRC_ALIGNMENT);
+                OSPI_lld_flashMemcpy(tempDst, tempSrc, initResidualBytes);
+                tempDst += initResidualBytes;
+                tempSrc += initResidualBytes;
+                remainingBytes -= initResidualBytes;
+            }
+
+            /* Handle trailing unaligned bytes */
+            uint32_t unalignedBytes = (remainingBytes % OSPI_DMA_COPY_SIZE_ALIGNMENT);
+            if(unalignedBytes > 0)
+            {
+                tempDst += (remainingBytes - unalignedBytes);
+                tempSrc += (remainingBytes - unalignedBytes);
+                OSPI_lld_flashMemcpy(tempDst, tempSrc, unalignedBytes);
+                tempDst -= (remainingBytes - unalignedBytes);
+                tempSrc -= (remainingBytes - unalignedBytes);
+            }
+
+            if(remainingBytes > 0)
+            {
+                if (trans->transferTimeout == 0)
+                {
+                    trans->transferTimeout = 5000;
+                }
+                hOspi->currTrans->state = OSPI_TRANSFER_MODE_BLOCKING;
+                /* src=RAM buf, dst=PSRAM window */
+                OSPI_dmaCopy(hOspi, tempDst, tempSrc, remainingBytes - unalignedBytes, trans->transferTimeout);
+            }
+        }
+        else
+        {
+            hOspi->currTrans->state = OSPI_TRANSFER_MODE_POLLING;
+            OSPI_lld_flashMemcpy(pDst, pSrc, trans->count);
+        }
+    }
+    else
+    {
+        status = OSPI_LLD_INVALID_PARAM;
+    }
+
     return status;
 }
 

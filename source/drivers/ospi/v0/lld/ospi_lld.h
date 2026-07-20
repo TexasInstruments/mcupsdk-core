@@ -652,6 +652,8 @@ typedef struct
      * */
     uint32_t rdDummyCycles;
     /**< Number of dummy cycles needed for read */
+    uint32_t wrDummyCycles;
+    /**< Number of dummy cycles needed for write */
     uint32_t cmdDummyCycles;
     /**< Number of dummy cycles needed for cmd */
     uint32_t rdDataCapDelay;
@@ -825,6 +827,16 @@ int32_t OSPI_lld_readIndirect(OSPILLD_Handle handle, OSPI_Transaction *trans);
  *  \sa     #OSPI_open
  */
 int32_t OSPI_lld_writeDirect(OSPILLD_Handle handle, OSPI_Transaction *trans);
+
+/**
+ *  \brief  Function to perform DMA-assisted direct writes to PSRAM via DAC
+ *
+ *  \param  handle      #OSPILLD_Handle returned from #OSPI_open()
+ *  \param  trans       Pointer to #OSPI_Transaction
+ *
+ *  \return #SystemP_SUCCESS on success, #SystemP_FAILURE otherwise
+ */
+int32_t OSPI_lld_writeDirectDma(OSPILLD_Handle handle, OSPI_Transaction *trans);
 
 /**
  *  \brief  Function to perform indirect writes to the flash using INDAC controller

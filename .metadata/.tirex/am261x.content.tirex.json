@@ -12592,6 +12592,39 @@
             "example.general"
         ],
         "description": "An OCRAM memory benchmark. CPU is R5FSS0-0 running FREERTOS.",
+        "name": "psram_xip_benchmark",
+        "location": "../../examples/benchmarks/optiflash_benchmark/psram_xip/am261x-lp/r5fss0-0_freertos/ti-arm-clang/example.projectspec",
+        "devtools": [
+            "LP-AM261"
+        ],
+        "kernel": [
+            "freertos"
+        ],
+        "compiler": [
+            "ticlang"
+        ],
+        "subCategories": [
+            "benchmarks",
+            "optiflash_benchmark",
+            "psram_xip",
+            "r5fss0-0_freertos"
+        ],
+        "mainCategories": [
+            [
+                "Examples",
+                "Development Tools"
+            ]
+        ]
+    },
+    {
+        "resourceType": "project.ccs",
+        "resourceClass": [
+            "example"
+        ],
+        "resourceSubClass": [
+            "example.general"
+        ],
+        "description": "An OCRAM memory benchmark. CPU is R5FSS0-0 running FREERTOS.",
         "name": "optiflash_xip_benchmark",
         "location": "../../examples/benchmarks/optiflash_benchmark/flash_xip/am261x-lp/r5fss0-0_freertos/ti-arm-clang/example.projectspec",
         "devtools": [

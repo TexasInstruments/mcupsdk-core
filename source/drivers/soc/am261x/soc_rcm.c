@@ -199,6 +199,11 @@ const SOC_RcmClkSrcInfo gPeripheralClkSrcInfoMap[] =
         .pllId = RCM_PLLID_ETH,
         .hsDivOut = RCM_PLLHSDIV_OUT_0,
     },
+    [SOC_RcmPeripheralClockSource_DPLL_ETH_HSDIV0_CLKOUT2] =
+    {
+        .pllId = RCM_PLLID_ETH,
+        .hsDivOut = RCM_PLLHSDIV_OUT_2,
+    },
 };
 
 
@@ -269,6 +274,7 @@ static uint16_t const gOspiClkSrcValMap[] =
     [SOC_RcmPeripheralClockSource_DPLL_CORE_HSDIV0_CLKOUT2]    = UNSUPPORTED_CLOCK_SOURCE,
     [SOC_RcmPeripheralClockSource_DPLL_CORE_HSDIV0_CLKOUT3]    = 0x666U,
     [SOC_RcmPeripheralClockSource_DPLL_ETH_HSDIV0_CLKOUT0]     = UNSUPPORTED_CLOCK_SOURCE,
+    [SOC_RcmPeripheralClockSource_DPLL_ETH_HSDIV0_CLKOUT2]     = 0x444U,
     [SOC_RcmPeripheralClockSource_DPLL_PER_HSDIV0_CLKOUT0]     = 0x333U,
     [SOC_RcmPeripheralClockSource_DPLL_PER_HSDIV0_CLKOUT2]     = UNSUPPORTED_CLOCK_SOURCE,
 };
@@ -1928,8 +1934,9 @@ static uint32_t SOC_rcmGetEthHSDivOut(uint32_t Finp, bool div2flag, SOC_RcmPllHS
         }
         case RCM_PLLHSDIV_OUT_2:
         {
-            DebugP_assert(FALSE);
-            clkDiv = 0;
+            // DebugP_assert(FALSE);
+            // clkDiv = 0;
+            clkDiv = CSL_FEXT(ptrTopRCMRegs->PLL_ETH_HSDIVIDER_CLKOUT2, TOP_RCM_PLL_ETH_HSDIVIDER_CLKOUT2_DIV);
             break;
         }
         case RCM_PLLHSDIV_OUT_3:
@@ -2202,7 +2209,13 @@ void SOC_rcmEthApllConfig(SOC_RcmPllFoutFreqId outFreqId, SOC_RcmPllHsDivOutConf
         
         }
         /* Eth PLL output 1 not used.Will not configure */
-        /* Eth PLL output 2 not used.Will not configure */
+        if (hsDivCfg->hsdivOutEnMask & RCM_PLL_HSDIV_OUTPUT_ENABLE_2)
+        {
+            // DebugP_assert((Fout % hsDivCfg->hsDivOutFreqHz[RCM_PLL_HSDIV_OUTPUT_IDX2]) == 0);
+            hsDivOutRegVal = Fout / hsDivCfg->hsDivOutFreqHz[RCM_PLL_HSDIV_OUTPUT_IDX2];
+            hsDivOutRegVal--;
+            ptrTopRCMRegs->PLL_ETH_HSDIVIDER_CLKOUT2 = SOC_rcmInsert8 (ptrTopRCMRegs->PLL_ETH_HSDIVIDER_CLKOUT2, 4U, 0U, hsDivOutRegVal);
+        }
         /* Eth PLL output 3 not used.Will not configure */
 
         /* Generate Trigger to latch these values */
@@ -2213,6 +2226,10 @@ void SOC_rcmEthApllConfig(SOC_RcmPllFoutFreqId outFreqId, SOC_RcmPllHsDivOutConf
         if (hsDivCfg->hsdivOutEnMask & RCM_PLL_HSDIV_OUTPUT_ENABLE_0)
         {
             ptrTopRCMRegs->PLL_ETH_HSDIVIDER_CLKOUT0 = SOC_rcmInsert8 (ptrTopRCMRegs->PLL_ETH_HSDIVIDER_CLKOUT0, 8U, 8U, 0x1U);
+        }
+        if (hsDivCfg->hsdivOutEnMask & RCM_PLL_HSDIV_OUTPUT_ENABLE_2)
+        {
+            ptrTopRCMRegs->PLL_ETH_HSDIVIDER_CLKOUT2 = SOC_rcmInsert8 (ptrTopRCMRegs->PLL_ETH_HSDIVIDER_CLKOUT2, 8U, 8U, 0x1U);
         }
 
     }

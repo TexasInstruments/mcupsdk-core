@@ -229,6 +229,7 @@ const example_file_list = [
 	"examples/drivers/ospi/ospi_dual_flash_io/.project/project.js",
 	"examples/drivers/ospi/ospi_psram_io/.project/project_nortos.js",
     "examples/benchmarks/optiflash_benchmark/ocram/.project/project.js",
+	"examples/benchmarks/optiflash_benchmark/psram_xip/.project/project.js",
     "examples/benchmarks/optiflash_benchmark/flash_xip/.project/project.js",
     "examples/benchmarks/optiflash_benchmark/flash_xip_l2_cache_8k/.project/project.js",
     "examples/benchmarks/optiflash_benchmark/flash_xip_l2_cache_16k/.project/project.js",

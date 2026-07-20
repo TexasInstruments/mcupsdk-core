@@ -431,7 +431,6 @@ void OSPI_lld_phyFindRxLow(OSPILLD_Handle hOspi, OSPI_PhyConfig *start, uint32_t
         rdAttackStatus = OSPI_lld_phyReadAttackVector(hOspi, offset);
 
     }
-
 }
 
 void OSPI_lld_phyFindRxHigh(OSPILLD_Handle hOspi, OSPI_PhyConfig *start, uint32_t offset, OSPI_PhyConfig *result)
@@ -812,6 +811,7 @@ int32_t OSPI_lld_phyFindOTP1(OSPILLD_Handle hOspi, uint32_t flashOffset, OSPI_Ph
             return status;
         }
     }
+
     /*
      * Check a different point if the rxLow and rxHigh are on the same rdDelay.
      * This avoids mistaking the metastability gap for an rxDLL boundary
@@ -987,6 +987,7 @@ int32_t OSPI_lld_phyFindOTP1(OSPILLD_Handle hOspi, uint32_t flashOffset, OSPI_Ph
         {
             rxHigh = backupPoint;
         }
+
     }
 
     /***************************** GOLDEN Tx_Low Search *********************/
@@ -1012,6 +1013,7 @@ int32_t OSPI_lld_phyFindOTP1(OSPILLD_Handle hOspi, uint32_t flashOffset, OSPI_Ph
             return status;
         }
     }
+
     /***************************** GOLDEN Tx_High Search *********************/
     /*
      * Find txDLL Max
@@ -1039,7 +1041,6 @@ int32_t OSPI_lld_phyFindOTP1(OSPILLD_Handle hOspi, uint32_t flashOffset, OSPI_Ph
      */
     if(txLow.rdDelay == txHigh.rdDelay)
     {
-
         /***************************** BACKUP Tx_Low Search *********************/
         /* Look for txDLL boundaries at 3/4 of rxDLL window */
         /* Find txDLL Min */
@@ -1162,6 +1163,7 @@ int32_t OSPI_lld_phyFindOTP1(OSPILLD_Handle hOspi, uint32_t flashOffset, OSPI_Ph
 
     /* Slope and Intercept*/
     slope = ((float)topRight.rxDLL-(float)bottomLeft.rxDLL)/((float)topRight.txDLL-(float)bottomLeft.txDLL);
+
     /* Binary Search */
     OSPI_PhyConfig left, right;
     /* Search along the diagonal between corners */
@@ -1288,7 +1290,7 @@ int32_t OSPI_lld_phyFindOTP1(OSPILLD_Handle hOspi, uint32_t flashOffset, OSPI_Ph
         otp->rdDelay = 0;
     }
 
-        return status;
+    return status;
 }
 
 int32_t OSPI_lld_phyTuneDDR(OSPILLD_Handle hOspi, uint32_t flashOffset)
