@@ -35,6 +35,21 @@ $ npm install yargs@16
 
 \note The script is not validated for part migration yet.
 
+\cond SOC_AM261X
+## Migrating examples to AM261x variant/package
+
+The AM261x device supports package and variant migrations:
+
+- **Packages**: ZFG, ZCZ, ZEJ, ZNC
+- **Variants**: 500MHz (default) and 400MHz (add _400 suffix)
+
+Examples:
+- AM261x_ZFG → AM261x_ZNC
+- AM261x_ZNC → AM261x_ZNC_400
+- AM261x_ZFG → AM261x_ZNC_400
+
+\endcond
+
 \cond SOC_AM263PX
 ## Migrating examples to SIP (@VAR_SOC_MIGRATE_TO_PACKAGE) package
 \endcond
@@ -50,12 +65,21 @@ In this case, navigate to migration_script folder using:
     $ cd tools/migration_script
 
 
+\cond SOC_AM261X
+For example, let's say you want to switch all the AM261x examples in the whole of SDK from package **ZFG** to **ZNC_400** (ZNC package with 400MHz variant). Then, enter this command in your terminal:
+
+    $ node migrate.js --product {your_sdk_path}/.metadata/product.json --sourceDevice AM261x_ZFG --destinationDevice AM261x_ZNC_400 --sourcePackage ZFG --destinationPackage ZNC --migratePath {your_sdk_path}
+
+The arguments **sourceDevice** and **destinationDevice** are case sensitive. 
+\endcond
+
+\cond SOC_AM263PX || SOC_AM273X
 For example, let's say you want to switch all the @VAR_SOC_NAME examples in the whole of SDK from package **@VAR_SOC_DEFAULT_PACKAGE** to **@VAR_SOC_MIGRATE_TO_PACKAGE**. Then, enter this command in your terminal:
 
     $ node migrate.js --product {your_sdk_path}/.metadata/product.json --sourceDevice @VAR_SOC_NAME --destinationDevice @VAR_SOC_NAME --sourcePackage @VAR_SOC_DEFAULT_PACKAGE --destinationPackage @VAR_SOC_MIGRATE_TO_PACKAGE --migratePath {your_sdk_path}
 
-
 The arguments **sourceDevice** and **destinationDevice** are same in this case, both @VAR_SOC_NAME.
+\endcond
 
 When you run this command, the migrate.js script recursively traverses through the whole SDK path, searches for all the examples that are currently in **sourcePackage**, and then migrates those examples to **destinationPackage**.
 
