@@ -19,6 +19,7 @@ FILES_common := \
     ethphy_dp83869.c \
     ethphy_dp83826e.c \
     phy_common_priv.c \
+    generic_phy.c \
     dp83tc812.c \
     dp83tg720.c \
     dp83869.c \
@@ -34,6 +35,10 @@ FILES_common := \
     nor_spi_sfdp.c \
     ioexp_tca6424.c \
     ioexp_tca6416.c \
+    tida010997.c \
+    hdc3020.c \
+    bmi270.c \
+    bmi270_firmware.c \
 
 FILES_PATH_common = \
     eeprom \
@@ -45,6 +50,9 @@ FILES_PATH_common = \
     flash/ospi \
     led \
     ioexp \
+    tida010997 \
+    tida010997/imu \
+    tida010997/humidity_temperature \
 
 INCLUDES_common := \
     -I${CG_TOOL_ROOT}/include/c \

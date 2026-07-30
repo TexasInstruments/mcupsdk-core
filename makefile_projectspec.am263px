@@ -2219,6 +2219,7 @@ all-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_PRIVATE_ALL)
 
  task_switch_mpu_am263px-cc_r5fss0-0_freertos_mpu_ti-arm-clang_build:
 	$(MAKE) -C examples/kernel/freertos/task_switch_mpu/am263px-cc/r5fss0-0_freertos_mpu/ti-arm-clang -f makefile_projectspec all
+
  task_switch_am263px-cc_r5fss0-0_threadx_ti-arm-clang_build:
 	$(MAKE) -C examples/kernel/threadx/task_switch/am263px-cc/r5fss0-0_threadx/ti-arm-clang -f makefile_projectspec all
 
@@ -5104,6 +5105,7 @@ clean-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_PRIVATE_ALL)
 
  task_switch_mpu_am263px-cc_r5fss0-0_freertos_mpu_ti-arm-clang_clean:
 	$(MAKE) -C examples/kernel/freertos/task_switch_mpu/am263px-cc/r5fss0-0_freertos_mpu/ti-arm-clang -f makefile_projectspec clean
+
  task_switch_am263px-cc_r5fss0-0_threadx_ti-arm-clang_clean:
 	$(MAKE) -C examples/kernel/threadx/task_switch/am263px-cc/r5fss0-0_threadx/ti-arm-clang -f makefile_projectspec clean
 
@@ -7989,6 +7991,7 @@ export-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_PRIVATE_ALL)
 
  task_switch_mpu_am263px-cc_r5fss0-0_freertos_mpu_ti-arm-clang_export:
 	$(MAKE) -C examples/kernel/freertos/task_switch_mpu/am263px-cc/r5fss0-0_freertos_mpu/ti-arm-clang -f makefile_projectspec export
+
  task_switch_am263px-cc_r5fss0-0_threadx_ti-arm-clang_export:
 	$(MAKE) -C examples/kernel/threadx/task_switch/am263px-cc/r5fss0-0_threadx/ti-arm-clang -f makefile_projectspec export
 

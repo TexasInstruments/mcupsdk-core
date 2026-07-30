@@ -79,6 +79,7 @@ postBuild: corebuild
 	$(MAKE) $(MULTI_CORE_BOOTIMAGE_NAME_MCELF)
 ifeq ($(DEVICE_TYPE), HS)
 	$(MAKE) $(MULTI_CORE_BOOTIMAGE_NAME_MCELF_HS)
+else
 endif
 
 
@@ -135,6 +136,7 @@ clean:
 	$(RM) $(MULTI_CORE_BOOTIMAGE_NAME_SIGNED)
 	$(RM) $(MULTI_CORE_BOOTIMAGE_NAME_XIP)
 	$(RM) $(MULTI_CORE_BOOTIMAGE_NAME_MCELF)
+	$(RM) $(MULTI_CORE_BOOTIMAGE_NAME_MCELF_HS)
 
 scrub:
 	$(MAKE) -C ../r5fss0-0_threadx/ti-arm-clang/ scrub
@@ -174,7 +176,7 @@ syscfg:
 	$(SYSCFG_NODE) $(SYSCFG_CLI_PATH)/dist/cli.js --product $(SYSCFG_SDKPRODUCT) $(CORES)
 
 syscfg-gui:
-	$(SYSCFG_NWJS) $(SYSCFG_PATH) --product $(SYSCFG_SDKPRODUCT) --device AM263Px --part AM263P4 --package ZCZ_S $(CORES)
+	$(SYSCFG_GUI_SCRIPT) --product $(SYSCFG_SDKPRODUCT) --device AM263Px --part AM263P4 --package ZCZ_S $(CORES)
 
 #
 # Generation of multi-core boot image which can be loaded by Secondary Boot Loader (SBL)

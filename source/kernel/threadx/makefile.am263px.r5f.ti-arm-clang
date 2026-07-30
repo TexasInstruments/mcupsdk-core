@@ -252,6 +252,7 @@ ASMFILES_common := \
 
 FILES_PATH_common = \
     ${MCU_PLUS_SDK_PATH}/source/kernel/nortos/dpl/r5 \
+    ${MCU_PLUS_SDK_PATH}/source/kernel/nortos/dpl/r5/ti-arm-clang \
     ${MCU_PLUS_SDK_PATH}/source/kernel/nortos/dpl/common \
     ${MCU_PLUS_SDK_PATH}/source/kernel/threadx/threadx_src/common/src \
     ${MCU_PLUS_SDK_PATH}/source/kernel/threadx/ports/TI_ARM_CLANG/ARM_CR5F/src \
@@ -315,9 +316,6 @@ CFLAGS := $(CFLAGS_common) $(CFLAGS_$(PROFILE))
 ASMFLAGS := $(CFLAGS_common) $(CFLAGS_$(PROFILE))
 ifeq ($(INSTRUMENTATION_MODE), yes)
 CFLAGS += -fprofile-instr-generate -fcoverage-mapping
-endif
-ifeq ($(CPLUSPLUS_BUILD), yes)
-CFLAGS += $(CFLAGS_cpp_common)
 endif
 DEFINES := $(DEFINES_common) $(DEFINES_$(PROFILE))
 INCLUDES := $(INCLUDES_common) $(INCLUDE_$(PROFILE))

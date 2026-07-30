@@ -30,9 +30,9 @@ oeconfig?=None
 BOOTIMAGE_NAME_MCELF:=ospi_flash_io.$(PROFILE).mcelf
 BOOTIMAGE_NAME_MCELF_HS:=ospi_flash_io.$(PROFILE).mcelf.hs
 TARGETS := $(BOOTIMAGE_NAME_MCELF)
-
 ifeq ($(DEVICE_TYPE), HS)
    TARGETS += $(BOOTIMAGE_NAME_MCELF_HS)
+else
 endif
 
 FILES_common := \
@@ -224,6 +224,7 @@ ifeq ($(OS),Windows_NT)
 	$(RM) \*.mcelf_xip
 	$(RM) \*.mcelf-enc
 	$(RM) \*.mcelf.hs
+	$(RM) \*.mcelf.hs_fs
 else
 	$(RM) *.out
 	$(RM) *.map
@@ -237,6 +238,7 @@ else
 	$(RM) *.mcelf_xip
 	$(RM) *.mcelf-enc
 	$(RM) *.mcelf.hs
+	$(RM) *.mcelf.hs_fs
 endif
 	$(RMDIR) generated
 
@@ -258,7 +260,7 @@ syscfg: ../example.syscfg
 endif
 
 syscfg-gui:
-	$(SYSCFG_NWJS) $(SYSCFG_PATH) --product $(SYSCFG_SDKPRODUCT) --device AM263Px --context r5fss0-0 --part AM263P4 --package ZCZ_S --output generated/  ../example.syscfg
+	$(SYSCFG_GUI_SCRIPT) --product $(SYSCFG_SDKPRODUCT) --device AM263Px --context r5fss0-0 --part AM263P4 --package ZCZ_S --output generated/  ../example.syscfg
 
 #
 # Generation of boot image which can be loaded by Secondary Boot Loader (SBL)

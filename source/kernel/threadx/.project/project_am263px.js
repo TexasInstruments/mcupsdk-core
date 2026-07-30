@@ -258,6 +258,7 @@ const filedirs = {
     common: [
         // picked from nortos DPL
         "${MCU_PLUS_SDK_PATH}/source/kernel/nortos/dpl/r5",
+        "${MCU_PLUS_SDK_PATH}/source/kernel/nortos/dpl/r5/ti-arm-clang",
         "${MCU_PLUS_SDK_PATH}/source/kernel/nortos/dpl/common",
         "${MCU_PLUS_SDK_PATH}/source/kernel/threadx/threadx_src/common/src",
         "${MCU_PLUS_SDK_PATH}/source/kernel/threadx/ports/TI_ARM_CLANG/ARM_CR5F/src",
@@ -308,6 +309,7 @@ function getComponentBuildProperty(buildOption) {
     build_property.filedirs = filedirs;
     build_property.files = files;
     build_property.asmfiles = asmfiles;
+    build_property.ignore_cpp = true;
     if(buildOption.cgt.match(/ti-arm-clang*/)) {
         build_property.cflags = cflags;
     }
