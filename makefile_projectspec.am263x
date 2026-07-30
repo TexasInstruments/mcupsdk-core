@@ -401,8 +401,10 @@ BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += mcspi_loopback_turbo_mode_am263x-lp
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += mcspi_loopback_turbo_mode_am263x-lp_r5fss0-0_freertos_ti-arm-clang_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += hello_world_am263x-cc_r5fss0-0_nortos_ti-arm-clang_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += hello_world_am263x-cc_r5fss0-0_freertos_ti-arm-clang_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += hello_world_am263x-cc_r5fss0-0_threadx_ti-arm-clang_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += hello_world_am263x-lp_r5fss0-0_nortos_ti-arm-clang_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += hello_world_am263x-lp_r5fss0-0_freertos_ti-arm-clang_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += hello_world_am263x-lp_r5fss0-0_threadx_ti-arm-clang_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += hello_world_board_syscfg_am263x-cc_r5fss0-0_nortos_ti-arm-clang_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += hello_world_board_syscfg_am263x-cc_r5fss0-0_freertos_ti-arm-clang_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += hello_world_board_syscfg_am263x-lp_r5fss0-0_nortos_ti-arm-clang_build
@@ -438,6 +440,8 @@ BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += posix_demo_am263x-cc_r5fss0-0_freer
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += posix_demo_am263x-lp_r5fss0-0_freertos_ti-arm-clang_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += task_switch_am263x-cc_r5fss0-0_freertos_ti-arm-clang_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += task_switch_am263x-lp_r5fss0-0_freertos_ti-arm-clang_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += task_switch_am263x-cc_r5fss0-0_threadx_ti-arm-clang_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += task_switch_am263x-lp_r5fss0-0_threadx_ti-arm-clang_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += task_switch_mpu_am263x-lp_r5fss0-0_freertos_mpu_ti-arm-clang_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += task_switch_mpu_am263x-cc_r5fss0-0_freertos_mpu_ti-arm-clang_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += basic_smart_placement_am263x-cc_r5fss0-0_nortos_ti-arm-clang_build
@@ -588,7 +592,9 @@ BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += i2c_repeated_start_dma_am263x-lp_sy
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += i2c_dma_read_write_am263x-lp_system_nortos_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += i2c_peripheral_transfer_am263x-lp_system_freertos_nortos_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += ipc_notify_echo_am263x-cc_system_freertos_nortos_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += ipc_notify_echo_am263x-cc_system_threadx_nortos_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += ipc_notify_echo_am263x-lp_system_freertos_nortos_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += ipc_notify_echo_am263x-lp_system_threadx_nortos_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += ipc_rpmsg_echo_am263x-cc_system_freertos_nortos_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += ipc_rpmsg_echo_am263x-lp_system_freertos_nortos_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += ipc_rpmsg_echo_callback_am263x-cc_system_freertos_build
@@ -605,6 +611,8 @@ BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += empty_am263x-cc_system_freertos_bui
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += empty_am263x-lp_system_freertos_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += empty_am263x-cc_system_nortos_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += empty_am263x-lp_system_nortos_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += empty_am263x-cc_system_threadx_build
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += empty_am263x-lp_system_threadx_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += wfi_standby_demo_am263x-cc_system_nortos_build
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_ALL += sdl_stc_am263x-cc_system_nortos_nortos_build
 
@@ -1829,11 +1837,17 @@ all-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_PRIVATE_ALL)
  hello_world_am263x-cc_r5fss0-0_freertos_ti-arm-clang_build:
 	$(MAKE) -C examples/hello_world/am263x-cc/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec all
 
+ hello_world_am263x-cc_r5fss0-0_threadx_ti-arm-clang_build:
+	$(MAKE) -C examples/hello_world/am263x-cc/r5fss0-0_threadx/ti-arm-clang -f makefile_projectspec all
+
  hello_world_am263x-lp_r5fss0-0_nortos_ti-arm-clang_build:
 	$(MAKE) -C examples/hello_world/am263x-lp/r5fss0-0_nortos/ti-arm-clang -f makefile_projectspec all
 
  hello_world_am263x-lp_r5fss0-0_freertos_ti-arm-clang_build:
 	$(MAKE) -C examples/hello_world/am263x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec all
+
+ hello_world_am263x-lp_r5fss0-0_threadx_ti-arm-clang_build:
+	$(MAKE) -C examples/hello_world/am263x-lp/r5fss0-0_threadx/ti-arm-clang -f makefile_projectspec all
 
  hello_world_board_syscfg_am263x-cc_r5fss0-0_nortos_ti-arm-clang_build:
 	$(MAKE) -C examples/hello_world_board_syscfg/am263x-cc/r5fss0-0_nortos/ti-arm-clang -f makefile_projectspec all
@@ -1939,6 +1953,12 @@ all-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_PRIVATE_ALL)
 
  task_switch_am263x-lp_r5fss0-0_freertos_ti-arm-clang_build:
 	$(MAKE) -C examples/kernel/freertos/task_switch/am263x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec all
+
+ task_switch_am263x-cc_r5fss0-0_threadx_ti-arm-clang_build:
+	$(MAKE) -C examples/kernel/threadx/task_switch/am263x-cc/r5fss0-0_threadx/ti-arm-clang -f makefile_projectspec all
+
+ task_switch_am263x-lp_r5fss0-0_threadx_ti-arm-clang_build:
+	$(MAKE) -C examples/kernel/threadx/task_switch/am263x-lp/r5fss0-0_threadx/ti-arm-clang -f makefile_projectspec all
 
  task_switch_mpu_am263x-lp_r5fss0-0_freertos_mpu_ti-arm-clang_build:
 	$(MAKE) -C examples/kernel/freertos/task_switch_mpu/am263x-lp/r5fss0-0_freertos_mpu/ti-arm-clang -f makefile_projectspec all
@@ -2426,8 +2446,14 @@ all-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_PRIVATE_ALL)
  ipc_notify_echo_am263x-cc_system_freertos_nortos_build:
 	$(MAKE) -C examples/drivers/ipc/ipc_notify_echo/am263x-cc/system_freertos_nortos -f makefile_projectspec all
 
+ ipc_notify_echo_am263x-cc_system_threadx_nortos_build:
+	$(MAKE) -C examples/drivers/ipc/ipc_notify_echo/am263x-cc/system_threadx_nortos -f makefile_projectspec all
+
  ipc_notify_echo_am263x-lp_system_freertos_nortos_build:
 	$(MAKE) -C examples/drivers/ipc/ipc_notify_echo/am263x-lp/system_freertos_nortos -f makefile_projectspec all
+
+ ipc_notify_echo_am263x-lp_system_threadx_nortos_build:
+	$(MAKE) -C examples/drivers/ipc/ipc_notify_echo/am263x-lp/system_threadx_nortos -f makefile_projectspec all
 
  ipc_rpmsg_echo_am263x-cc_system_freertos_nortos_build:
 	$(MAKE) -C examples/drivers/ipc/ipc_rpmsg_echo/am263x-cc/system_freertos_nortos -f makefile_projectspec all
@@ -2476,6 +2502,12 @@ all-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_BUILD_PRIVATE_ALL)
 
  empty_am263x-lp_system_nortos_build:
 	$(MAKE) -C examples/empty/am263x-lp/system_nortos -f makefile_projectspec all
+
+ empty_am263x-cc_system_threadx_build:
+	$(MAKE) -C examples/empty/am263x-cc/system_threadx -f makefile_projectspec all
+
+ empty_am263x-lp_system_threadx_build:
+	$(MAKE) -C examples/empty/am263x-lp/system_threadx -f makefile_projectspec all
 
  wfi_standby_demo_am263x-cc_system_nortos_build:
 	$(MAKE) -C examples/kernel/nortos/wfi_standby_demo/am263x-cc/system_nortos -f makefile_projectspec all
@@ -2887,8 +2919,10 @@ BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += mcspi_loopback_turbo_mode_am263x-lp
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += mcspi_loopback_turbo_mode_am263x-lp_r5fss0-0_freertos_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += hello_world_am263x-cc_r5fss0-0_nortos_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += hello_world_am263x-cc_r5fss0-0_freertos_ti-arm-clang_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += hello_world_am263x-cc_r5fss0-0_threadx_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += hello_world_am263x-lp_r5fss0-0_nortos_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += hello_world_am263x-lp_r5fss0-0_freertos_ti-arm-clang_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += hello_world_am263x-lp_r5fss0-0_threadx_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += hello_world_board_syscfg_am263x-cc_r5fss0-0_nortos_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += hello_world_board_syscfg_am263x-cc_r5fss0-0_freertos_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += hello_world_board_syscfg_am263x-lp_r5fss0-0_nortos_ti-arm-clang_clean
@@ -2924,6 +2958,8 @@ BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += posix_demo_am263x-cc_r5fss0-0_freer
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += posix_demo_am263x-lp_r5fss0-0_freertos_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += task_switch_am263x-cc_r5fss0-0_freertos_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += task_switch_am263x-lp_r5fss0-0_freertos_ti-arm-clang_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += task_switch_am263x-cc_r5fss0-0_threadx_ti-arm-clang_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += task_switch_am263x-lp_r5fss0-0_threadx_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += task_switch_mpu_am263x-lp_r5fss0-0_freertos_mpu_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += task_switch_mpu_am263x-cc_r5fss0-0_freertos_mpu_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += basic_smart_placement_am263x-cc_r5fss0-0_nortos_ti-arm-clang_clean
@@ -3074,7 +3110,9 @@ BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += i2c_repeated_start_dma_am263x-lp_sy
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += i2c_dma_read_write_am263x-lp_system_nortos_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += i2c_peripheral_transfer_am263x-lp_system_freertos_nortos_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += ipc_notify_echo_am263x-cc_system_freertos_nortos_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += ipc_notify_echo_am263x-cc_system_threadx_nortos_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += ipc_notify_echo_am263x-lp_system_freertos_nortos_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += ipc_notify_echo_am263x-lp_system_threadx_nortos_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += ipc_rpmsg_echo_am263x-cc_system_freertos_nortos_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += ipc_rpmsg_echo_am263x-lp_system_freertos_nortos_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += ipc_rpmsg_echo_callback_am263x-cc_system_freertos_clean
@@ -3091,6 +3129,8 @@ BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += empty_am263x-cc_system_freertos_cle
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += empty_am263x-lp_system_freertos_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += empty_am263x-cc_system_nortos_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += empty_am263x-lp_system_nortos_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += empty_am263x-cc_system_threadx_clean
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += empty_am263x-lp_system_threadx_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += wfi_standby_demo_am263x-cc_system_nortos_clean
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_ALL += sdl_stc_am263x-cc_system_nortos_nortos_clean
 
@@ -4315,11 +4355,17 @@ clean-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_PRIVATE_ALL)
  hello_world_am263x-cc_r5fss0-0_freertos_ti-arm-clang_clean:
 	$(MAKE) -C examples/hello_world/am263x-cc/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec clean
 
+ hello_world_am263x-cc_r5fss0-0_threadx_ti-arm-clang_clean:
+	$(MAKE) -C examples/hello_world/am263x-cc/r5fss0-0_threadx/ti-arm-clang -f makefile_projectspec clean
+
  hello_world_am263x-lp_r5fss0-0_nortos_ti-arm-clang_clean:
 	$(MAKE) -C examples/hello_world/am263x-lp/r5fss0-0_nortos/ti-arm-clang -f makefile_projectspec clean
 
  hello_world_am263x-lp_r5fss0-0_freertos_ti-arm-clang_clean:
 	$(MAKE) -C examples/hello_world/am263x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec clean
+
+ hello_world_am263x-lp_r5fss0-0_threadx_ti-arm-clang_clean:
+	$(MAKE) -C examples/hello_world/am263x-lp/r5fss0-0_threadx/ti-arm-clang -f makefile_projectspec clean
 
  hello_world_board_syscfg_am263x-cc_r5fss0-0_nortos_ti-arm-clang_clean:
 	$(MAKE) -C examples/hello_world_board_syscfg/am263x-cc/r5fss0-0_nortos/ti-arm-clang -f makefile_projectspec clean
@@ -4425,6 +4471,12 @@ clean-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_PRIVATE_ALL)
 
  task_switch_am263x-lp_r5fss0-0_freertos_ti-arm-clang_clean:
 	$(MAKE) -C examples/kernel/freertos/task_switch/am263x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec clean
+
+ task_switch_am263x-cc_r5fss0-0_threadx_ti-arm-clang_clean:
+	$(MAKE) -C examples/kernel/threadx/task_switch/am263x-cc/r5fss0-0_threadx/ti-arm-clang -f makefile_projectspec clean
+
+ task_switch_am263x-lp_r5fss0-0_threadx_ti-arm-clang_clean:
+	$(MAKE) -C examples/kernel/threadx/task_switch/am263x-lp/r5fss0-0_threadx/ti-arm-clang -f makefile_projectspec clean
 
  task_switch_mpu_am263x-lp_r5fss0-0_freertos_mpu_ti-arm-clang_clean:
 	$(MAKE) -C examples/kernel/freertos/task_switch_mpu/am263x-lp/r5fss0-0_freertos_mpu/ti-arm-clang -f makefile_projectspec clean
@@ -4912,8 +4964,14 @@ clean-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_PRIVATE_ALL)
  ipc_notify_echo_am263x-cc_system_freertos_nortos_clean:
 	$(MAKE) -C examples/drivers/ipc/ipc_notify_echo/am263x-cc/system_freertos_nortos -f makefile_projectspec clean
 
+ ipc_notify_echo_am263x-cc_system_threadx_nortos_clean:
+	$(MAKE) -C examples/drivers/ipc/ipc_notify_echo/am263x-cc/system_threadx_nortos -f makefile_projectspec clean
+
  ipc_notify_echo_am263x-lp_system_freertos_nortos_clean:
 	$(MAKE) -C examples/drivers/ipc/ipc_notify_echo/am263x-lp/system_freertos_nortos -f makefile_projectspec clean
+
+ ipc_notify_echo_am263x-lp_system_threadx_nortos_clean:
+	$(MAKE) -C examples/drivers/ipc/ipc_notify_echo/am263x-lp/system_threadx_nortos -f makefile_projectspec clean
 
  ipc_rpmsg_echo_am263x-cc_system_freertos_nortos_clean:
 	$(MAKE) -C examples/drivers/ipc/ipc_rpmsg_echo/am263x-cc/system_freertos_nortos -f makefile_projectspec clean
@@ -4962,6 +5020,12 @@ clean-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_CLEAN_PRIVATE_ALL)
 
  empty_am263x-lp_system_nortos_clean:
 	$(MAKE) -C examples/empty/am263x-lp/system_nortos -f makefile_projectspec clean
+
+ empty_am263x-cc_system_threadx_clean:
+	$(MAKE) -C examples/empty/am263x-cc/system_threadx -f makefile_projectspec clean
+
+ empty_am263x-lp_system_threadx_clean:
+	$(MAKE) -C examples/empty/am263x-lp/system_threadx -f makefile_projectspec clean
 
  wfi_standby_demo_am263x-cc_system_nortos_clean:
 	$(MAKE) -C examples/kernel/nortos/wfi_standby_demo/am263x-cc/system_nortos -f makefile_projectspec clean
@@ -5373,8 +5437,10 @@ BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += mcspi_loopback_turbo_mode_am263x-l
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += mcspi_loopback_turbo_mode_am263x-lp_r5fss0-0_freertos_ti-arm-clang_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += hello_world_am263x-cc_r5fss0-0_nortos_ti-arm-clang_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += hello_world_am263x-cc_r5fss0-0_freertos_ti-arm-clang_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += hello_world_am263x-cc_r5fss0-0_threadx_ti-arm-clang_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += hello_world_am263x-lp_r5fss0-0_nortos_ti-arm-clang_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += hello_world_am263x-lp_r5fss0-0_freertos_ti-arm-clang_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += hello_world_am263x-lp_r5fss0-0_threadx_ti-arm-clang_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += hello_world_board_syscfg_am263x-cc_r5fss0-0_nortos_ti-arm-clang_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += hello_world_board_syscfg_am263x-cc_r5fss0-0_freertos_ti-arm-clang_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += hello_world_board_syscfg_am263x-lp_r5fss0-0_nortos_ti-arm-clang_export
@@ -5410,6 +5476,8 @@ BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += posix_demo_am263x-cc_r5fss0-0_free
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += posix_demo_am263x-lp_r5fss0-0_freertos_ti-arm-clang_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += task_switch_am263x-cc_r5fss0-0_freertos_ti-arm-clang_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += task_switch_am263x-lp_r5fss0-0_freertos_ti-arm-clang_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += task_switch_am263x-cc_r5fss0-0_threadx_ti-arm-clang_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += task_switch_am263x-lp_r5fss0-0_threadx_ti-arm-clang_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += task_switch_mpu_am263x-lp_r5fss0-0_freertos_mpu_ti-arm-clang_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += task_switch_mpu_am263x-cc_r5fss0-0_freertos_mpu_ti-arm-clang_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += basic_smart_placement_am263x-cc_r5fss0-0_nortos_ti-arm-clang_export
@@ -5560,7 +5628,9 @@ BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += i2c_repeated_start_dma_am263x-lp_s
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += i2c_dma_read_write_am263x-lp_system_nortos_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += i2c_peripheral_transfer_am263x-lp_system_freertos_nortos_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += ipc_notify_echo_am263x-cc_system_freertos_nortos_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += ipc_notify_echo_am263x-cc_system_threadx_nortos_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += ipc_notify_echo_am263x-lp_system_freertos_nortos_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += ipc_notify_echo_am263x-lp_system_threadx_nortos_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += ipc_rpmsg_echo_am263x-cc_system_freertos_nortos_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += ipc_rpmsg_echo_am263x-lp_system_freertos_nortos_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += ipc_rpmsg_echo_callback_am263x-cc_system_freertos_export
@@ -5577,6 +5647,8 @@ BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += empty_am263x-cc_system_freertos_ex
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += empty_am263x-lp_system_freertos_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += empty_am263x-cc_system_nortos_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += empty_am263x-lp_system_nortos_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += empty_am263x-cc_system_threadx_export
+BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += empty_am263x-lp_system_threadx_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += wfi_standby_demo_am263x-cc_system_nortos_export
 BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_ALL += sdl_stc_am263x-cc_system_nortos_nortos_export
 
@@ -6801,11 +6873,17 @@ export-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_PRIVATE_ALL)
  hello_world_am263x-cc_r5fss0-0_freertos_ti-arm-clang_export:
 	$(MAKE) -C examples/hello_world/am263x-cc/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec export
 
+ hello_world_am263x-cc_r5fss0-0_threadx_ti-arm-clang_export:
+	$(MAKE) -C examples/hello_world/am263x-cc/r5fss0-0_threadx/ti-arm-clang -f makefile_projectspec export
+
  hello_world_am263x-lp_r5fss0-0_nortos_ti-arm-clang_export:
 	$(MAKE) -C examples/hello_world/am263x-lp/r5fss0-0_nortos/ti-arm-clang -f makefile_projectspec export
 
  hello_world_am263x-lp_r5fss0-0_freertos_ti-arm-clang_export:
 	$(MAKE) -C examples/hello_world/am263x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec export
+
+ hello_world_am263x-lp_r5fss0-0_threadx_ti-arm-clang_export:
+	$(MAKE) -C examples/hello_world/am263x-lp/r5fss0-0_threadx/ti-arm-clang -f makefile_projectspec export
 
  hello_world_board_syscfg_am263x-cc_r5fss0-0_nortos_ti-arm-clang_export:
 	$(MAKE) -C examples/hello_world_board_syscfg/am263x-cc/r5fss0-0_nortos/ti-arm-clang -f makefile_projectspec export
@@ -6911,6 +6989,12 @@ export-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_PRIVATE_ALL)
 
  task_switch_am263x-lp_r5fss0-0_freertos_ti-arm-clang_export:
 	$(MAKE) -C examples/kernel/freertos/task_switch/am263x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec export
+
+ task_switch_am263x-cc_r5fss0-0_threadx_ti-arm-clang_export:
+	$(MAKE) -C examples/kernel/threadx/task_switch/am263x-cc/r5fss0-0_threadx/ti-arm-clang -f makefile_projectspec export
+
+ task_switch_am263x-lp_r5fss0-0_threadx_ti-arm-clang_export:
+	$(MAKE) -C examples/kernel/threadx/task_switch/am263x-lp/r5fss0-0_threadx/ti-arm-clang -f makefile_projectspec export
 
  task_switch_mpu_am263x-lp_r5fss0-0_freertos_mpu_ti-arm-clang_export:
 	$(MAKE) -C examples/kernel/freertos/task_switch_mpu/am263x-lp/r5fss0-0_freertos_mpu/ti-arm-clang -f makefile_projectspec export
@@ -7398,8 +7482,14 @@ export-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_PRIVATE_ALL)
  ipc_notify_echo_am263x-cc_system_freertos_nortos_export:
 	$(MAKE) -C examples/drivers/ipc/ipc_notify_echo/am263x-cc/system_freertos_nortos -f makefile_projectspec export
 
+ ipc_notify_echo_am263x-cc_system_threadx_nortos_export:
+	$(MAKE) -C examples/drivers/ipc/ipc_notify_echo/am263x-cc/system_threadx_nortos -f makefile_projectspec export
+
  ipc_notify_echo_am263x-lp_system_freertos_nortos_export:
 	$(MAKE) -C examples/drivers/ipc/ipc_notify_echo/am263x-lp/system_freertos_nortos -f makefile_projectspec export
+
+ ipc_notify_echo_am263x-lp_system_threadx_nortos_export:
+	$(MAKE) -C examples/drivers/ipc/ipc_notify_echo/am263x-lp/system_threadx_nortos -f makefile_projectspec export
 
  ipc_rpmsg_echo_am263x-cc_system_freertos_nortos_export:
 	$(MAKE) -C examples/drivers/ipc/ipc_rpmsg_echo/am263x-cc/system_freertos_nortos -f makefile_projectspec export
@@ -7448,6 +7538,12 @@ export-private: $(BUILD_COMBO_EXAMPLE_PROJECTSPEC_EXPORT_PRIVATE_ALL)
 
  empty_am263x-lp_system_nortos_export:
 	$(MAKE) -C examples/empty/am263x-lp/system_nortos -f makefile_projectspec export
+
+ empty_am263x-cc_system_threadx_export:
+	$(MAKE) -C examples/empty/am263x-cc/system_threadx -f makefile_projectspec export
+
+ empty_am263x-lp_system_threadx_export:
+	$(MAKE) -C examples/empty/am263x-lp/system_threadx -f makefile_projectspec export
 
  wfi_standby_demo_am263x-cc_system_nortos_export:
 	$(MAKE) -C examples/kernel/nortos/wfi_standby_demo/am263x-cc/system_nortos -f makefile_projectspec export
@@ -7875,8 +7971,10 @@ help:
 	@echo  $(MAKE) -s -C examples/drivers/mcspi/mcspi_loopback_turbo_mode/am263x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/hello_world/am263x-cc/r5fss0-0_nortos/ti-arm-clang -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/hello_world/am263x-cc/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/hello_world/am263x-cc/r5fss0-0_threadx/ti-arm-clang -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/hello_world/am263x-lp/r5fss0-0_nortos/ti-arm-clang -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/hello_world/am263x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/hello_world/am263x-lp/r5fss0-0_threadx/ti-arm-clang -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/hello_world_board_syscfg/am263x-cc/r5fss0-0_nortos/ti-arm-clang -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/hello_world_board_syscfg/am263x-cc/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/hello_world_board_syscfg/am263x-lp/r5fss0-0_nortos/ti-arm-clang -f makefile_projectspec [export all clean]
@@ -7912,6 +8010,8 @@ help:
 	@echo  $(MAKE) -s -C examples/kernel/freertos/posix_demo/am263x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/kernel/freertos/task_switch/am263x-cc/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/kernel/freertos/task_switch/am263x-lp/r5fss0-0_freertos/ti-arm-clang -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/kernel/threadx/task_switch/am263x-cc/r5fss0-0_threadx/ti-arm-clang -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/kernel/threadx/task_switch/am263x-lp/r5fss0-0_threadx/ti-arm-clang -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/kernel/freertos/task_switch_mpu/am263x-lp/r5fss0-0_freertos_mpu/ti-arm-clang -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/kernel/freertos/task_switch_mpu/am263x-cc/r5fss0-0_freertos_mpu/ti-arm-clang -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/kernel/nortos/basic_smart_placement/am263x-cc/r5fss0-0_nortos/ti-arm-clang -f makefile_projectspec [export all clean]
@@ -8077,7 +8177,9 @@ help:
 	@echo  $(MAKE) -s -C examples/drivers/i2c/i2c_dma_read_write/am263x-lp/system_nortos -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/drivers/i2c/i2c_peripheral_transfer/am263x-lp/system_freertos_nortos -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/drivers/ipc/ipc_notify_echo/am263x-cc/system_freertos_nortos -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/drivers/ipc/ipc_notify_echo/am263x-cc/system_threadx_nortos -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/drivers/ipc/ipc_notify_echo/am263x-lp/system_freertos_nortos -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/drivers/ipc/ipc_notify_echo/am263x-lp/system_threadx_nortos -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/drivers/ipc/ipc_rpmsg_echo/am263x-cc/system_freertos_nortos -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/drivers/ipc/ipc_rpmsg_echo/am263x-lp/system_freertos_nortos -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/drivers/ipc/ipc_rpmsg_echo_callback/am263x-cc/system_freertos -f makefile_projectspec [export all clean]
@@ -8094,6 +8196,8 @@ help:
 	@echo  $(MAKE) -s -C examples/empty/am263x-lp/system_freertos -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/empty/am263x-cc/system_nortos -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/empty/am263x-lp/system_nortos -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/empty/am263x-cc/system_threadx -f makefile_projectspec [export all clean]
+	@echo  $(MAKE) -s -C examples/empty/am263x-lp/system_threadx -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/kernel/nortos/wfi_standby_demo/am263x-cc/system_nortos -f makefile_projectspec [export all clean]
 	@echo  $(MAKE) -s -C examples/sdl/stc/stc_mcu/am263x-cc/system_nortos_nortos -f makefile_projectspec [export all clean]
 	@echo  .

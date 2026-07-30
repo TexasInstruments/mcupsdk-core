@@ -11,6 +11,7 @@ const component_file_list = [
     "source/middleware/.project/project.js",
     "source/kernel/nortos/.project/project.js",
     "source/kernel/freertos/.project/project.js",
+    "source/kernel/threadx/.project/project.js",
     "source/mathlib/.project/project.js",
     "source/networking/icss_emac_lld/icss_emac/.project/project.js",
     "source/networking/icss_emac_lld/icss_emac/lwipif/.project/project.js",
@@ -232,6 +233,7 @@ const example_file_list = [
     "examples/drivers/mcspi/mcspi_loopback_turbo_mode/.project/project.js",
     "examples/empty/.project/project_freertos.js",
     "examples/empty/.project/project_nortos.js",
+    "examples/empty/.project/project_threadx.js",
     "examples/hello_world/.project/project.js",
 	"examples/hello_world_board_syscfg/.project/project.js",
     "examples/hello_world_cpp/.project/project.js",
@@ -244,6 +246,7 @@ const example_file_list = [
     "examples/kernel/freertos/interrupt_profiling/.project/project.js",
     "examples/kernel/freertos/posix_demo/.project/project.js",
     "examples/kernel/freertos/task_switch/.project/project.js",
+    "examples/kernel/threadx/task_switch/.project/project.js",
     "examples/kernel/freertos/task_switch_mpu/.project/project.js",
     "examples/kernel/nortos/wfi_standby_demo/.project/project_am263x.js",
     "examples/kernel/nortos/basic_smart_placement/.project/project_nortos.js",
@@ -575,7 +578,7 @@ function getFlashAddr() {
 }
 
 function getOsList(cpu) {
-    return ["nortos", "freertos", "freertos_mpu"];
+    return ["nortos", "freertos", "freertos_mpu", "threadx"];
 }
 
 module.exports = {
