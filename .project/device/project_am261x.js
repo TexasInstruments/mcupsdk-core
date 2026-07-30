@@ -13,6 +13,7 @@ const component_file_list = [
     "source/middleware/.project/project.js",
     "source/kernel/nortos/.project/project.js",
     "source/kernel/freertos/.project/project.js",
+	"source/kernel/threadx/.project/project.js",
     "source/mathlib/.project/project.js",
     "source/networking/enet/.project/project_cpsw.js",
     "source/networking/enet/.project/project_cpsw_lwipif_freertos.js",
@@ -275,6 +276,7 @@ const example_file_list = [
 	"examples/drivers/watchdog/watchdog_reset/.project/project.js",
 	"examples/empty/.project/project_freertos.js",
 	"examples/empty/.project/project_nortos.js",
+	"examples/empty/.project/project_threadx.js",
 	"examples/hello_world/.project/project.js",
 	"examples/hello_world_board_syscfg/.project/project.js",
     "examples/hello_world_xip_fss1/.project/project.js",
@@ -287,6 +289,7 @@ const example_file_list = [
     "examples/kernel/dpl/test_undef/.project/project.js",
 	"examples/kernel/freertos/posix_demo/.project/project.js",
 	"examples/kernel/freertos/task_switch/.project/project.js",
+	"examples/kernel/threadx/task_switch/.project/project.js",
 	"examples/kernel/freertos/task_switch_mpu/.project/project.js",
 	"examples/kernel/nortos/basic_smart_placement/.project/project_nortos.js",
 	// "examples/kernel/nortos/wfi_standby_demo/.project/project.js",
@@ -633,7 +636,7 @@ function getFlashAddr() {
 }
 
 function getOsList(cpu) {
-    return ["nortos", "freertos", "freertos_mpu"];
+    return ["nortos", "freertos", "freertos_mpu","threadx"];
 }
 
 module.exports = {

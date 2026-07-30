@@ -112,7 +112,7 @@ uint32_t ClockP_getTimeout(ClockP_Object *pTimer)
     uint32_t value = 0;
     UINT tx_ret;
 
-    tx_ret = tx_timer_info_get(&pTimer->timerObj, TX_NULL, &active, &remaining_ticks, TX_NULL, TX_NULL);
+    tx_ret = tx_timer_info_get(&pTimer->timerObj, (CHAR **)TX_NULL, &active, &remaining_ticks, TX_NULL, TX_NULL);
     if(tx_ret == TX_SUCCESS)
     {
         if(active == TX_TRUE)
@@ -131,7 +131,7 @@ uint32_t ClockP_isActive(ClockP_Object *pTimer)
     UINT tx_ret;
     uint32_t isActive = 0U;
 
-    tx_ret = tx_timer_info_get(&pTimer->timerObj, TX_NULL, &active, TX_NULL, TX_NULL, TX_NULL);
+    tx_ret = tx_timer_info_get(&pTimer->timerObj, (CHAR **)TX_NULL, &active, TX_NULL, TX_NULL, TX_NULL);
     if(tx_ret == TX_SUCCESS)
     {
         if(active == TX_TRUE)

@@ -52,6 +52,12 @@ const defines_nortos = {
     ],
 }
 
+const defines_threadx = {
+    common: [
+        "OS_THREADX"
+    ],
+}
+
 const libdirs_nortos = {
     common: [
         "${MCU_PLUS_SDK_PATH}/source/kernel/nortos/lib",
@@ -65,6 +71,15 @@ const libdirs_freertos = {
         "${MCU_PLUS_SDK_PATH}/source/kernel/freertos/lib",
         "${MCU_PLUS_SDK_PATH}/source/drivers/lib",
         "${MCU_PLUS_SDK_PATH}/test/unity/lib",
+    ],
+};
+
+const libdirs_threadx = {
+    common: [
+        "${MCU_PLUS_SDK_PATH}/source/kernel/threadx/lib",
+        "${MCU_PLUS_SDK_PATH}/source/drivers/lib",
+        "${MCU_PLUS_SDK_PATH}/test/unity/lib",
+        
     ],
 };
 
@@ -95,6 +110,13 @@ const includes_freertos_r5f_iar_arm = {
         "${MCU_PLUS_SDK_PATH}/source/kernel/freertos/portable/IAR/ARM_CR5F",
     ]
 }
+
+const includes_threadx_r5f = {
+    common: [
+        "${MCU_PLUS_SDK_PATH}/test/unity/",
+    ],
+};
+
 const libs_nortos_r5f_ti_arm_clang = {
     common: [
         "nortos.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
@@ -122,6 +144,22 @@ const libs_freertos_r5f_ti_arm_clang = {
 const libs_freertos_r5f_iar_arm = {
     common: [
         "freertos.am261x.r5f.iar-arm.${ConfigName}.lib",
+        "drivers.am261x.r5f.iar-arm.${ConfigName}.lib",
+        "unity.am261x.r5f.iar-arm.${ConfigName}.lib",
+    ],
+};
+
+const libs_threadx_r5f_ti_arm_clang = {
+    common: [
+        "threadx.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
+        "drivers.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
+        "unity.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
+    ],
+};
+
+const libs_threadx_r5f_iar_arm = {
+    common: [
+        "threadx.am261x.r5f.iar-arm.${ConfigName}.lib",
         "drivers.am261x.r5f.iar-arm.${ConfigName}.lib",
         "unity.am261x.r5f.iar-arm.${ConfigName}.lib",
     ],
@@ -163,11 +201,24 @@ const templates_freertos_r5f =
     }
 ];
 
+const templates_threadx_r5f =
+[
+    {
+        input: ".project/templates/am261x/threadx/main_threadx.c.xdt",
+        output: "../main.c",
+        options: {
+            entryFunction: "test_main",
+        },
+    }
+];
+
 const buildOptionCombos = [
     { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am261x-som", os: "nortos"},
     { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am261x-som", os: "freertos"},
+    { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am261x-som", os: "threadx"},
     { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am261x-lp", os: "nortos"},
     { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am261x-lp", os: "freertos"},
+    { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am261x-lp", os: "threadx"},
     { device: device, cpu: "r5fss0-0", cgt: "iar-arm", board: "am261x-lp", os: "nortos"},
     { device: device, cpu: "r5fss0-0", cgt: "iar-arm", board: "am261x-lp", os: "freertos"},
 ];
@@ -205,6 +256,14 @@ function getComponentBuildProperty(buildOption) {
                 build_property.templates = templates_freertos_r5f;
                 build_property.defines = defines_freertos;
             }
+            else if(buildOption.os.match(/threadx*/) )
+            {
+                build_property.includes = includes_threadx_r5f;
+                build_property.libdirs = libdirs_threadx;
+                build_property.libs = libs_threadx_r5f_ti_arm_clang;
+                build_property.templates = templates_threadx_r5f;
+                build_property.defines = defines_threadx;
+            }
             else
             {
                 build_property.includes = includes_nortos;
@@ -223,6 +282,14 @@ function getComponentBuildProperty(buildOption) {
                 build_property.libs = libs_freertos_r5f_iar_arm;
                 build_property.templates = templates_freertos_r5f;
                 build_property.defines = defines_freertos;
+            }
+            else if(buildOption.os.match(/threadx*/) )
+            {
+                build_property.includes = includes_threadx_r5f;
+                build_property.libdirs = libdirs_threadx;
+                build_property.libs = libs_threadx_r5f_iar_arm;
+                build_property.templates = templates_threadx_r5f;
+                build_property.defines = defines_threadx;
             }
             else
             {

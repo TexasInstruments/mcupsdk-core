@@ -35,6 +35,14 @@ const libdirs_freertos = {
     ],
 };
 
+const libdirs_threadx = {
+    common: [
+        "${MCU_PLUS_SDK_PATH}/source/kernel/threadx/lib",
+        "${MCU_PLUS_SDK_PATH}/source/drivers/lib",
+        "${MCU_PLUS_SDK_PATH}/source/board/lib",
+    ],
+};
+
 const includes_freertos_r5f_common = {
     common: [
         "${MCU_PLUS_SDK_PATH}/source/kernel/freertos/FreeRTOS-Kernel/include",
@@ -92,6 +100,22 @@ const libs_freertos_r5f_iar_arm = {
     ],
 };
 
+const libs_threadx_r5f_ti_arm_clang = {
+    common: [
+        "threadx.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
+        "drivers.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
+        "board.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
+    ],
+};
+
+const libs_threadx_r5f_iar_arm = {
+    common: [
+        "threadx.am261x.r5f.iar-arm.${ConfigName}.lib",
+        "drivers.am261x.r5f.iar-arm.${ConfigName}.lib",
+        "board.am261x.r5f.iar-arm.${ConfigName}.lib",
+    ],
+};
+
 const lnkfiles_ti_arm_clang = {
     common: [
         "linker.cmd",
@@ -130,12 +154,24 @@ const templates_freertos_r5f =
     }
 ];
 
+const templates_threadx_r5f =
+[
+    {
+        input: ".project/templates/am261x/threadx/main_threadx.c.xdt",
+        output: "../main.c",
+        options: {
+            entryFunction: "hello_world_main",
+        },
+    }
+];
 
 const buildOptionCombos = [
     { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am261x-som", os: "nortos"},
     { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am261x-som", os: "freertos"},
+    { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am261x-som", os: "threadx"},
     { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am261x-lp", os: "nortos"},
     { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am261x-lp", os: "freertos"},
+    { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am261x-lp", os: "threadx"},
     { device: device, cpu: "r5fss0-0", cgt: "iar-arm", board: "am261x-lp", os: "nortos"},
     { device: device, cpu: "r5fss0-0", cgt: "iar-arm", board: "am261x-lp", os: "freertos"},
 ];
@@ -173,6 +209,12 @@ function getComponentBuildProperty(buildOption) {
                 build_property.libs = libs_freertos_r5f_ti_arm_clang;
                 build_property.templates = templates_freertos_r5f;
             }
+            else if(buildOption.os.match(/threadx*/) )
+            {
+                build_property.libdirs = libdirs_threadx;
+                build_property.libs = libs_threadx_r5f_ti_arm_clang;
+                build_property.templates = templates_threadx_r5f;
+            }
             else
             {
                 build_property.libs = libs_nortos_r5f_ti_arm_clang;
@@ -187,6 +229,12 @@ function getComponentBuildProperty(buildOption) {
                 build_property.libdirs = libdirs_freertos;
                 build_property.libs = libs_freertos_r5f_iar_arm;
                 build_property.templates = templates_freertos_r5f;
+            }
+            else if(buildOption.os.match(/threadx*/) )
+            {
+                build_property.libdirs = libdirs_threadx;
+                build_property.libs = libs_threadx_r5f_iar_arm;
+                build_property.templates = templates_threadx_r5f;
             }
             else
             {
