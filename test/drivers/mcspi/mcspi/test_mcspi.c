@@ -421,6 +421,17 @@ void test_main(void *args)
     test_mcspi_set_params(&testParams, 11537);
     RUN_TEST(test_mcspi_loopback_turbo_mode,  11537, (void*)&testParams);
 
+#if defined (SOC_AM263X) || defined (SOC_AM263PX) || defined (SOC_AM261X)
+    test_mcspi_set_params(&testParams, 15784);
+    RUN_TEST(test_mcspi_loopback,  15784, (void*)&testParams);
+    test_mcspi_set_params(&testParams, 15785);
+    RUN_TEST(test_mcspi_loopback,  15785, (void*)&testParams);
+    test_mcspi_set_params(&testParams, 15786);
+    RUN_TEST(test_mcspi_loopback,  15786, (void*)&testParams);
+    test_mcspi_set_params(&testParams, 15787);
+    RUN_TEST(test_mcspi_loopback,  15787, (void*)&testParams);
+#endif
+
 #if (CONFIG_MCSPI_NUM_INSTANCES > 2)
     test_mcspi_set_params(&testParams, 2394);
     RUN_TEST(test_mcspi_loopback_dma,  2394, (void*)&testParams);
@@ -3313,6 +3324,33 @@ static void test_mcspi_set_params(MCSPI_TestParams *testParams, uint32_t tcId)
             openParams->mcspiDmaIndex          = 0;
             break;
 #endif
+#if defined (SOC_AM263X) || defined (SOC_AM263PX) || defined (SOC_AM261X)
+        case 15784:
+        chConfig->enableTxFifo      = TRUE;
+        chConfig->enableRxFifo      = TRUE;
+        chConfig->txFifoTrigLvl     = 16U;
+        chConfig->rxFifoTrigLvl     = 16U;
+        break;
+        case 15785:
+        chConfig->enableTxFifo      = TRUE;
+        chConfig->enableRxFifo      = FALSE;
+        chConfig->txFifoTrigLvl     = 16U;
+        chConfig->rxFifoTrigLvl     = 1U;
+        break;
+        case 15786:
+        chConfig->enableTxFifo      = FALSE;
+        chConfig->enableRxFifo      = TRUE;
+        chConfig->txFifoTrigLvl     = 1U;
+        chConfig->rxFifoTrigLvl     = 16U;
+        break;
+        case 15787:
+        chConfig->enableTxFifo      = FALSE;
+        chConfig->enableRxFifo      = FALSE;
+        chConfig->txFifoTrigLvl     = 1U;
+        chConfig->rxFifoTrigLvl     = 1U;
+        break;
+#endif
+
     }
 
     bufWidthShift = MCSPI_getBufWidthShift(testParams->dataSize);
