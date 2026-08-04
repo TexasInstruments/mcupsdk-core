@@ -98,6 +98,13 @@ For all other cores, CCS prints are used.
 
 \endcond
 # Steps to Run the Example
+\cond SOC_AM263PX || SOC_AM261X
+\attention To run or debug multicore RTOS projects, flash SBL_NULL, use OSPI boot mode, and ensure the target configuration has no initialization script
+\endcond
+
+\cond SOC_AM263X
+\attention To run or debug multicore RTOS projects, flash SBL_NULL, use QSPI boot mode, and ensure the target configuration has no initialization script
+\endcond
 
 - **When using CCS projects to build**, import the CCS project for the required combination
   and build it using the CCS project menu (see \ref CCS_PROJECTS_PAGE).

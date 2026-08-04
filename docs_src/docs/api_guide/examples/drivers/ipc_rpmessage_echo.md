@@ -80,6 +80,14 @@ In this example,
 
 \note This is a `system` or multi-core project, so refer to system project build instructions for CCS project or makefiles when building the example.
 
+\cond SOC_AM263PX || SOC_AM261X
+\attention To run or debug multicore RTOS projects, flash SBL_NULL, use OSPI boot mode, and ensure the target configuration has no initialization script
+\endcond
+
+\cond SOC_AM263X
+\attention To run or debug multicore RTOS projects, flash SBL_NULL, use QSPI boot mode, and ensure the target configuration has no initialization script
+\endcond
+
 - **When using CCS projects to build**, import the system CCS project
   and build it using the CCS project menu (see \ref CCS_PROJECTS_PAGE). This will build all the dependant CPU projects as well
 - **When using makefiles to build**, build the system makefile using
