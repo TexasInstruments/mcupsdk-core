@@ -200,7 +200,66 @@ flash name as the SFDP does not provide it.
 As you can see in the above image, there are various configurations options
 available for the flash.
 
-- Start with setting the `Flash Device` as custom flash instead of TI Board Default
+\cond SOC_AM261X
+### Selecting a Supported Flash on AM261x (LaunchPad)
+
+AM261x-LP supports both **Macronix** (default) and **GigaDevice** OSPI flashes.
+The following steps describe how to switch between them in SysConfig:
+
+\imageStyle{flash_select_am26x.png, width:30%}
+\image html flash_select_am26x.png "Flash Select Screen"
+
+1. Open the SysConfig GUI for your example (e.g., `example.syscfg`)
+
+2. Navigate to the **Flash** module in the configuration tree
+
+3. Under **Flash Device**, ensure **TI Board Default Flash** is selected
+
+4. A **Select NOR Flash** dropdown will appear — select the desired flash:
+   - **MX25UW064** — Macronix 64 Mbit OSPI Flash, default on AM261x-LP, use protocol **4S-4D-4D**
+   - **GD25LX256** — GigaDevice 256 Mbit OSPI Flash, use protocol **8D-8D-8D**
+   - **IS25LX256** — ISSI 256 Mbit OSPI Flash (default for BGA packages), use protocol **8D-8D-8D**
+
+5. After selecting the flash, set the **Protocol** dropdown to match the protocol
+   listed above for your chosen device
+
+All other flash parameters are auto-populated from the bundled configuration for
+the selected device — no manual JSON editing is needed.
+
+\endcond
+\cond SOC_AM263PX
+### Selecting a Supported Flash on AM263Px
+
+AM263Px supports ISSI OSPI flashes. The following steps describe flash selection in SysConfig:
+
+\imageStyle{flash_select_am26x.png, width:30%}
+\image html flash_select_am26x.png "Flash Select Screen"
+
+1. Open the SysConfig GUI for your example (e.g., `example.syscfg`)
+
+2. Navigate to the **Flash** module in the configuration tree
+
+3. Under **Flash Device**, ensure **TI Board Default Flash** is selected
+
+4. A **Select NOR Flash** dropdown will appear — select the desired flash:
+   - **IS25LX256** — ISSI 256 Mbit OSPI Flash, default for most AM263Px packages, use protocol **8D-8D-8D**
+   - **IS25LX064** — ISSI 64 Mbit OSPI Flash, default for AM263Px-ZCZ_F package, use protocol **8D-8D-8D**
+
+5. After selecting the flash, set the **Protocol** dropdown to match the protocol
+   listed above for your chosen device
+
+All other flash parameters are auto-populated from the bundled configuration for
+the selected device.
+
+\endcond
+
+### Custom Flash Configuration
+
+\cond SOC_AM263PX || SOC_AM261X
+For flash devices not in the supported list above:
+\endcond
+
+- Start with setting the `Flash Device` as **Custom Flash** instead of TI Board Default
 Flash.
 
 - Enter the name of your flash part in the next configurable and select the protocol
