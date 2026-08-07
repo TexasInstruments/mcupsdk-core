@@ -111,6 +111,7 @@ const example_file_list = [
 	"examples/drivers/boot/sbl_ospi_multicore_elf/.project/project.js",
 	"examples/drivers/boot/sbl_ospi_nand_multicore_elf/.project/project.js",
     "examples/drivers/boot/sbl_ospi_swap/.project/project.js",
+	"examples/drivers/boot/sbl_qspi_multicore_elf/.project/project.js",
 	"examples/drivers/boot/sbl_uart_multicore_elf/.project/project.js",
 	"examples/drivers/boot/sbl_uart_uniflash/.project/project.js",
 	"examples/drivers/boot/sbl_uart_uniflash_nand/.project/project.js",

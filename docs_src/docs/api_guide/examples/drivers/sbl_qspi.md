@@ -4,6 +4,14 @@
 
 # Introduction
 
+\cond SOC_AM261X || SOC_AM263PX
+
+This bootloader does SOC initializations and attempts to boot a multicore mcelf image present at 0x81000 location in the QSPI Flash. To flash a multicore mcelf at this location, follow the steps mentioned in \ref BASIC_STEPS_TO_FLASH_FILES.
+
+**Note:** This bootloader works in 4S bootmode. Refer to the device user guide for bootmode configuration.
+
+\endcond
+
 \if SOC_AM263X
 
 This bootloader does SOC initializations and attempts to boot a multicore mcelf image present at 0x80000 location in the QSPI Flash. To flash a multicore mcelf at this location, follow the steps mentioned in \ref BASIC_STEPS_TO_FLASH_FILES.
@@ -12,6 +20,26 @@ This bootloader does SOC initializations and attempts to boot a multicore appima
 \endif
 
 If a multicore application image is found at the location, the SBL parses it. Each core is then initialized, application image is loaded, entry points are set and the core is released from reset. For more on bootflow/bootloaders, please refer \ref BOOTFLOW_GUIDE
+
+\cond SOC_AM261X || SOC_AM263PX
+
+# SBL QSPI Multicore ELF {#EXAMPLES_DRIVERS_SBL_QSPI_MCELF}
+
+For AM261x and AM263Px devices, use the Multicore ELF project for SBL QSPI
+
+To flash an **mcelf** file, use the project **examples/drivers/boot/sbl_qspi_multicore_elf**
+
+When an mcelf image is found, the SBL parses it, loads each segment to its specified address location. Then the core is released from reset.
+
+## Flash Configuration
+
+When using the UART uniflash tool to program the QSPI flash, ensure the flash configuration in the flashwriter matches the SBL configuration:
+- Keep 4-byte address mode **disabled**
+- The flash configuration has been tested with S25FL128SA flash (ManfId: 0x01, DeviceId: 0x2018)
+- For other QSPI flash devices, the manufacturer and device IDs will differ, but other configuration parameters remain the same
+- Refer to \ref EXAMPLES_DRIVERS_OSPI_FLASH_DIAG example for identifying flash device IDs
+
+\endcond
 
 \cond SOC_AM263X
 
