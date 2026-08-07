@@ -73,7 +73,7 @@ const lnkfiles = {
 
 const syscfgfile = "../example.syscfg";
 
-const readmeDoxygenPageTag = "EXAMPLES_BENCHMARKS_USB_VENDOR_BENCHMARK";
+const readmeDoxygenPageTag = "EXAMPLES_USB_VENDOR_BENCHMARK";
 
 const templates_freertos_r5f =
 [

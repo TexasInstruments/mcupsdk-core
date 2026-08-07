@@ -70,7 +70,7 @@ const lnkfiles_ti_arm_clang = {
 
 const syscfgfile = "example.syscfg";
 
-const readmeDoxygenPageTag = "EXAMPLES_BENCHMARKS_USB_CDC_BENCHMARK";
+const readmeDoxygenPageTag = "EXAMPLES_USB_CDC_BENCHMARK";
 
 const templates_freertos_r5f =
 [
