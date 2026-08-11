@@ -3223,15 +3223,13 @@ void SOC_generateSwWarmReset(void)
 void SOC_configureWarmResetSource(uint32_t source)
 {
     CSL_top_rcmRegs *ptrTOPRCMRegs;
-    uint32_t regVal;
 
     ptrTOPRCMRegs = SOC_rcmGetBaseAddressTOPRCM();
 
     /* Unlock CONTROLSS_CTRL registers */
     SOC_controlModuleUnlockMMR(SOC_DOMAIN_ID_MAIN, TOP_RCM_PARTITION0);
 
-    regVal = ptrTOPRCMRegs->WARM_RESET_CONFIG;
-    CSL_REG32_WR(regVal, source);
+    CSL_REG32_WR(&(ptrTOPRCMRegs->WARM_RESET_CONFIG), source);
 
     /* Lock CONTROLSS_CTRL registers */
     SOC_controlModuleLockMMR(SOC_DOMAIN_ID_MAIN, TOP_RCM_PARTITION0);
