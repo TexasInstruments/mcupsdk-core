@@ -43,7 +43,7 @@ const lnkfiles = {
 
 const syscfgfile = "../example.syscfg";
 
-const readmeDoxygenPageTag = "EXAMPLES_ECLIPSE_THREADX_THREADX_TASK_SWITCH";
+const readmeDoxygenPageTag = "EXAMPLES_KERNEL_THREADX_TASK_SWITCH";
 
 const templates =
 [

@@ -64,6 +64,11 @@ function genMakefileDeviceTop(component_file_list, example_file_list, device, is
             else
             {
                 let osList = require(`./device/project_${device}`).getOsList(buildOption.cpu);
+                const deviceProject = require(`./device/project_${device}`);
+                if (deviceProject.getComponentOsExcludeList) {
+                    const excludeList = deviceProject.getComponentOsExcludeList(property.name);
+                    osList = osList.filter(os => !excludeList.includes(os));
+                }
                 if(buildOption.cgt === "gcc-armv7" && (device === "am64x" ||  device === "am243x")){
                     osList.forEach(os => {
                         buildTarget_gcc +=` ${property.name}_${buildOption.cpu}.${buildOption.cgt}.${os}`;
@@ -72,7 +77,7 @@ function genMakefileDeviceTop(component_file_list, example_file_list, device, is
                     });
                 }
                 else{
-                    osList.forEach(os => { 
+                    osList.forEach(os => {
                         buildTarget +=` ${property.name}_${buildOption.cpu}.${buildOption.cgt}.${os}`;
                         buildTargetClean +=` ${property.name}_${buildOption.cpu}.${buildOption.cgt}.${os}_clean`;
                         buildTargetScrub +=` ${property.name}_${buildOption.cpu}.${buildOption.cgt}.${os}_scrub`;
@@ -239,6 +244,11 @@ function genMakefileLibrary(component_file_list, device) {
             let commonCgtOptions = require(`./cgt/cgt_${buildOption.cgt}`).getCgtOptions(buildOption.cpu, device);
             let common_build_property = require(`./device/project_${device}`).getProperty();
             let osList = require(`./device/project_${device}`).getOsList(buildOption.cpu);
+            const deviceProject = require(`./device/project_${device}`);
+            if (deviceProject.getComponentOsExcludeList) {
+                const excludeList = deviceProject.getComponentOsExcludeList(property.name);
+                osList = osList.filter(os => !excludeList.includes(os));
+            }
             build_property = require(`../${component}`).getComponentBuildProperty(buildOption);
 
             let project = [];

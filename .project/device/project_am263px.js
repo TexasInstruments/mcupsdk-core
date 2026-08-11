@@ -638,7 +638,15 @@ function getFlashAddr() {
 }
 
 function getOsList(cpu) {
-    return ["nortos", "freertos", "freertos_mpu", "threadx"];    
+    return ["nortos", "freertos", "freertos_mpu", "threadx"];
+}
+
+function getComponentOsExcludeList(componentName) {
+    const noThreadxComponents = ["icss_emac", "icss_timesync", "hsr_prp_icss_emac", "icss_emac_lwip_if"];
+    if (noThreadxComponents.includes(componentName)) {
+        return ["threadx"];
+    }
+    return [];
 }
 
 module.exports = {
@@ -656,4 +664,5 @@ module.exports = {
     getProductNameProjectSpec,
     getFlashAddr,
     getOsList,
+    getComponentOsExcludeList,
 };

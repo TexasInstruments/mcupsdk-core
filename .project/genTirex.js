@@ -1,7 +1,7 @@
 const common = require(`./common.js`);
 
 function findKernelFromOS(os) {
-    const validKernels = ["tirtos7", "tirtos", "freertos", "nortos"]; // TIREX allowable values for kernel
+    const validKernels = ["tirtos7", "tirtos", "freertos", "nortos", "threadx"]; // TIREX allowable values for kernel
     
     for (let validKernel of validKernels) {
         if (os.includes(validKernel)) {

@@ -7450,7 +7450,7 @@
             "AM261-SOM-EVM"
         ],
         "kernel": [
-            null
+            "threadx"
         ],
         "compiler": [
             "ticlang"
@@ -7549,7 +7549,7 @@
             "LP-AM261"
         ],
         "kernel": [
-            null
+            "threadx"
         ],
         "compiler": [
             "ticlang"
@@ -8440,7 +8440,7 @@
             "AM261-SOM-EVM"
         ],
         "kernel": [
-            null
+            "threadx"
         ],
         "compiler": [
             "ticlang"
@@ -8473,7 +8473,7 @@
             "LP-AM261"
         ],
         "kernel": [
-            null
+            "threadx"
         ],
         "compiler": [
             "ticlang"
@@ -16439,7 +16439,7 @@
             "AM261-SOM-EVM"
         ],
         "kernel": [
-            null
+            "threadx"
         ],
         "compiler": [
             "ticlang"
@@ -16470,7 +16470,7 @@
             "AM261-SOM-EVM"
         ],
         "kernel": [
-            null
+            "threadx"
         ],
         "compiler": [
             "ticlang"
@@ -16501,7 +16501,7 @@
             "LP-AM261"
         ],
         "kernel": [
-            null
+            "threadx"
         ],
         "compiler": [
             "ticlang"
@@ -16532,7 +16532,7 @@
             "LP-AM261"
         ],
         "kernel": [
-            null
+            "threadx"
         ],
         "compiler": [
             "ticlang"
@@ -16625,7 +16625,7 @@
             "AM261-SOM-EVM"
         ],
         "kernel": [
-            null
+            "threadx"
         ],
         "compiler": [
             "ticlang"
@@ -16718,7 +16718,7 @@
             "LP-AM261"
         ],
         "kernel": [
-            null
+            "threadx"
         ],
         "compiler": [
             "ticlang"
@@ -17851,7 +17851,7 @@
             "AM261-SOM-EVM"
         ],
         "kernel": [
-            null
+            "threadx"
         ],
         "compiler": [
             "ticlang"
@@ -17884,7 +17884,7 @@
             "LP-AM261"
         ],
         "kernel": [
-            null
+            "threadx"
         ],
         "compiler": [
             "ticlang"
@@ -23423,7 +23423,7 @@
             "LP-AM261"
         ],
         "kernel": [
-            null
+            "threadx"
         ],
         "subCategories": [
             "drivers",
@@ -23453,7 +23453,7 @@
             "AM261-SOM-EVM"
         ],
         "kernel": [
-            null
+            "threadx"
         ],
         "subCategories": [
             "drivers",
@@ -24045,7 +24045,7 @@
             "AM261-SOM-EVM"
         ],
         "kernel": [
-            null
+            "threadx"
         ],
         "subCategories": [
             "empty",
@@ -24073,7 +24073,7 @@
             "LP-AM261"
         ],
         "kernel": [
-            null
+            "threadx"
         ],
         "subCategories": [
             "empty",
