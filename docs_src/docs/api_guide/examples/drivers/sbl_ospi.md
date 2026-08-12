@@ -56,6 +56,11 @@ This SBL is used to run **mcelf** type applications while using a **NAND type fl
 
 Currently only 1s-1s-1s mode is supported.
 
+
+# SBL OSPI PSRAM XIP MULTICORE ELF {#EXAMPLES_DRIVERS_SBL_OSPI_PSRAM_XIP}
+
+This SBL is same as the sbl_ospi_mutlicore_elf with an extra PSRAM add on initialised for xip use. If the application needs to run via psram, use this bootloader.
+
 \endcond
 
 # Supported Combinations {#EXAMPLES_DRIVERS_SBL_OSPI_COMBOS}

@@ -2891,6 +2891,39 @@
         "resourceSubClass": [
             "example.general"
         ],
+        "description": "A Sbl Ospi Psram Xip Example. CPU is R5FSS0-0 running NORTOS.",
+        "name": "sbl_ospi_psram_xip",
+        "location": "../../examples/drivers/boot/sbl_ospi_psram_xip/am261x-lp/r5fss0-0_nortos/ti-arm-clang/example.projectspec",
+        "devtools": [
+            "LP-AM261"
+        ],
+        "kernel": [
+            "nortos"
+        ],
+        "compiler": [
+            "ticlang"
+        ],
+        "subCategories": [
+            "drivers",
+            "boot",
+            "sbl_ospi_psram_xip",
+            "r5fss0-0_nortos"
+        ],
+        "mainCategories": [
+            [
+                "Examples",
+                "Development Tools"
+            ]
+        ]
+    },
+    {
+        "resourceType": "project.ccs",
+        "resourceClass": [
+            "example"
+        ],
+        "resourceSubClass": [
+            "example.general"
+        ],
         "description": "A Sbl Ospi Nand Multicore Elf Example. CPU is R5FSS0-0 running NORTOS.",
         "name": "sbl_ospi_nand_multicore_elf",
         "location": "../../examples/drivers/boot/sbl_ospi_nand_multicore_elf/am261x-lp/r5fss0-0_nortos/ti-arm-clang/example.projectspec",
@@ -7443,39 +7476,6 @@
         "resourceSubClass": [
             "example.general"
         ],
-        "description": "A I2C LED Blink Example. This example blinks a EVM LED for few seconds. CPU is R5FSS0-0 running THREADX.",
-        "name": "i2c_led_blink",
-        "location": "../../examples/drivers/i2c/i2c_led_blink/am261x-som/r5fss0-0_threadx/ti-arm-clang/example.projectspec",
-        "devtools": [
-            "AM261-SOM-EVM"
-        ],
-        "kernel": [
-            "threadx"
-        ],
-        "compiler": [
-            "ticlang"
-        ],
-        "subCategories": [
-            "drivers",
-            "i2c",
-            "i2c_led_blink",
-            "r5fss0-0_threadx"
-        ],
-        "mainCategories": [
-            [
-                "Examples",
-                "Development Tools"
-            ]
-        ]
-    },
-    {
-        "resourceType": "project.ccs",
-        "resourceClass": [
-            "example"
-        ],
-        "resourceSubClass": [
-            "example.general"
-        ],
         "description": "A I2C LED Blink Example. This example blinks a EVM LED for few seconds. CPU is R5FSS0-0 running NORTOS.",
         "name": "i2c_led_blink",
         "location": "../../examples/drivers/i2c/i2c_led_blink/am261x-lp/r5fss0-0_nortos/ti-arm-clang/example.projectspec",
@@ -7526,39 +7526,6 @@
             "i2c",
             "i2c_led_blink",
             "r5fss0-0_freertos"
-        ],
-        "mainCategories": [
-            [
-                "Examples",
-                "Development Tools"
-            ]
-        ]
-    },
-    {
-        "resourceType": "project.ccs",
-        "resourceClass": [
-            "example"
-        ],
-        "resourceSubClass": [
-            "example.general"
-        ],
-        "description": "A I2C LED Blink Example. This example blinks a EVM LED for few seconds. CPU is R5FSS0-0 running THREADX.",
-        "name": "i2c_led_blink",
-        "location": "../../examples/drivers/i2c/i2c_led_blink/am261x-lp/r5fss0-0_threadx/ti-arm-clang/example.projectspec",
-        "devtools": [
-            "LP-AM261"
-        ],
-        "kernel": [
-            "threadx"
-        ],
-        "compiler": [
-            "ticlang"
-        ],
-        "subCategories": [
-            "drivers",
-            "i2c",
-            "i2c_led_blink",
-            "r5fss0-0_threadx"
         ],
         "mainCategories": [
             [
@@ -8417,72 +8384,6 @@
             "ipc",
             "ipc_notify_echo",
             "r5fss0-1_nortos"
-        ],
-        "mainCategories": [
-            [
-                "Examples",
-                "Development Tools"
-            ]
-        ]
-    },
-    {
-        "resourceType": "project.ccs",
-        "resourceClass": [
-            "example"
-        ],
-        "resourceSubClass": [
-            "example.general"
-        ],
-        "description": "A Ipc Notify Echo Example. CPU is R5FSS0-0 running THREADX.",
-        "name": "ipc_notify_echo",
-        "location": "../../examples/drivers/ipc/ipc_notify_echo/am261x-som/r5fss0-0_threadx/ti-arm-clang/example.projectspec",
-        "devtools": [
-            "AM261-SOM-EVM"
-        ],
-        "kernel": [
-            "threadx"
-        ],
-        "compiler": [
-            "ticlang"
-        ],
-        "subCategories": [
-            "drivers",
-            "ipc",
-            "ipc_notify_echo",
-            "r5fss0-0_threadx"
-        ],
-        "mainCategories": [
-            [
-                "Examples",
-                "Development Tools"
-            ]
-        ]
-    },
-    {
-        "resourceType": "project.ccs",
-        "resourceClass": [
-            "example"
-        ],
-        "resourceSubClass": [
-            "example.general"
-        ],
-        "description": "A Ipc Notify Echo Example. CPU is R5FSS0-0 running THREADX.",
-        "name": "ipc_notify_echo",
-        "location": "../../examples/drivers/ipc/ipc_notify_echo/am261x-lp/r5fss0-0_threadx/ti-arm-clang/example.projectspec",
-        "devtools": [
-            "LP-AM261"
-        ],
-        "kernel": [
-            "threadx"
-        ],
-        "compiler": [
-            "ticlang"
-        ],
-        "subCategories": [
-            "drivers",
-            "ipc",
-            "ipc_notify_echo",
-            "r5fss0-0_threadx"
         ],
         "mainCategories": [
             [
@@ -16432,130 +16333,6 @@
         "resourceSubClass": [
             "example.gettingstarted"
         ],
-        "description": "An Empty Example. This example is intended to be a starting point for new development CPU is R5FSS0-0 running THREADX.",
-        "name": "empty",
-        "location": "../../examples/empty/am261x-som/r5fss0-0_threadx/ti-arm-clang/example.projectspec",
-        "devtools": [
-            "AM261-SOM-EVM"
-        ],
-        "kernel": [
-            "threadx"
-        ],
-        "compiler": [
-            "ticlang"
-        ],
-        "subCategories": [
-            "empty",
-            "r5fss0-0_threadx"
-        ],
-        "mainCategories": [
-            [
-                "Examples",
-                "Development Tools"
-            ]
-        ]
-    },
-    {
-        "resourceType": "project.ccs",
-        "resourceClass": [
-            "example"
-        ],
-        "resourceSubClass": [
-            "example.gettingstarted"
-        ],
-        "description": "An Empty Example. This example is intended to be a starting point for new development CPU is R5FSS0-1 running THREADX.",
-        "name": "empty",
-        "location": "../../examples/empty/am261x-som/r5fss0-1_threadx/ti-arm-clang/example.projectspec",
-        "devtools": [
-            "AM261-SOM-EVM"
-        ],
-        "kernel": [
-            "threadx"
-        ],
-        "compiler": [
-            "ticlang"
-        ],
-        "subCategories": [
-            "empty",
-            "r5fss0-1_threadx"
-        ],
-        "mainCategories": [
-            [
-                "Examples",
-                "Development Tools"
-            ]
-        ]
-    },
-    {
-        "resourceType": "project.ccs",
-        "resourceClass": [
-            "example"
-        ],
-        "resourceSubClass": [
-            "example.gettingstarted"
-        ],
-        "description": "An Empty Example. This example is intended to be a starting point for new development CPU is R5FSS0-0 running THREADX.",
-        "name": "empty",
-        "location": "../../examples/empty/am261x-lp/r5fss0-0_threadx/ti-arm-clang/example.projectspec",
-        "devtools": [
-            "LP-AM261"
-        ],
-        "kernel": [
-            "threadx"
-        ],
-        "compiler": [
-            "ticlang"
-        ],
-        "subCategories": [
-            "empty",
-            "r5fss0-0_threadx"
-        ],
-        "mainCategories": [
-            [
-                "Examples",
-                "Development Tools"
-            ]
-        ]
-    },
-    {
-        "resourceType": "project.ccs",
-        "resourceClass": [
-            "example"
-        ],
-        "resourceSubClass": [
-            "example.gettingstarted"
-        ],
-        "description": "An Empty Example. This example is intended to be a starting point for new development CPU is R5FSS0-1 running THREADX.",
-        "name": "empty",
-        "location": "../../examples/empty/am261x-lp/r5fss0-1_threadx/ti-arm-clang/example.projectspec",
-        "devtools": [
-            "LP-AM261"
-        ],
-        "kernel": [
-            "threadx"
-        ],
-        "compiler": [
-            "ticlang"
-        ],
-        "subCategories": [
-            "empty",
-            "r5fss0-1_threadx"
-        ],
-        "mainCategories": [
-            [
-                "Examples",
-                "Development Tools"
-            ]
-        ]
-    },
-    {
-        "resourceType": "project.ccs",
-        "resourceClass": [
-            "example"
-        ],
-        "resourceSubClass": [
-            "example.gettingstarted"
-        ],
         "description": "A simple \"Hello, World\" Example.  CPU is R5FSS0-0 running NORTOS.",
         "name": "hello_world",
         "location": "../../examples/hello_world/am261x-som/r5fss0-0_nortos/ti-arm-clang/example.projectspec",
@@ -16618,37 +16395,6 @@
         "resourceSubClass": [
             "example.gettingstarted"
         ],
-        "description": "A simple \"Hello, World\" Example.  CPU is R5FSS0-0 running THREADX.",
-        "name": "hello_world",
-        "location": "../../examples/hello_world/am261x-som/r5fss0-0_threadx/ti-arm-clang/example.projectspec",
-        "devtools": [
-            "AM261-SOM-EVM"
-        ],
-        "kernel": [
-            "threadx"
-        ],
-        "compiler": [
-            "ticlang"
-        ],
-        "subCategories": [
-            "hello_world",
-            "r5fss0-0_threadx"
-        ],
-        "mainCategories": [
-            [
-                "Examples",
-                "Development Tools"
-            ]
-        ]
-    },
-    {
-        "resourceType": "project.ccs",
-        "resourceClass": [
-            "example"
-        ],
-        "resourceSubClass": [
-            "example.gettingstarted"
-        ],
         "description": "A simple \"Hello, World\" Example.  CPU is R5FSS0-0 running NORTOS.",
         "name": "hello_world",
         "location": "../../examples/hello_world/am261x-lp/r5fss0-0_nortos/ti-arm-clang/example.projectspec",
@@ -16695,37 +16441,6 @@
         "subCategories": [
             "hello_world",
             "r5fss0-0_freertos"
-        ],
-        "mainCategories": [
-            [
-                "Examples",
-                "Development Tools"
-            ]
-        ]
-    },
-    {
-        "resourceType": "project.ccs",
-        "resourceClass": [
-            "example"
-        ],
-        "resourceSubClass": [
-            "example.gettingstarted"
-        ],
-        "description": "A simple \"Hello, World\" Example.  CPU is R5FSS0-0 running THREADX.",
-        "name": "hello_world",
-        "location": "../../examples/hello_world/am261x-lp/r5fss0-0_threadx/ti-arm-clang/example.projectspec",
-        "devtools": [
-            "LP-AM261"
-        ],
-        "kernel": [
-            "threadx"
-        ],
-        "compiler": [
-            "ticlang"
-        ],
-        "subCategories": [
-            "hello_world",
-            "r5fss0-0_threadx"
         ],
         "mainCategories": [
             [
@@ -17828,72 +17543,6 @@
             "freertos",
             "task_switch",
             "r5fss0-0_freertos"
-        ],
-        "mainCategories": [
-            [
-                "Examples",
-                "Development Tools"
-            ]
-        ]
-    },
-    {
-        "resourceType": "project.ccs",
-        "resourceClass": [
-            "example"
-        ],
-        "resourceSubClass": [
-            "example.gettingstarted"
-        ],
-        "description": "ThreadX task switching example.  CPU is R5FSS0-0 running THREADX.",
-        "name": "task_switch",
-        "location": "../../examples/kernel/threadx/task_switch/am261x-som/r5fss0-0_threadx/ti-arm-clang/example.projectspec",
-        "devtools": [
-            "AM261-SOM-EVM"
-        ],
-        "kernel": [
-            "threadx"
-        ],
-        "compiler": [
-            "ticlang"
-        ],
-        "subCategories": [
-            "kernel",
-            "threadx",
-            "task_switch",
-            "r5fss0-0_threadx"
-        ],
-        "mainCategories": [
-            [
-                "Examples",
-                "Development Tools"
-            ]
-        ]
-    },
-    {
-        "resourceType": "project.ccs",
-        "resourceClass": [
-            "example"
-        ],
-        "resourceSubClass": [
-            "example.gettingstarted"
-        ],
-        "description": "ThreadX task switching example.  CPU is R5FSS0-0 running THREADX.",
-        "name": "task_switch",
-        "location": "../../examples/kernel/threadx/task_switch/am261x-lp/r5fss0-0_threadx/ti-arm-clang/example.projectspec",
-        "devtools": [
-            "LP-AM261"
-        ],
-        "kernel": [
-            "threadx"
-        ],
-        "compiler": [
-            "ticlang"
-        ],
-        "subCategories": [
-            "kernel",
-            "threadx",
-            "task_switch",
-            "r5fss0-0_threadx"
         ],
         "mainCategories": [
             [
@@ -23416,66 +23065,6 @@
         "resourceSubClass": [
             "example.general"
         ],
-        "description": "A Ipc Notify Echo System Example.",
-        "name": "ipc_notify_echo",
-        "location": "../../examples/drivers/ipc/ipc_notify_echo/am261x-lp/system_threadx_nortos/ti-arm-clang/system.projectspec",
-        "devtools": [
-            "LP-AM261"
-        ],
-        "kernel": [
-            "threadx"
-        ],
-        "subCategories": [
-            "drivers",
-            "ipc",
-            "ipc_notify_echo",
-            "system_threadx_nortos"
-        ],
-        "mainCategories": [
-            [
-                "Examples",
-                "Development Tools"
-            ]
-        ]
-    },
-    {
-        "resourceType": "project.ccs",
-        "resourceClass": [
-            "example"
-        ],
-        "resourceSubClass": [
-            "example.general"
-        ],
-        "description": "A Ipc Notify Echo System Example.",
-        "name": "ipc_notify_echo",
-        "location": "../../examples/drivers/ipc/ipc_notify_echo/am261x-som/system_threadx_nortos/ti-arm-clang/system.projectspec",
-        "devtools": [
-            "AM261-SOM-EVM"
-        ],
-        "kernel": [
-            "threadx"
-        ],
-        "subCategories": [
-            "drivers",
-            "ipc",
-            "ipc_notify_echo",
-            "system_threadx_nortos"
-        ],
-        "mainCategories": [
-            [
-                "Examples",
-                "Development Tools"
-            ]
-        ]
-    },
-    {
-        "resourceType": "project.ccs",
-        "resourceClass": [
-            "example"
-        ],
-        "resourceSubClass": [
-            "example.general"
-        ],
         "description": "A Ipc Notify Echo Optishare System Example.",
         "name": "ipc_notify_echo_optishare",
         "location": "../../examples/drivers/ipc/ipc_notify_echo_optishare/am261x-lp/system_freertos_nortos/ti-arm-clang/system.projectspec",
@@ -24022,62 +23611,6 @@
         "subCategories": [
             "empty",
             "system_nortos"
-        ],
-        "mainCategories": [
-            [
-                "Examples",
-                "Development Tools"
-            ]
-        ]
-    },
-    {
-        "resourceType": "project.ccs",
-        "resourceClass": [
-            "example"
-        ],
-        "resourceSubClass": [
-            "example.gettingstarted"
-        ],
-        "description": "An Empty Example. This example is intended to be a starting point for new development System project.",
-        "name": "empty",
-        "location": "../../examples/empty/am261x-som/system_threadx/ti-arm-clang/system.projectspec",
-        "devtools": [
-            "AM261-SOM-EVM"
-        ],
-        "kernel": [
-            "threadx"
-        ],
-        "subCategories": [
-            "empty",
-            "system_threadx"
-        ],
-        "mainCategories": [
-            [
-                "Examples",
-                "Development Tools"
-            ]
-        ]
-    },
-    {
-        "resourceType": "project.ccs",
-        "resourceClass": [
-            "example"
-        ],
-        "resourceSubClass": [
-            "example.gettingstarted"
-        ],
-        "description": "An Empty Example. This example is intended to be a starting point for new development System project.",
-        "name": "empty",
-        "location": "../../examples/empty/am261x-lp/system_threadx/ti-arm-clang/system.projectspec",
-        "devtools": [
-            "LP-AM261"
-        ],
-        "kernel": [
-            "threadx"
-        ],
-        "subCategories": [
-            "empty",
-            "system_threadx"
         ],
         "mainCategories": [
             [

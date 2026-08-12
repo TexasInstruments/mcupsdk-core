@@ -107,6 +107,9 @@ function genTirexExampleContentList(example_file_list, device) {
             if ((gccEnabled == false && buildOption.cgt == "gcc-armv7") || buildOption.cgt == "iar-arm")
                 continue;
 
+            if (buildOption.skipTirex)
+                continue;
+
             tirex_content.resourceType = `project.ccs`;
             tirex_content.resourceClass = [ `example` ];
             if(property.tirexResourceSubClass)
@@ -179,6 +182,9 @@ function genTirexExampleContentList(example_file_list, device) {
         for(project of systemProjects) {
 
             if ((gccEnabled == false && project.tag.match(/gcc*/)) || (project.cgt == "iar-arm"))
+                continue;
+
+            if (project.projects[0].skipTirex)
                 continue;
 
             tirex_content = genTirexSystemProjectContent(example, device);

@@ -98,14 +98,14 @@ const buildOptionCombos = [
     { device: device, cpu: "r5fss1-0", cgt: "ti-arm-clang", board: "am263px-lp", os: "freertos", isPartOfSystemProject: true},
     { device: device, cpu: "r5fss1-1", cgt: "ti-arm-clang", board: "am263px-lp", os: "freertos", isPartOfSystemProject: true},
 
-    { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am263px-cc", os: "threadx", isPartOfSystemProject: true},
-    { device: device, cpu: "r5fss0-1", cgt: "ti-arm-clang", board: "am263px-cc", os: "threadx", isPartOfSystemProject: true},
-    { device: device, cpu: "r5fss1-0", cgt: "ti-arm-clang", board: "am263px-cc", os: "threadx", isPartOfSystemProject: true},
-    { device: device, cpu: "r5fss1-1", cgt: "ti-arm-clang", board: "am263px-cc", os: "threadx", isPartOfSystemProject: true},
-    { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am263px-lp", os: "threadx", isPartOfSystemProject: true},
-    { device: device, cpu: "r5fss0-1", cgt: "ti-arm-clang", board: "am263px-lp", os: "threadx", isPartOfSystemProject: true},
-    { device: device, cpu: "r5fss1-0", cgt: "ti-arm-clang", board: "am263px-lp", os: "threadx", isPartOfSystemProject: true},
-    { device: device, cpu: "r5fss1-1", cgt: "ti-arm-clang", board: "am263px-lp", os: "threadx", isPartOfSystemProject: true},
+    { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am263px-cc", os: "threadx", skipTirex: true, isPartOfSystemProject: true},
+    { device: device, cpu: "r5fss0-1", cgt: "ti-arm-clang", board: "am263px-cc", os: "threadx", skipTirex: true, isPartOfSystemProject: true},
+    { device: device, cpu: "r5fss1-0", cgt: "ti-arm-clang", board: "am263px-cc", os: "threadx", skipTirex: true, isPartOfSystemProject: true},
+    { device: device, cpu: "r5fss1-1", cgt: "ti-arm-clang", board: "am263px-cc", os: "threadx", skipTirex: true, isPartOfSystemProject: true},
+    { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am263px-lp", os: "threadx", skipTirex: true, isPartOfSystemProject: true},
+    { device: device, cpu: "r5fss0-1", cgt: "ti-arm-clang", board: "am263px-lp", os: "threadx", skipTirex: true, isPartOfSystemProject: true},
+    { device: device, cpu: "r5fss1-0", cgt: "ti-arm-clang", board: "am263px-lp", os: "threadx", skipTirex: true, isPartOfSystemProject: true},
+    { device: device, cpu: "r5fss1-1", cgt: "ti-arm-clang", board: "am263px-lp", os: "threadx", skipTirex: true, isPartOfSystemProject: true},
 ];
 
 const systemProjects = [
@@ -143,10 +143,10 @@ const systemProjects = [
         readmeDoxygenPageTag: readmeDoxygenPageTag,
         board: "am263px-cc",
         projects: [
-            { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am263px-cc", os: "threadx"},
-            { device: device, cpu: "r5fss0-1", cgt: "ti-arm-clang", board: "am263px-cc", os: "threadx"},
-            { device: device, cpu: "r5fss1-0", cgt: "ti-arm-clang", board: "am263px-cc", os: "threadx"},
-            { device: device, cpu: "r5fss1-1", cgt: "ti-arm-clang", board: "am263px-cc", os: "threadx"},
+            { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am263px-cc", os: "threadx", skipTirex: true},
+            { device: device, cpu: "r5fss0-1", cgt: "ti-arm-clang", board: "am263px-cc", os: "threadx", skipTirex: true},
+            { device: device, cpu: "r5fss1-0", cgt: "ti-arm-clang", board: "am263px-cc", os: "threadx", skipTirex: true},
+            { device: device, cpu: "r5fss1-1", cgt: "ti-arm-clang", board: "am263px-cc", os: "threadx", skipTirex: true},
         ],
     },
     {
@@ -156,10 +156,10 @@ const systemProjects = [
         readmeDoxygenPageTag: readmeDoxygenPageTag,
         board: "am263px-lp",
         projects: [
-            { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am263px-lp", os: "threadx"},
-            { device: device, cpu: "r5fss0-1", cgt: "ti-arm-clang", board: "am263px-lp", os: "threadx"},
-            { device: device, cpu: "r5fss1-0", cgt: "ti-arm-clang", board: "am263px-lp", os: "threadx"},
-            { device: device, cpu: "r5fss1-1", cgt: "ti-arm-clang", board: "am263px-lp", os: "threadx"},
+            { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am263px-lp", os: "threadx", skipTirex: true},
+            { device: device, cpu: "r5fss0-1", cgt: "ti-arm-clang", board: "am263px-lp", os: "threadx", skipTirex: true},
+            { device: device, cpu: "r5fss1-0", cgt: "ti-arm-clang", board: "am263px-lp", os: "threadx", skipTirex: true},
+            { device: device, cpu: "r5fss1-1", cgt: "ti-arm-clang", board: "am263px-lp", os: "threadx", skipTirex: true},
         ],
     },
 ];
