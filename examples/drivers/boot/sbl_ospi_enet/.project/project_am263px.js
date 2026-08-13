@@ -34,13 +34,13 @@ const libdirs_nortos = {
 
 const libs_nortos_r5f = {
     common: [
-        "nortos.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
-        "drivers.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
-        "board.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
-        "sdl.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
-        "security.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
-        "enet-cpsw.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
-        "middleware.am263px.r5f.ti-arm-clang.${ConfigName}.lib",
+        "nortos.am263px.r5f.ti-arm-clang.release.lib",
+        "drivers.am263px.r5f.ti-arm-clang.release.lib",
+        "board.am263px.r5f.ti-arm-clang.release.lib",
+        "sdl.am263px.r5f.ti-arm-clang.release.lib",
+        "security.am263px.r5f.ti-arm-clang.release.lib",
+        "enet-cpsw.am263px.r5f.ti-arm-clang.release.lib",
+        "middleware.am263px.r5f.ti-arm-clang.release.lib",
     ],
 };
 
