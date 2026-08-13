@@ -78,8 +78,14 @@ ram1.serialRamDriver.peripheralDriver.OSPI.D1.$assign      = "GPIO31";
 ram1.serialRamDriver.peripheralDriver.OSPI.D0.$assign      = "GPIO30";
 ram1.serialRamDriver.peripheralDriver.child.$name          = "drivers_ospi_v0_ospi_v0_am261x_template0";
 
+const divider34       = system.clockTree["OSPI1_CLK_GCM_CLKDIV"];
+divider34.divideValue = 2;
+
 const gate58  = system.clockTree["PLL_ETH_HSDIV0_CLKOUT2_GATE"];
 gate58.enable = true;
+
+const mux21       = system.clockTree["OSPI1_CLK_GCM_CLKSRC_SEL"];
+mux21.inputSelect = "SYSCLK";
 
 const edma                                       = scripting.addModule("/drivers/edma/edma", {}, false);
 const edma1                                      = edma.addInstance({}, false);

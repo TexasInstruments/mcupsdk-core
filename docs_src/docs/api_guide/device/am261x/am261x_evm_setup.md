@@ -89,6 +89,30 @@ BOOTMODE [ 1 : 4 ] (SW1) = 1100
   \imageStyle{am261x_som_boot_pins_ospi.png,width:25%}
   \image html am261x_som_boot_pins_ospi.png "OSPI BOOT MODE"
 
+\cond SOC_AM261X
+
+#### OSPI 8S BOOT MODE  {#BOOTMODE_OSPI_8S}
+
+
+This boot mode must be used when booting with the **GigaDevice GD25LX256** OSPI flash on AM261x-LP.
+
+\note **Limitation:** The ROM bootloader does not correctly configure the GD25LX256 flash in
+the standard xSPI (8D-8D-8D) boot mode. As a workaround, use this 8S functional boot mode
+instead. The SBL will take over and reconfigure the flash in 8D-8D-8D protocol before loading
+the application. See \ref CUSTOM_FLASH_SUPPORT_GUIDE for the required SysConfig settings when
+using the GigaDevice flash.
+
+##### AM261X-LP
+
+\code
+BOOTMODE [ 1 : 4 ] (SW1) = 0011
+\endcode
+
+  \imageStyle{am261x_lp_boot_pins_ospi_8s.png,width:30%}
+  \image html am261x_lp_boot_pins_ospi_8s.png "OSPI 8S BOOT MODE (GigaDevice GD25LX256)"
+
+\endcond
+
 #### UART BOOT MODE  {#BOOTMODE_UART}
 
 This mode is used to flash files to the EVM flash via UART. It can also be used to boot applications via UART.

@@ -226,6 +226,12 @@ The following steps describe how to switch between them in SysConfig:
 All other flash parameters are auto-populated from the bundled configuration for
 the selected device — no manual JSON editing is needed.
 
+\attention **GigaDevice GD25LX256 — Boot Mode Limitation**\n
+The ROM bootloader does not correctly configure the GD25LX256 in the standard xSPI (8D-8D-8D)
+boot mode. When using this flash, you **must** use the **OSPI 8S boot mode** instead of the
+standard OSPI boot mode. The SBL reconfigures the flash into 8D-8D-8D protocol after ROM hands
+over control. See \ref BOOTMODE_OSPI_8S for the required boot switch settings on AM261x-LP.
+
 \endcond
 \cond SOC_AM263PX
 ### Selecting a Supported Flash on AM263Px

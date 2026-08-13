@@ -22,6 +22,13 @@ To flash an **mcelf** file, use the project **examples/drivers/boot/sbl_ospi_mul
 
 When an mcelf image is found, the SBL parses it, loads each segment to its specified address location. Then the core is released from reset.
 
+\cond SOC_AM261X
+\note **GigaDevice GD25LX256 users (AM261x-LP):** The ROM bootloader does not correctly
+initialise the GD25LX256 flash in the standard xSPI (8D-8D-8D) boot mode. Use
+\ref BOOTMODE_OSPI_8S when this flash is populated. The SBL reconfigures the flash in
+8D-8D-8D protocol before loading the application image.
+\endcond
+
 # SBL OSPI FASTBOOT {#EXAMPLES_DRIVERS_SBL_OSPI_FASTBOOT_MCELF}
 
 This SBL is optimized for performance. It utilizes caching and disables logs which are present in other SBLs.
@@ -60,6 +67,13 @@ Currently only 1s-1s-1s mode is supported.
 # SBL OSPI PSRAM XIP MULTICORE ELF {#EXAMPLES_DRIVERS_SBL_OSPI_PSRAM_XIP}
 
 This SBL is same as the sbl_ospi_mutlicore_elf with an extra PSRAM add on initialised for xip use. If the application needs to run via psram, use this bootloader.
+
+For steps to configure the SBL and application to run PSRAM at 133 MHz in Mode 2, see \ref PSRAM_133MHZ_MODE2_GUIDE.
+
+\note **GigaDevice GD25LX256 users:** If the on-board flash is a GigaDevice GD25LX256, the
+standard OSPI boot mode cannot be used — the ROM does not correctly initialise this flash in
+xSPI (8D-8D-8D) mode. Use \ref BOOTMODE_OSPI_8S instead. The SBL reconfigures the flash in
+8D-8D-8D protocol before loading the application.
 
 \endcond
 

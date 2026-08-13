@@ -359,8 +359,7 @@ uint32_t Bootloader_socTranslateSectionAddr(uint32_t cslCoreId, uint32_t addr)
     return outputAddr;
 }
 
-/* 
-void Bootloader_socConfigurePll(void)
+__attribute__((weak)) void Bootloader_socConfigurePll(void) 
 {
     SOC_RcmPllHsDivOutConfig hsDivCfg;
     uint32_t r5ClkSrc_restore;
@@ -373,7 +372,7 @@ void Bootloader_socConfigurePll(void)
         hsDivCfg.hsDivOutFreqHz[0] = SOC_RCM_FREQ_MHZ2HZ(400U);
         hsDivCfg.hsDivOutFreqHz[1] = SOC_RCM_FREQ_MHZ2HZ(500U);
         hsDivCfg.hsDivOutFreqHz[2] = SOC_RCM_FREQ_MHZ2HZ(400U);
-        hsDivCfg.hsDivOutFreqHz[3] = SOC_RCM_FREQ_MHZ2HZ(166U);
+        hsDivCfg.hsDivOutFreqHz[3] = SOC_RCM_FREQ_MHZ2HZ(133U);
         SOC_rcmCoreApllConfig(RCM_PLL_FOUT_FREQID_CLK_2000MHZ, &hsDivCfg);
 
         hsDivCfg.hsdivOutEnMask = RCM_PLL_HSDIV_OUTPUT_ENABLE_0 |
@@ -412,7 +411,7 @@ void Bootloader_socConfigurePll(void)
 
     SOC_rcmSetR5ClockSource(r5ClkSrc_restore);
 }
-*/
+
 
 void Bootloader_socInitL2MailBoxMemory(void)
 {

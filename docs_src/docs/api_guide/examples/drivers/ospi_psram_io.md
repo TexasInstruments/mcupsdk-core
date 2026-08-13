@@ -34,6 +34,7 @@ When both the comparisons match, test result is passed otherwise failed.
 # See Also
 
 \ref DRIVERS_OSPI_PAGE
+\ref PSRAM_133MHZ_MODE2_GUIDE
 
 # Sample Output
 
