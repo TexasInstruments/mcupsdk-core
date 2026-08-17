@@ -3,7 +3,7 @@
  * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
  * @cliArgs --device "AM263x_beta" --part "AM263x" --package "ZCZ" --context "r5fss0-0" --product "MCU_PLUS_SDK@07.03.01"
  * @v2CliArgs --device "AM2631-Q1" --package "NFBGA (ZCZ)" --context "r5fss0-0" --product "MCU_PLUS_SDK@07.03.01"
- * @versions {"tool":"1.26.0+4407"}
+ * @versions {"tool":"1.27.0+4565"}
  */
 
 /**
@@ -119,8 +119,8 @@ mpu_armv74.attributes        = "Cached+Sharable";
 mpu_armv75.$name        = "CONFIG_MPU_REGION4";
 mpu_armv75.allowExecute = false;
 mpu_armv75.attributes   = "NonCached";
-mpu_armv75.baseAddr     = 0x70000000;
 mpu_armv75.size         = 11;
+mpu_armv75.baseAddr     = 0x70000000;
 
 mpu_armv76.$name        = "CONFIG_MPU_REGION5";
 mpu_armv76.allowExecute = false;
@@ -159,16 +159,17 @@ region1.memory_region[4].$name               = "CPPI_DESC";
 region1.memory_region[4].auto                = false;
 region1.memory_region[4].size                = 0x2000;
 region1.memory_region[5].$name               = "MSRAM_0";
-region1.memory_region[5].manualStartAddress  = 0x70002100;
 region1.memory_region[5].auto                = false;
-region1.memory_region[5].size                = 0x872E8;
+region1.memory_region[5].manualStartAddress  = 0x7000D100;
+region1.memory_region[5].size                = 0x70000;
 region1.memory_region[6].$name               = "MSRAM_HSMRT";
-region1.memory_region[6].manualStartAddress  = 0x70090000;
-region1.memory_region[6].size                = 0x40000;
+region1.memory_region[6].auto                = false;
+region1.memory_region[6].manualStartAddress  = 0x70002100;
+region1.memory_region[6].size                = 0xB000;
 region1.memory_region[7].$name               = "MSRAM_1";
 region1.memory_region[7].auto                = false;
-region1.memory_region[7].manualStartAddress  = 0x700D0000;
-region1.memory_region[7].size                = 0x128000;
+region1.memory_region[7].size                = 0x40000;
+region1.memory_region[7].manualStartAddress  = 0x701B8000;
 region1.memory_region[8].$name               = "MSRAM_2";
 region1.memory_region[8].auto                = false;
 region1.memory_region[8].manualStartAddress  = 0x701F8000;
