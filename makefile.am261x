@@ -12,6 +12,7 @@ help:
 	@echo  Notes,
 	@echo  - Use -j to invoke parallel builds
 	@echo  - Use PROFILE=debug or PROFILE=release [default] to build in debug or release profile
+	@echo  - Use COMPILER=ti-arm-clang or COMPILER=iar-arm or COMPILER =all [default] to build using particular compiler, by default build all compilers
 	@echo  .
 	@echo  Overall build targets,
 	@echo  ======================
@@ -837,6 +838,14 @@ help:
 	@echo  $(MAKE) -s -C examples/sdl/stc/stc_mcu/am261x-som/system_nortos_nortos/ti-arm-clang [all clean syscfg-gui syscfg]
 	@echo  .
 
+ifeq ($(COMPILER),)
+COMPILER := all
+else ifneq ($(filter help,$(MAKECMDGOALS)),)
+# Skip validation when help is requested
+else ifeq ($(filter $(COMPILER),ti-arm-clang iar-arm all),)
+$(error Invalid COMPILER=$(COMPILER). Allowed values: ti-arm-clang, iar-arm, all)
+endif
+
 # Various Component Targets
 BUILD_COMBO_ai = ai_r5f.ti-arm-clang.nortos ai_r5f.ti-arm-clang.freertos ai_r5f.ti-arm-clang.freertos_mpu ai_r5f.ti-arm-clang.threadx
 BUILD_COMBO_board = board_r5f.ti-arm-clang.nortos board_r5f.ti-arm-clang.freertos board_r5f.ti-arm-clang.freertos_mpu board_r5f.ti-arm-clang.threadx board_r5f.iar-arm.nortos board_r5f.iar-arm.freertos board_r5f.iar-arm.freertos_mpu board_r5f.iar-arm.threadx
@@ -887,6 +896,9 @@ BUILD_COMBO_usbd_tusb_benchmark_freertos = usbd_tusb_benchmark_freertos_r5f.ti-a
 
 # Combine all Components
 BUILD_COMBO_ALL = $(BUILD_COMBO_ai) $(BUILD_COMBO_board) $(BUILD_COMBO_pmic_blackbird) $(BUILD_COMBO_pmic_derby) $(BUILD_COMBO_sfo) $(BUILD_COMBO_drivers) $(BUILD_COMBO_freeRTOS_fat-freertos) $(BUILD_COMBO_freeRTOS_fat-nortos) $(BUILD_COMBO_littlefs) $(BUILD_COMBO_middleware) $(BUILD_COMBO_nortos) $(BUILD_COMBO_freertos) $(BUILD_COMBO_threadx) $(BUILD_COMBO_mathlib) $(BUILD_COMBO_enet-cpsw) $(BUILD_COMBO_lwipif-cpsw-freertos) $(BUILD_COMBO_lwipif-cpsw-nortos) $(BUILD_COMBO_lwip-freertos) $(BUILD_COMBO_lwip-freertos-icss_emac) $(BUILD_COMBO_lwip-nortos) $(BUILD_COMBO_lwip-contrib-freertos) $(BUILD_COMBO_lwip-contrib-freertos-icss_emac) $(BUILD_COMBO_lwip-contrib-nortos) $(BUILD_COMBO_icss_emac) $(BUILD_COMBO_hsr_prp_icss_emac) $(BUILD_COMBO_icss_emac_lwip_if) $(BUILD_COMBO_icss_timesync) $(BUILD_COMBO_mbedtls) $(BUILD_COMBO_tsn_gptp-freertos) $(BUILD_COMBO_tsn_combase-freertos) $(BUILD_COMBO_tsn_uniconf-freertos) $(BUILD_COMBO_tsn_unibase-freertos) $(BUILD_COMBO_sdl) $(BUILD_COMBO_security) $(BUILD_COMBO_usbd_synp_nortos) $(BUILD_COMBO_usbd_synp_freertos) $(BUILD_COMBO_usbd_tusb_cdc_nortos) $(BUILD_COMBO_usbd_tusb_cdc_freertos) $(BUILD_COMBO_usbd_tusb_dfu_nortos) $(BUILD_COMBO_usbd_tusb_dfu_freertos) $(BUILD_COMBO_usbd_tusb_ncm_nortos) $(BUILD_COMBO_usbd_tusb_ncm_freertos) $(BUILD_COMBO_usbd_tusb_vendor_nortos) $(BUILD_COMBO_usbd_tusb_vendor_freertos) $(BUILD_COMBO_usbd_tusb_benchmark_freertos)
+ifneq ($(filter $(COMPILER),ti-arm-clang iar-arm),)
+BUILD_COMBO_ALL := $(foreach word, $(BUILD_COMBO_ALL), $(if $(findstring $(COMPILER), $(word)), $(word)))
+endif
 
 
 # Combine all Pre-built Components
@@ -1090,6 +1102,9 @@ BUILD_COMBO_CLEAN_usbd_tusb_benchmark_freertos = usbd_tusb_benchmark_freertos_r5
 
 # Combine all Components Clean
 BUILD_COMBO_CLEAN_ALL = $(BUILD_COMBO_CLEAN_ai) $(BUILD_COMBO_CLEAN_board) $(BUILD_COMBO_CLEAN_pmic_blackbird) $(BUILD_COMBO_CLEAN_pmic_derby) $(BUILD_COMBO_CLEAN_sfo) $(BUILD_COMBO_CLEAN_drivers) $(BUILD_COMBO_CLEAN_freeRTOS_fat-freertos) $(BUILD_COMBO_CLEAN_freeRTOS_fat-nortos) $(BUILD_COMBO_CLEAN_littlefs) $(BUILD_COMBO_CLEAN_middleware) $(BUILD_COMBO_CLEAN_nortos) $(BUILD_COMBO_CLEAN_freertos) $(BUILD_COMBO_CLEAN_threadx) $(BUILD_COMBO_CLEAN_mathlib) $(BUILD_COMBO_CLEAN_enet-cpsw) $(BUILD_COMBO_CLEAN_lwipif-cpsw-freertos) $(BUILD_COMBO_CLEAN_lwipif-cpsw-nortos) $(BUILD_COMBO_CLEAN_lwip-freertos) $(BUILD_COMBO_CLEAN_lwip-freertos-icss_emac) $(BUILD_COMBO_CLEAN_lwip-nortos) $(BUILD_COMBO_CLEAN_lwip-contrib-freertos) $(BUILD_COMBO_CLEAN_lwip-contrib-freertos-icss_emac) $(BUILD_COMBO_CLEAN_lwip-contrib-nortos) $(BUILD_COMBO_CLEAN_icss_emac) $(BUILD_COMBO_CLEAN_hsr_prp_icss_emac) $(BUILD_COMBO_CLEAN_icss_emac_lwip_if) $(BUILD_COMBO_CLEAN_icss_timesync) $(BUILD_COMBO_CLEAN_mbedtls) $(BUILD_COMBO_CLEAN_tsn_gptp-freertos) $(BUILD_COMBO_CLEAN_tsn_combase-freertos) $(BUILD_COMBO_CLEAN_tsn_uniconf-freertos) $(BUILD_COMBO_CLEAN_tsn_unibase-freertos) $(BUILD_COMBO_CLEAN_sdl) $(BUILD_COMBO_CLEAN_security) $(BUILD_COMBO_CLEAN_usbd_synp_nortos) $(BUILD_COMBO_CLEAN_usbd_synp_freertos) $(BUILD_COMBO_CLEAN_usbd_tusb_cdc_nortos) $(BUILD_COMBO_CLEAN_usbd_tusb_cdc_freertos) $(BUILD_COMBO_CLEAN_usbd_tusb_dfu_nortos) $(BUILD_COMBO_CLEAN_usbd_tusb_dfu_freertos) $(BUILD_COMBO_CLEAN_usbd_tusb_ncm_nortos) $(BUILD_COMBO_CLEAN_usbd_tusb_ncm_freertos) $(BUILD_COMBO_CLEAN_usbd_tusb_vendor_nortos) $(BUILD_COMBO_CLEAN_usbd_tusb_vendor_freertos) $(BUILD_COMBO_CLEAN_usbd_tusb_benchmark_freertos)
+ifneq ($(filter $(COMPILER),ti-arm-clang iar-arm),)
+BUILD_COMBO_CLEAN_ALL := $(foreach word, $(BUILD_COMBO_CLEAN_ALL), $(if $(findstring $(COMPILER), $(word)), $(word)))
+endif
 
 
 # Combine all Pre-built Components Clean
@@ -1287,6 +1302,10 @@ BUILD_COMBO_SCRUB_usbd_tusb_benchmark_freertos = usbd_tusb_benchmark_freertos_r5
 
 # Combine all Components Scrub Targets
 BUILD_COMBO_SCRUB_ALL = $(BUILD_COMBO_SCRUB_ai) $(BUILD_COMBO_SCRUB_board) $(BUILD_COMBO_SCRUB_pmic_blackbird) $(BUILD_COMBO_SCRUB_pmic_derby) $(BUILD_COMBO_SCRUB_sfo) $(BUILD_COMBO_SCRUB_drivers) $(BUILD_COMBO_SCRUB_freeRTOS_fat-freertos) $(BUILD_COMBO_SCRUB_freeRTOS_fat-nortos) $(BUILD_COMBO_SCRUB_littlefs) $(BUILD_COMBO_SCRUB_middleware) $(BUILD_COMBO_SCRUB_nortos) $(BUILD_COMBO_SCRUB_freertos) $(BUILD_COMBO_SCRUB_threadx) $(BUILD_COMBO_SCRUB_mathlib) $(BUILD_COMBO_SCRUB_enet-cpsw) $(BUILD_COMBO_SCRUB_lwipif-cpsw-freertos) $(BUILD_COMBO_SCRUB_lwipif-cpsw-nortos) $(BUILD_COMBO_SCRUB_lwip-freertos) $(BUILD_COMBO_SCRUB_lwip-freertos-icss_emac) $(BUILD_COMBO_SCRUB_lwip-nortos) $(BUILD_COMBO_SCRUB_lwip-contrib-freertos) $(BUILD_COMBO_SCRUB_lwip-contrib-freertos-icss_emac) $(BUILD_COMBO_SCRUB_lwip-contrib-nortos) $(BUILD_COMBO_SCRUB_icss_emac) $(BUILD_COMBO_SCRUB_hsr_prp_icss_emac) $(BUILD_COMBO_SCRUB_icss_emac_lwip_if) $(BUILD_COMBO_SCRUB_icss_timesync) $(BUILD_COMBO_SCRUB_mbedtls) $(BUILD_COMBO_SCRUB_tsn_gptp-freertos) $(BUILD_COMBO_SCRUB_tsn_combase-freertos) $(BUILD_COMBO_SCRUB_tsn_uniconf-freertos) $(BUILD_COMBO_SCRUB_tsn_unibase-freertos) $(BUILD_COMBO_SCRUB_sdl) $(BUILD_COMBO_SCRUB_security) $(BUILD_COMBO_SCRUB_usbd_synp_nortos) $(BUILD_COMBO_SCRUB_usbd_synp_freertos) $(BUILD_COMBO_SCRUB_usbd_tusb_cdc_nortos) $(BUILD_COMBO_SCRUB_usbd_tusb_cdc_freertos) $(BUILD_COMBO_SCRUB_usbd_tusb_dfu_nortos) $(BUILD_COMBO_SCRUB_usbd_tusb_dfu_freertos) $(BUILD_COMBO_SCRUB_usbd_tusb_ncm_nortos) $(BUILD_COMBO_SCRUB_usbd_tusb_ncm_freertos) $(BUILD_COMBO_SCRUB_usbd_tusb_vendor_nortos) $(BUILD_COMBO_SCRUB_usbd_tusb_vendor_freertos) $(BUILD_COMBO_SCRUB_usbd_tusb_benchmark_freertos)
+ifneq ($(filter $(COMPILER),ti-arm-clang iar-arm),)
+BUILD_COMBO_SCRUB_ALL := $(foreach word, $(BUILD_COMBO_SCRUB_ALL), $(if $(findstring $(COMPILER), $(word)), $(word)))
+endif
+
 
 # Combine all Pre-built Components Scrub Targets
 BUILD_COMBO_PREBUILT_SCRUB_ALL =
@@ -2122,6 +2141,9 @@ BUILD_COMBO_EXAMPLE_PRIVATE_ALL += sent_decoder_using_iep_capture_short_serial_m
 BUILD_COMBO_EXAMPLE_PRIVATE_ALL += sent_encoder_pru_fw_am261x-lp_icss_m0_pru0_fw_ti-pru-cgt
 # Various Private System Example Targets
 
+ifneq ($(filter $(COMPILER),ti-arm-clang iar-arm),)
+BUILD_COMBO_EXAMPLE_ALL := $(foreach word, $(BUILD_COMBO_EXAMPLE_ALL), $(if $(findstring $(COMPILER), $(word)), $(word)))
+endif
 
 examples: $(BUILD_COMBO_EXAMPLE_ALL)
 
@@ -4936,6 +4958,10 @@ BUILD_COMBO_EXAMPLE_PRIVATE_CLEAN_ALL += sent_decoder_using_iep_capture_short_se
 BUILD_COMBO_EXAMPLE_PRIVATE_CLEAN_ALL += sent_encoder_pru_fw_am261x-lp_icss_m0_pru0_fw_ti-pru-cgt_clean
 # Various Private System Example Targets
 
+ifneq ($(filter $(COMPILER),ti-arm-clang iar-arm),)
+BUILD_COMBO_EXAMPLE_CLEAN_ALL := $(foreach word, $(BUILD_COMBO_EXAMPLE_CLEAN_ALL), $(if $(findstring $(COMPILER), $(word)), $(word)))
+endif
+
 examples-clean: $(BUILD_COMBO_EXAMPLE_CLEAN_ALL)
 
 examples-private-clean: $(BUILD_COMBO_EXAMPLE_PRIVATE_CLEAN_ALL)
@@ -7743,6 +7769,10 @@ BUILD_COMBO_EXAMPLE_PRIVATE_SCRUB_ALL += sent_decoder_using_iep_capture_am261x-l
 BUILD_COMBO_EXAMPLE_PRIVATE_SCRUB_ALL += sent_decoder_using_iep_capture_short_serial_msg_am261x-lp_icss_m0_pru0_fw_ti-pru-cgt_scrub
 BUILD_COMBO_EXAMPLE_PRIVATE_SCRUB_ALL += sent_encoder_pru_fw_am261x-lp_icss_m0_pru0_fw_ti-pru-cgt_scrub
 # Various Private System Example Targets
+
+ifneq ($(filter $(COMPILER),ti-arm-clang iar-arm),)
+BUILD_COMBO_EXAMPLE_SCRUB_ALL := $(foreach word, $(BUILD_COMBO_EXAMPLE_SCRUB_ALL), $(if $(findstring $(COMPILER), $(word)), $(word)))
+endif
 
 examples-scrub: $(BUILD_COMBO_EXAMPLE_SCRUB_ALL)
 

@@ -68,6 +68,9 @@ help:
 	@echo  Notes,
 	@echo  - Use -j to invoke parallel builds
 	@echo  - Use PROFILE=debug or PROFILE=release [default] to build in debug or release profile
+% if (device == "am261x") {
+	@echo  - Use COMPILER=ti-arm-clang or COMPILER=iar-arm or COMPILER =all [default] to build using particular compiler, by default build all compilers
+% }
 	@echo  .
 	@echo  Overall build targets,
 	@echo  ======================
@@ -142,6 +145,16 @@ help:
 % }
 	@echo  .
 
+% if (device == "am261x") {
+ifeq ($(COMPILER),)
+COMPILER := all
+else ifneq ($(filter help,$(MAKECMDGOALS)),)
+# Skip validation when help is requested
+else ifeq ($(filter $(COMPILER),ti-arm-clang iar-arm all),)
+$(error Invalid COMPILER=$(COMPILER). Allowed values: ti-arm-clang, iar-arm, all)
+endif
+
+% }
 # Various Component Targets
 % for (component of args.component_list) {
 BUILD_COMBO_`component.name` =`component.buildTarget`
@@ -158,6 +171,11 @@ BUILD_COMBO_GCC_`component.name` =`component.buildTarget_gcc`
 
 # Combine all Components
 BUILD_COMBO_ALL =`component_target_list_string`
+% if (device == "am261x") {
+ifneq ($(filter $(COMPILER),ti-arm-clang iar-arm),)
+BUILD_COMBO_ALL := $(foreach word, $(BUILD_COMBO_ALL), $(if $(findstring $(COMPILER), $(word)), $(word)))
+endif
+% }
 
 % if (((device == "am64x") || (device == "am243x")) && args.isGccBuildEnabled == 1) {
 # Combine all gcc Components
@@ -220,6 +238,11 @@ BUILD_COMBO_CLEAN_GCC_`component.name` =`component.buildTargetClean_gcc`
 
 # Combine all Components Clean
 BUILD_COMBO_CLEAN_ALL =`component_target_clean_list_string`
+% if (device == "am261x") {
+ifneq ($(filter $(COMPILER),ti-arm-clang iar-arm),)
+BUILD_COMBO_CLEAN_ALL := $(foreach word, $(BUILD_COMBO_CLEAN_ALL), $(if $(findstring $(COMPILER), $(word)), $(word)))
+endif
+%}
 
 % if (((device == "am64x") || (device == "am243x")) && args.isGccBuildEnabled == 1) {
 BUILD_COMBO_CLEAN_ALL_GCC=`component_target_clean_list_string_gcc`
@@ -278,6 +301,12 @@ BUILD_COMBO_SCRUB_GCC_`component.name` =`component.buildTargetScrub_gcc`_scrub
 
 # Combine all Components Scrub Targets
 BUILD_COMBO_SCRUB_ALL =`component_target_scrub_list_string`
+% if (device == "am261x") {
+ifneq ($(filter $(COMPILER),ti-arm-clang iar-arm),)
+BUILD_COMBO_SCRUB_ALL := $(foreach word, $(BUILD_COMBO_SCRUB_ALL), $(if $(findstring $(COMPILER), $(word)), $(word)))
+endif
+
+%}
 % if (((device == "am64x") || (device == "am243x")) && args.isGccBuildEnabled == 1) {
 BUILD_COMBO_SCRUB_ALL_GCC=`component_target_scrub_list_string_gcc`
 % }
@@ -379,6 +408,11 @@ BUILD_COMBO_EXAMPLE_PRIVATE_ALL +=`example.buildTarget`
 %   }
 % }
 
+% if (device == "am261x") {
+ifneq ($(filter $(COMPILER),ti-arm-clang iar-arm),)
+BUILD_COMBO_EXAMPLE_ALL := $(foreach word, $(BUILD_COMBO_EXAMPLE_ALL), $(if $(findstring $(COMPILER), $(word)), $(word)))
+endif
+% }
 
 examples: $(BUILD_COMBO_EXAMPLE_ALL)
 
@@ -524,6 +558,12 @@ BUILD_COMBO_EXAMPLE_PRIVATE_CLEAN_ALL +=`example.buildTargetClean`
 %   }
 % }
 
+% if (device == "am261x") {
+ifneq ($(filter $(COMPILER),ti-arm-clang iar-arm),)
+BUILD_COMBO_EXAMPLE_CLEAN_ALL := $(foreach word, $(BUILD_COMBO_EXAMPLE_CLEAN_ALL), $(if $(findstring $(COMPILER), $(word)), $(word)))
+endif
+
+%}
 examples-clean: $(BUILD_COMBO_EXAMPLE_CLEAN_ALL)
 % if (((device == "am64x") || (device == "am243x")) && args.isGccBuildEnabled == 1) {
 examples_gcc-clean: $(BUILD_COMBO_EXAMPLE_CLEAN_ALL_GCC)
@@ -634,6 +674,12 @@ BUILD_COMBO_EXAMPLE_PRIVATE_SCRUB_ALL +=`example.buildTargetScrub`
 %   }
 % }
 
+% if (device == "am261x") {
+ifneq ($(filter $(COMPILER),ti-arm-clang iar-arm),)
+BUILD_COMBO_EXAMPLE_SCRUB_ALL := $(foreach word, $(BUILD_COMBO_EXAMPLE_SCRUB_ALL), $(if $(findstring $(COMPILER), $(word)), $(word)))
+endif
+
+%}
 examples-scrub: $(BUILD_COMBO_EXAMPLE_SCRUB_ALL)
 % if (((device == "am64x") || (device == "am243x")) && args.isGccBuildEnabled == 1) {
 examples_gcc-scrub: $(BUILD_COMBO_EXAMPLE_SCRUB_ALL_GCC)

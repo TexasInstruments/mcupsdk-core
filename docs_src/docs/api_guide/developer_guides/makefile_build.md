@@ -67,6 +67,44 @@ open SysConfig GUI to configure the example. This section provides basic instruc
 - Additionally, you can pass `PROFILE=debug` to build the libraries without optimizations. This
   helps when debugging code in CCS debugger.
 
+\if SOC_AM261X
+### Selecting Compiler Toolchain
+
+For AM261x device, you can selectively build libraries for specific compiler toolchain.
+
+- To build libraries only for ti-arm-clang compiler, do below,
+    \code
+    cd ${SDK_INSTALL_PATH}
+    gmake -s libs COMPILER=ti-arm-clang PROFILE=release
+    \endcode
+
+- To build libraries only for iar-arm compiler, do below,
+    \code
+    cd ${SDK_INSTALL_PATH}
+    gmake -s libs COMPILER=iar-arm PROFILE=release
+    \endcode
+
+- To build libraries for all available compilers (default behavior), do below,
+    \code
+    cd ${SDK_INSTALL_PATH}
+    gmake -s libs COMPILER=all PROFILE=release
+    \endcode
+    or simply,
+    \code
+    cd ${SDK_INSTALL_PATH}
+    gmake -s libs PROFILE=release
+    \endcode
+
+- Similarly, you can pass `COMPILER` variable to clean or scrub builds,
+    \code
+    gmake -s libs-clean COMPILER=ti-arm-clang PROFILE=release     # Clean ti-arm-clang builds
+    gmake -s libs-scrub COMPILER=iar-arm PROFILE=release          # Remove iar-arm build artifacts
+    gmake -s libs-scrub COMPILER=all PROFILE=release              # Remove all build artifacts
+    \endcode
+
+- Valid values for `COMPILER` variable are: `ti-arm-clang`, `iar-arm`, or `all` (default).
+\endif
+
 ## Building examples with makefiles {#MAKEFILE_EXAMPLE_BUILD}
 
 - You can build example applications using CCS projects as well as makefiles.
