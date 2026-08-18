@@ -4168,6 +4168,9 @@ examples-private: $(BUILD_COMBO_EXAMPLE_PRIVATE_ALL)
  sdl_stc_am263px-cc_system_nortos_nortos:
 	$(MAKE) -C examples/sdl/stc/stc_mcu/am263px-cc/system_nortos_nortos -f makefile all
 
+# Ordering dependencies: serialize system projects that share core build directories
+ipc_notify_echo_am263px-cc_system_threadx_nortos: | ipc_notify_echo_am263px-cc_system_freertos_nortos
+ipc_notify_echo_am263px-lp_system_threadx_nortos: | ipc_notify_echo_am263px-lp_system_freertos_nortos
 
 BUILD_COMBO_EXAMPLE_CLEAN_ALL =
 # Various Example Clean Targets

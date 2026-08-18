@@ -4228,6 +4228,9 @@ examples-private: $(BUILD_COMBO_EXAMPLE_PRIVATE_ALL)
  sdl_stc_am261x-som_system_nortos_nortos_ti-arm-clang:
 	$(MAKE) -C examples/sdl/stc/stc_mcu/am261x-som/system_nortos_nortos/ti-arm-clang -f makefile all
 
+# Ordering dependencies: serialize system projects that share core build directories
+ipc_notify_echo_am261x-lp_system_threadx_nortos_ti-arm-clang: | ipc_notify_echo_am261x-lp_system_freertos_nortos_ti-arm-clang
+ipc_notify_echo_am261x-som_system_threadx_nortos_ti-arm-clang: | ipc_notify_echo_am261x-som_system_freertos_nortos_ti-arm-clang
 
 BUILD_COMBO_EXAMPLE_CLEAN_ALL =
 # Various Example Clean Targets

@@ -186,6 +186,17 @@ function genMakefileDeviceTop(component_file_list, example_file_list, device, is
             system_example_make.buildTargetClean = " " + system_example_make.name + "_clean";
             system_example_make.buildTargetScrub = " " + system_example_make.name + "_scrub";
 
+            /* Collect the core build directories this system project will compile.
+             * Used by the top-level makefile template to serialize system projects
+             * that share the same core directories and would otherwise race under -j.
+             * Only needed for devices where multiple system projects share core dirs. */
+            if (["am261x", "am263x", "am263px"].includes(device)) {
+                system_example_make.corePaths = project.projects.map(p => {
+                    const coreDir = `${property.dirPath}/${project.board}/${p.cpu}_${p.os}/${p.cgt || "ti-arm-clang"}`;
+                    return common.path.relative(path.normalize(__dirname + `/../${genFolder}`), coreDir);
+                });
+            }
+
             if(property.isSkipTopLevelBuild === true)
             {
                 system_example_make.isSkipTopLevelBuild = true;

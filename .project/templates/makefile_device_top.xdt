@@ -417,6 +417,39 @@ examples-private: $(BUILD_COMBO_EXAMPLE_PRIVATE_ALL)
 
 %  }
 % }
+%%{
+/* For am261x/am263x/am263px: if any earlier system project shares one or more core
+ * build directories, emit an ordering-only dependency (order-only prerequisite)
+ * so make serializes them under -j and they don't race on the same .out files. */
+let seenCorePaths = [];
+let orderDeps = [];
+if (["am261x", "am263x", "am263px"].includes(device)) {
+for (let i = 0; i < args.system_example_list.length; i++) {
+    let cur = args.system_example_list[i];
+    if (!cur.corePaths || cur.corePaths.length === 0) {
+        seenCorePaths.push([]);
+        continue;
+    }
+    let blockers = [];
+    for (let j = 0; j < i; j++) {
+        let prev = args.system_example_list[j];
+        if (!prev.corePaths || prev.corePaths.length === 0) continue;
+        let overlap = cur.corePaths.some(p => prev.corePaths.includes(p));
+        if (overlap) blockers.push(prev.buildTarget.trim());
+    }
+    if (blockers.length > 0) {
+        orderDeps.push(`${cur.buildTarget.trim()}: | ${blockers.join(" ")}`);
+    }
+    seenCorePaths.push(cur.corePaths);
+}
+} /* end device check */
+%%}
+% if (orderDeps.length > 0) {
+# Ordering dependencies: serialize system projects that share core build directories
+% for (let dep of orderDeps) {
+`dep`
+% }
+% }
 
 % if (((device == "am64x") || (device == "am243x")) && args.isGccBuildEnabled == 1) {
 % for (example of args.system_example_list) {
