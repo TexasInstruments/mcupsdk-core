@@ -133,6 +133,8 @@ This page lists all the examples related to Ethernet Communication.
 -# \subpage EXAMPLES_ENET_CPSW_TSN_GPTP_TR
 -# \subpage EXAMPLES_ENET_CPSW_TSN_GPTP_TT
 -# \subpage EXAMPLES_ENET_CPSW_TSN_GPTP_BRIDGE
+-# \subpage EXAMPLES_ENET_CPSW_TSN_DEMO_TALKER
+-# \subpage EXAMPLES_ENET_CPSW_TSN_DEMO_LISTENER
 \endcond
 
 \cond SOC_AM273X
