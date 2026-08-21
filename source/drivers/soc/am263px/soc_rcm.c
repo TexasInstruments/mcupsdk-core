@@ -1798,6 +1798,12 @@ uint32_t SOC_rcmGetPeripheralClockFrequency(SOC_RcmPeripheralClockSource clkSour
             clkFreq = Finp * 1000 * 1000;
             break;
         }
+        case RCM_PLLID_RCCLK10M:
+        {
+            Finp = 10;  //10MHz
+            clkFreq = SOC_RCM_FREQ_MHZ2HZ(Finp);
+            break;
+        }
         default:
         {
             DebugP_assert(FALSE);
