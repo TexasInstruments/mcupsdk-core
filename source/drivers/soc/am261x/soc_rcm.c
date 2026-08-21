@@ -1665,6 +1665,10 @@ static uint32_t SOC_rcmGetCLKOUTInFrequency(void)
 static uint32_t SOC_rcmGetModuleClkDivVal(uint32_t inFreq, uint32_t outFreq)
 {
     uint32_t moduleClkDivVal;
+
+    DebugP_assert(outFreq > 0);
+    DebugP_assert(inFreq > outFreq);
+
     moduleClkDivVal = inFreq / outFreq;
     uint32_t actOutFreq = inFreq / moduleClkDivVal;
     DebugP_assert(actOutFreq == outFreq);
