@@ -200,6 +200,14 @@ Integrated Example  | R5F             | NA                |FreeRTOS | Integrated
     <td> AM263x, AM263Px, AM261x
     <td> Updated source code
 </tr>
+<tr>
+    <td> PSIRT-276
+    <td> Buffer overflow in MCELF Program Header Table parsing due to unvalidated e_phentsize field
+    <td> SBL
+    <td> 10.00.00 onwards
+    <td> AM263x, AM263Px, AM261x
+    <td> Added validation of the ELF Program Header entry size (e_phentsize) in Bootloader_parseAndLoadMultiCoreELF to prevent an out-of-bounds write into the PHT buffer
+</tr>
 </table>
 
 ## Known Issues
