@@ -1,11 +1,11 @@
-# SBL QSPI ENET {#EXAMPLES_DRIVERS_SBL_OSPI_ENET}
+# SBL OSPI ENET {#EXAMPLES_DRIVERS_SBL_OSPI_ENET}
 
 [TOC]
 
 # Introduction
 
 This bootloader performs SOC initializations and offers additional functionality, including: 
-1. Receiving an application images via UDP over Ethernet.
+1. Receiving an application image via UDP over Ethernet.
 2. Flashing the received application to OSPI Flash Memory.
 3. Attempting to boot a multicore appimage present at 0x81000 location in the OSPI Flash. This offset is specified in the OSPI bootloader and when the EVM boots in OSPI mode, it will attempt to find an application at this location.
 
@@ -17,17 +17,17 @@ On @VAR_SOC_NAME, we can do ethernet based communication using CPSW as HW mechan
 
 The transfer of the user application image works in conjunction with the enet_uniflash.py python script mentioned in \ref TOOLS_FLASH.
 
-If a multicore appimage is found at the location, the SBL parses it, splits it into RPRCs for each core applicable. Each core is then initialized, RPRC image is loaded, entry points are set and the core is released from reset. For more on bootflow/bootloaders, please refer \ref BOOTFLOW_GUIDE
+If a multicore appimage is found at the location, the SBL parses the multicore ELF (MCELF) format and loads the segments into respective cores. Each core is then initialized, entry points are set and the core is released from reset. For more on bootflow/bootloaders, please refer \ref BOOTFLOW_GUIDE
 
 Note that the SBL is transferred solely through UART, whereas the files that the SBL processes are transmitted over Ethernet.
 
 \note To ensure the sbl_ospi_enet SBL remains intact, allocate a reserved area of 0x13C000 in MSRAM within the application image's linker script. This precaution prevents the application image from overwriting the SBL during Ethernet-based flashing.
 \note MSRAM specifications:
 1. Total size: 0x0200000
-2. HSMRT module allocation: 0x40000
-3. ENET libraries/components allocation approximately: 0xB0000
+2. HSMRT module allocation: 0xC000
+3. ENET libraries/components allocation approximately: 0x70000
 4. Scratch pad allocation: 0x8000 
-\note The remaining 0x13C000 space is reserved for the application image.
+\note The remaining 0x40000 space is reserved for the application image.
 
 # Supported Combinations
 
@@ -59,7 +59,7 @@ The below steps are for the network interface corresponding to the ethernet conn
 
 Note that the IP addresses utilized in this configuration are also referenced in the Python script and EVM application. To avoid potential conflicts with existing devices, it is essential to update the IP addresses consistently across all relevant components.
 
-- Connect an ethernet cable between the PC and the EVM(Here in this case AM263 Control Card, Port 1)
+- Connect an ethernet cable between the PC and the EVM(Here in this case AM263Px Control Card, Port 1)
 
 - This will reflect all the interfaces connected to the linux host PC.
 \code
@@ -77,7 +77,7 @@ ifconfig
 sudo ifconfig <interface-name> <static-HOST-IP>
 \endcode
 
-- Due to the absence of ARP services (typially provided by LwIP) in this Uniflash application, manual configuration of an ARP entry for the EVM is required. This ensures that the PC does not discard incoming packets from the EVM due to Unknown Unicast address.
+- Due to the absence of ARP services (typically provided by LwIP) in this Uniflash application, manual configuration of an ARP entry for the EVM is required. This ensures that the PC does not discard incoming packets from the EVM due to Unknown Unicast address.
 \code
 sudo arp -i <interface-name> -s <EVM-static-IP> <EVM-MAC-address>
 \endcode
@@ -105,7 +105,7 @@ Since this is a bootloader, the example will be run every time you boot an appli
 
 \ref DRIVERS_BOOTLOADER_PAGE
 
-# Sample Output {#SBL_QSPI_ENET_OUTPUT_SAMPLE}
+# Sample Output {#SBL_OSPI_ENET_OUTPUT_SAMPLE}
 
 Below is an example log from the serial teminal, demonstrating a normal boot process in ENETSBL_TIMER_MODE without image transfer. As shown, the bootloader bypasses the transfer step and proceeds to boot the user application image:
 

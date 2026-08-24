@@ -1109,7 +1109,7 @@ UDP over ethernet is used as the transport or interface to send the file to flas
     - If in ENETSBL_TIMER_MODE, Press the reset button SW1 on the EVM.
     - If in ENETSBL_BUTTON_MODE, Press the reset button SW1 while holding down the user switch SW2.
 
-- After flashing is successful, the flashed application code will be automatically run after the SBL completes. See \ref SBL_QSPI_ENET_OUTPUT_SAMPLE for a sample of the python script output after a successful flash.
+- After flashing is successful, the flashed application code will be automatically run after the SBL completes.
 
 #### Flash tool options
 
