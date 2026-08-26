@@ -178,6 +178,71 @@ Packet Rate(per sec) | Average Latency(us) | Max Latency(us)
 --------|------------ |------------
 2000 |  561 | 569
 
+# Daisy Chain KPI performance with TSN Features(EST,Gptp)
+
+## Test Setup
+
+A line (daisy-chain) topology with 1 talker and N listeners, each board
+connecting its MAC port 2 to the next node's MAC port 1. An external PC
+is connected to the talker's MAC port 1 to inject the saturating bulk
+background load.
+
+\image html tsn_demo_talker_listener_setup.png Talker,Listener EVM Connections width=60%
+
+- Talker (CPSW_TSN_DEMO_TALKER): gPTP grandmaster, generates the express probe
+  stream, computes/reports round-trip latency statistics.
+- Listener 1, Listener 2 (CPSW_TSN_DEMO_LISTENER):
+  gPTP slaves; each echoes its own express probe back to the talker.
+- PC -> Talker MAC port 1: bulk background load only.
+- Talker MAC port 2 -> Listener 1 MAC port 1; Listener 1 MAC port 2 ->
+  Listener 2 MAC port 1.
+
+## Test Configuration
+Configuration                   | Value                    |
+---------------------------------|--------------------------|
+Boards                           | 1x AM263Px-LP(talker) + 2x AM263Px-LP (listener) |
+Chain length                     | 3 nodes (1 talker + 2 listeners) |
+RTOS                             | FreeRTOS                 |
+RTOS application                 | CPSW_TSN_DEMO_TALKER, CPSW_TSN_DEMO_LISTENER |
+Ethernet Interface Type          | RGMII at 1 Gbps           |
+Express probe stream             | 256 B payload, 125 µs period, VLAN 100, PCP 5 |
+Background bulk load             | External PC on talker's MAC port 1, ~900 Mbit/s, PC-driven |
+TSN features under test          | gPTP (802.1AS), EST (802.1Qbv) |
+Latency measurement              | Round-trip calculated by Tsn Talker |
+Sample size                      | 10,000 samples/run |
+\n
+
+## Round Trip Latencies with 3 nodes(1 talker, 2listener)
+<table>
+    <tr>
+        <td rowspan="2" style="text-align: left;"><b>Feature Configuration</b></td>
+        <td colspan="3" style="text-align: center;"><b>Listener 1 Round Trip Latency (us)</b></td>
+        <td colspan="3" style="text-align: center;"><b>Listener 2 Round Trip Latency (us)</b></td>
+    </tr>
+    <tr>
+        <td><b>Min</b></td><td><b>Max</b></td><td><b>Avg</b></td>
+        <td><b>Min</b></td><td><b>Max</b></td><td><b>Avg</b></td>
+    </tr>
+    <tr>
+        <td><b>Baseline (TSN off)</b></td>
+        <td>29.10</td><td>61.93</td><td>43.01</td>
+        <td>37.14</td><td>97.46</td><td>67.70</td>
+    </tr>
+    <tr>
+        <td><b>EST only</b></td>
+        <td>29.37</td><td>59.21</td><td>39.05</td>
+        <td>39.81</td><td>91.92</td><td>72.00</td>
+    </tr>
+</table>
+
+## KPI Summary
+KPI                               | Value                    |
+----------------------------------|--------------------------|
+Round trip latency (EST only)     | Listener 1: Min 29.37 us / Max 59.21 us / Avg 39.05 us \n Listener 2: Min 39.81 us / Max 91.92 us / Avg 72.00 us |
+gPTP sync accuracy                | < 100 ns                 |
+CPU load - Talker                 | 45%                      |
+CPU load - Listener                | 32%                      |
+
 # XIP Performance{#networking_xip_performance}
 
 Lwip Application size: 796KB

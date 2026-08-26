@@ -222,6 +222,87 @@ where \<bw\> is 25M, 50M, 100M, etc\n
      $```iperf -c <evm_ip> -u -b <bw> -r```\n
 where \<bw\> is 25M, 50M, 100M, etc\n
 
+# Daisy Chain KPI performance with TSN Features(IET,EST,Gptp,Cut-thru)
+
+## Test Setup
+
+A line (daisy-chain) topology with 1 talker and N listeners, each board
+connecting its MAC port 2 to the next node's MAC port 1. An external PC
+is connected to the talker's MAC port 1 to inject the saturating bulk
+background load.
+
+\image html tsn_demo_talker_listener_setup.png Talker,Listener EVM Connections width=60%
+
+- Talker (CPSW_TSN_DEMO_TALKER): gPTP grandmaster,
+  generates the express probe stream, computes/reports round-trip
+  latency statistics.
+- Listener 1, Listener 2 (CPSW_TSN_DEMO_LISTENER):
+  gPTP slaves; each echoes its own express probe back to the talker.
+- PC -> Talker MAC port 1: bulk background load only.
+- Talker MAC port 2 -> Listener 1 MAC port 1; Listener 1 MAC port 2 ->
+  Listener 2 MAC port 1.
+
+## Test Configuration
+Configuration                   | Value                    |
+---------------------------------|--------------------------|
+Boards                           | 1x AM261x-LP/AM261x-SOM (talker) + 2x AM261x-LP/AM261x-SOM (listener) |
+Chain length                     | 3 nodes (1 talker + 2 listeners) |
+RTOS                             | FreeRTOS                 |
+RTOS application                 | CPSW_TSN_DEMO_TALKER, CPSW_TSN_DEMO_LISTENER |
+Ethernet Interface Type          | RGMII at 1 Gbps           |
+Express probe stream             | 256 B payload, 125 µs period, VLAN 100, PCP 5 |
+Background bulk load             | External PC on talker's MAC port 1, ~900 Mbit/s, PC-driven |
+TSN features under test          | gPTP (802.1AS), EST (802.1Qbv), IET (802.3br), Cut-through |
+Latency measurement              | Round-trip calculated by Tsn Talker |
+Sample size                      | 10,000 samples/run |
+\n
+
+## Round Trip Latencies with 3 nodes(1 talker, 2listener)
+<table>
+    <tr>
+        <td rowspan="2" style="text-align: left;"><b>Feature Configuration</b></td>
+        <td colspan="3" style="text-align: center;"><b>Listener 1 Round Trip Latency (us)</b></td>
+        <td colspan="3" style="text-align: center;"><b>Listener 2 Round Trip Latency (us)</b></td>
+    </tr>
+    <tr>
+        <td><b>Min</b></td><td><b>Max</b></td><td><b>Avg</b></td>
+        <td><b>Min</b></td><td><b>Max</b></td><td><b>Avg</b></td>
+    </tr>
+    <tr>
+        <td><b>Baseline (TSN off)</b></td>
+        <td>29.10</td><td>61.93</td><td>43.01</td>
+        <td>37.14</td><td>97.46</td><td>67.70</td>
+    </tr>
+    <tr>
+        <td><b>Cut-through only</b></td>
+        <td>29.07</td><td>60.31</td><td>37.81</td>
+        <td>34.61</td><td>83.06</td><td>48.88</td>
+    </tr>
+    <tr>
+        <td><b>IET only</b></td>
+        <td>29.05</td><td>45.32</td><td>30.29</td>
+        <td>37.02</td><td>56.57</td><td>38.46</td>
+    </tr>
+    <tr>
+        <td><b>EST only</b></td>
+        <td>29.37</td><td>59.21</td><td>39.05</td>
+        <td>39.81</td><td>91.92</td><td>72.00</td>
+    </tr>
+    <tr>
+        <td><b>IET + Cut-through + EST</b></td>
+        <td>28.87</td><td>54.34</td><td>30.36</td>
+        <td>34.55</td><td>55.32</td><td>35.90</td>
+    </tr>
+</table>
+
+## KPI Summary
+KPI                               | Value                    |
+----------------------------------|--------------------------|
+Round trip latency (best case: IET + Cut-through + EST) | Listener 1: Min 28.87 us / Max 54.34 us / Avg 30.36 us \n Listener 2: Min 34.55 us / Max 55.32 us / Avg 35.90 us |
+gPTP sync accuracy                | < 100 ns                 |
+CPU load - Talker                 | 45%                      |
+CPU load - Listener                | 32%                      |
+
 # XIP Performance{#networking_xip_performance}
 
 Lwip Application size: 793KB
