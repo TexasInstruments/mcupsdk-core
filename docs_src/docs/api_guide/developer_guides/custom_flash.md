@@ -289,6 +289,14 @@ Now click on the `LOAD FROM JSON` button which will open a file dialog.
 - Browse to the JSON file saved in Step 1 and select it. SysConfig should "load"
 data from the file into the GUI.
 
+\cond SOC_AM261X || SOC_AM263PX
+\note If the `LOAD FROM JSON` button fails in the CCS SysConfig environment, use the following workaround:
+  - Copy the contents of the JSON file saved in Step 1 into the template file at
+    `source/sysconfig/board/.meta/flash/CUSTOM_FLASH_TEMPLATE.json`
+  - In SysConfig, set **Flash Device** to `TI Board Default Flash`, then select `CUSTOM_FLASH`
+    from the **Select NOR Flash** dropdown. SysConfig will populate all fields from the template automatically.
+\endcond
+
 - You can cross verify the values with datasheet if required, but mostly this won't
 be necessary.
 
