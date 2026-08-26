@@ -186,12 +186,60 @@ Integrated Example  | R5F             | NA                |FreeRTOS | Integrated
     <th> Resolution/Comments
 </tr>
 <tr>
+    <td> MCUSDK-15751
+    <td> SBL should enable TCM ECC after TCM init and before loading the APPlication reset vectors
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> AM263x, AM263Px, AM261x
+    <td> Fixed in SBL
+</tr>
+<tr>
+    <td> MCUSDK-15741
+    <td> MMR Unlock not used in ICSS and RTI
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> AM263x, AM263Px, AM261x
+    <td> Fixed in Syscfg and test
+</tr>
+<tr>
+    <td> MCUSDK-15706
+    <td> CacheP_CACHELINE_ALIGNMENT is incorrectly set to 128
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> AM263x, AM263Px, AM261x
+    <td> Fixed in library
+</tr>
+<tr>
     <td> PROC_SDL-10008
     <td> AM263Px: Broken out-of-box SBL OSPI in v26.00.00.06
     <td> SDL
     <td> 26.00.00 onwards
     <td> AM263x, AM263Px, AM261x
     <td> Fixed in example
+</tr>
+<tr>
+    <td> PROC_SDL-10014
+    <td> PBIST Example fails due to unlock MMR
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> AM263x, AM263Px, AM261x
+    <td> Fixed in examples
+</tr>
+<tr>
+    <td> PROC_SDL-9960
+    <td> Register offsets were wrong in AM263x for ESM group
+    <td> SDL
+    <td> 10.00.00 onwards
+    <td> AM263x
+    <td> Fixed in library
+</tr>
+<tr>
+    <td> PROC_SDL-9986
+    <td> [AM263Px]: SDL_SOC_ECC_AGGR_MAILBOX_ECC_RAM_SIZE incorrectly defined as 524288U (512KB) — correct value is 16384U (16KB) per TRM SPRUJ55D
+    <td> SDL
+    <td> 10.02.00 onwards
+    <td> AM263x
+    <td> Fixed in header file
 </tr>
 <tr>
     <td> MCUSDK-15576
@@ -310,6 +358,13 @@ Integrated Example  | R5F             | NA                |FreeRTOS | Integrated
     <td> PRU-IO
     <td> 09.00.00 onwards
     <td> None
+</tr>
+<tr>
+    <td> PROC_SDL-10004
+    <td> ECC Injection example for TPTC memory is not working on latest released MCU PLUS SDK
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> Example not working in SBL and Use CCS testing.
 </tr>
 <tr>
     <td> PROC_SDL-8857

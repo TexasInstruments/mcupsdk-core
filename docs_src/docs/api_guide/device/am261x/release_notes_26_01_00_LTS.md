@@ -185,12 +185,52 @@ Integrated Example  | R5F             | NA                |FreeRTOS | Integrated
     <th> Resolution/Comments
 </tr>
 <tr>
+    <td> MCUSDK-15751
+    <td> SBL should enable TCM ECC after TCM init and before loading the APPlication reset vectors
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> AM263x, AM263Px, AM261x
+    <td> Fixed in SBL
+</tr>
+<tr>
+    <td> MCUSDK-15741
+    <td> MMR Unlock not used in ICSS and RTI
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> AM263x, AM263Px, AM261x
+    <td> Fixed in Syscfg and test
+</tr>
+<tr>
+    <td> MCUSDK-15706
+    <td> CacheP_CACHELINE_ALIGNMENT is incorrectly set to 128
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> AM263x, AM263Px, AM261x
+    <td> Fixed in library
+</tr>
+<tr>
     <td> PROC_SDL-10008
     <td> AM263Px: Broken out-of-box SBL OSPI in v26.00.00.06
     <td> SDL
     <td> 26.00.00 onwards
     <td> AM263x, AM263Px, AM261x
     <td> Fixed in example
+</tr>
+<tr>
+    <td> PROC_SDL-10014
+    <td> PBIST Example fails due to unlock MMR
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> AM263x, AM263Px, AM261x
+    <td> Fixed in examples
+</tr>
+<tr>
+    <td> PROC_SDL-9820
+    <td> End of Conversion bit (EOCZ) is not using for reading temperature sensor results in SDL_VTM_getTemp API for AM26x controllers
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> AM263x, AM263Px, AM261x
+    <td> Fixed in library
 </tr>
 <tr>
     <td> MCUSDK-15576
@@ -289,6 +329,13 @@ Integrated Example  | R5F             | NA                |FreeRTOS | Integrated
     <td> CMPSS
     <td> 10.00.01 onwards
     <td> None
+</tr>
+<tr>
+    <td> PROC_SDL-10004
+    <td> ECC Injection example for TPTC memory is not working on latest released MCU PLUS SDK
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> Example not working in SBL and Use CCS testing.
 </tr>
 <tr>
     <td> PROC_SDL-9596
