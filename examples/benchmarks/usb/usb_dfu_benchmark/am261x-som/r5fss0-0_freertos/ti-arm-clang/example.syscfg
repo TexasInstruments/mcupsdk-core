@@ -49,6 +49,11 @@ i2c1.$name           = "CONFIG_I2C0";
 i2c1.I2C.$assign     = "I2C0";
 i2c1.I2C_child.$name = "drivers_i2c_v1_i2c_v1_template0";
 
+debug_log.enableUartLog       = true;
+debug_log.enableCssLog        = false;
+debug_log.uartLog.$name       = "CONFIG_UART0";
+debug_log.uartLog.child.$name = "drivers_uart_v2_uart_v2_template0";
+
 mpu_armv71.$name             = "CONFIG_MPU_REGION0";
 mpu_armv71.size              = 31;
 mpu_armv71.attributes        = "Device";
@@ -285,6 +290,9 @@ tinyusb1.alternateSettings0 = "FLASH";
  */
 i2c1.I2C.SCL.$suggestSolution               = "GPIO135";
 i2c1.I2C.SDA.$suggestSolution               = "GPIO134";
+debug_log.uartLog.UART.$suggestSolution     = "UART0";
+debug_log.uartLog.UART.RXD.$suggestSolution = "GPIO27";
+debug_log.uartLog.UART.TXD.$suggestSolution = "GPIO28";
 tinyusb1.USB0.$suggestSolution              = "USB0";
 tinyusb1.USB0.USB0_DM.$suggestSolution      = "GPIO140";
 tinyusb1.USB0.USB0_DP.$suggestSolution      = "GPIO139";
