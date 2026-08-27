@@ -99,6 +99,9 @@
 #define SDL_EXAMPLE_ECC_AGGR1                       SDL_R5FSS1_CORE1_ECC_AGGR
 #define SDL_ECC_AGGR_ERROR_STATUS1_ADDR             (0x53004020u)
 #endif
+
+#define SDL_MSS_L2_BANK_INIT_DONE_CLR               (0x3Fu) /* L2 MEM Bank 0 to 5 (bits 0-5) */
+
 /* ========================================================================== */
 /*                            Global Variables                                */
 /* ========================================================================== */
@@ -317,7 +320,8 @@ int32_t ECC_Test_R5F_init (void);
 int32_t ECC_Test_MSS_init (void);
 int32_t ECC_Test_ICSSM_init (void);
 //static int32_t edma_interrupt_transfer(uint32_t edmaConfigNum, uint32_t injectType, uint32_t queueType, uint32_t channelEvent);
-static int32_t ECC_sdlFuncTest(void);
+static int32_t ECC_sdlFuncTest_1(void);
+static int32_t ECC_sdlFuncTest_2(void);
 
 //static void EDMA_regionIsrFxn(Edma_IntrHandle intrHandle, void *args);
 
@@ -631,8 +635,10 @@ int32_t ECC_Test_MSS_init (void)
     int32_t retValue=0;
     SDL_ErrType_t result;
 
+    SDL_MMR_Unlock(SDL_MSS_CTRL_U_BASE);
+
     /* Clear Done memory*/
-    SDL_REG32_WR(SDL_MSS_L2_MEM_INIT_DONE_ADDR, 0xfu);
+    SDL_REG32_WR(SDL_MSS_L2_MEM_INIT_DONE_ADDR, SDL_MSS_L2_BANK_INIT_DONE_CLR);
 
     /* Initialization of MSS L2 memory*/
     SDL_REG32_WR(SDL_MSS_L2_MEM_INIT_ADDR, SDL_ECC_MSS_L2_BANK_MEM_INIT);
@@ -641,6 +647,8 @@ int32_t ECC_Test_MSS_init (void)
 
     /* Clear Done memory after MEM init*/
     SDL_REG32_WR(SDL_MSS_L2_MEM_INIT_DONE_ADDR, SDL_ECC_MSS_L2_BANK_MEM_INIT);
+
+    SDL_MMR_Lock(SDL_MSS_CTRL_U_BASE);
 
     /*Clearing any old interrupt presented*/
     SDL_REG32_WR(SDL_ECC_AGGR_ERROR_STATUS1_ADDR, 0xF0Fu);
@@ -4791,7 +4799,7 @@ int32_t ECC_Test_run_R5FSS0_CORE0_ATCM0_BANK0_Neg_case2_2BitInjectTest(void)
  *
  * @return  0 : Success; < 0 for failures
  **********************************************************************/
-static int32_t ECC_sdlFuncTest(void)
+static int32_t ECC_sdlFuncTest_1(void)
 {
     int32_t result;
     int32_t retVal = 0;
@@ -5118,6 +5126,13 @@ static int32_t ECC_sdlFuncTest(void)
         }
     }
 #endif
+    return retVal;
+}
+static int32_t ECC_sdlFuncTest_2(void)
+{
+    int32_t result;
+    int32_t retVal = 0;
+
 	if (retVal == 0) {
 		/*Init of MCAN*/
 		retVal = ECC_Test_MCAN_init();
@@ -5502,8 +5517,24 @@ int32_t ECC_sdl_funcTest(void)
 	}
 
     /*Execute ECC sdl function test*/
-    testResult = ECC_sdlFuncTest();
+    testResult = ECC_sdlFuncTest_1();
 
+    if (testResult != SDL_PASS) {
+	/* print error and quit */
+	    DebugP_log("ECC_sdlFuncTest_1 Failed\r\n");
+	    testResult = -1;
+	} else {
+		DebugP_log("\r\nECC_sdlFuncTest_1 Pass \r\n");
+	}
+    /*Execute ECC sdl function test*/
+    testResult = ECC_sdlFuncTest_2();
+        if (testResult != SDL_PASS) {
+	/* print error and quit */
+	    DebugP_log("ECC_sdlFuncTest_2 Failed\r\n");
+	    testResult = -1;
+	} else {
+		DebugP_log("\r\nECC_sdlFuncTest_2 Pass \r\n");
+	}
     return (testResult);
 }
 

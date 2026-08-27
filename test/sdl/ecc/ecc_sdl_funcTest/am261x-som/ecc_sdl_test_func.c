@@ -96,6 +96,9 @@
 #define SDL_ECC_MSS_L2_BANK_MEM_INIT                (0x6u) /*Bank 2*/
 
 #define SDL_ECC_AGGR_CPSW_RAM1                      SDL_CPSW3GCSS_ECC_AGGR_CPSW_3GC_CORE_ECC_ECC_CTRL1_ECC_RAM_ID
+
+#define SDL_MSS_L2_BANK_INIT_DONE_CLR               (0x7u)  /* L2 MEM Bank 0 to 2 (bits 0-2) */
+
 /* ========================================================================== */
 /*                            Global Variables                                */
 /* ========================================================================== */
@@ -580,8 +583,10 @@ int32_t ECC_Test_MSS_init (void)
     int32_t retValue=0;
     SDL_ErrType_t result;
 
+    SDL_MMR_Unlock(SDL_MSS_CTRL_U_BASE);
+
     /* Clear Done memory*/
-    SDL_REG32_WR(SDL_MSS_L2_MEM_INIT_DONE_ADDR, 0xfu);
+    SDL_REG32_WR(SDL_MSS_L2_MEM_INIT_DONE_ADDR, SDL_MSS_L2_BANK_INIT_DONE_CLR);
 
     /* Initialization of MSS L2 memory*/
     SDL_REG32_WR(SDL_MSS_L2_MEM_INIT_ADDR, SDL_ECC_MSS_L2_BANK_MEM_INIT);
@@ -590,6 +595,8 @@ int32_t ECC_Test_MSS_init (void)
 
     /* Clear Done memory after MEM init*/
     SDL_REG32_WR(SDL_MSS_L2_MEM_INIT_DONE_ADDR, SDL_ECC_MSS_L2_BANK_MEM_INIT);
+
+    SDL_MMR_Lock(SDL_MSS_CTRL_U_BASE);
 
     /*Clearing any old interrupt presented*/
     SDL_REG32_WR(SDL_ECC_AGGR_ERROR_STATUS1_ADDR, 0xF0Fu);
