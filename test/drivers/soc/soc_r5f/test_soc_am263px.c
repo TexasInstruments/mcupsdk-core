@@ -45,6 +45,7 @@
 #include "ti_board_open_close.h"
 #include <drivers/soc.h>
 #include <drivers/hw_include/cslr_soc.h>
+#include <drivers/hw_include/am263px/cslr_top_ctrl.h>
 #include <kernel/dpl/CpuIdP.h>
 #include <drivers/ospi.h>
 
@@ -60,6 +61,7 @@
 void test_socSetFrequencyR5FSS(void *args);
 void test_socPhyToVirtAndVirtToPhy(void *args);
 void test_socSwWarmReset(void *args);
+void test_socEnableVpp(void *args);
 void board_flash_reset(OSPI_Handle oHandle);
 
 /* ========================================================================== */
@@ -325,6 +327,20 @@ void test_socSwWarmReset(void *args)
     return;
 }
 
+void test_socEnableVpp(void *args)
+{
+    /* Read the EFUSE_VPP_EN register to verify VPP is enabled (set by SBL) */
+    uint32_t regVal = CSL_REG32_RD(CSL_TOP_CTRL_U_BASE + CSL_TOP_CTRL_EFUSE_VPP_EN);
+
+    /* Extract VPP_EN bit using bit-field macros */
+    uint32_t vppEnBit = (regVal & CSL_TOP_CTRL_EFUSE_VPP_EN_EFUSE_VPP_EN_VPP_EN_MASK) >> CSL_TOP_CTRL_EFUSE_VPP_EN_EFUSE_VPP_EN_VPP_EN_SHIFT;
+
+    /* Check that VPP_EN bit is set (VPP enabled) */
+    TEST_ASSERT_EQUAL_INT32(0x1U, vppEnBit);
+    DebugP_log("SOC Verify VPP Enable Test Passed - EFUSE_VPP_EN register bit 0 is set\r\n");
+    DebugP_log("Register value: 0x%08x\r\n", regVal);
+}
+
 void test_socdriver(void *args)
 {
     /* Run below tests only on R5SS0-0 as other cores not required */
@@ -339,6 +355,7 @@ void test_socdriver(void *args)
         {
             RUN_TEST(test_socSwWarmReset, 3890, NULL);
             RUN_TEST(test_socSetFrequencyR5FSS, 3880, NULL);
+            RUN_TEST(test_socEnableVpp, 15959, NULL);
         }
     }
 #endif
