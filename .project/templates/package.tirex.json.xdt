@@ -29,7 +29,7 @@
         "tags": ["SDK", "Baremetal", "FreeRTOS"],
         "description": "Welcome to MCU+ SDK for `deviceName`. This SDK contains examples, libraries and tools to develop RTOS and no-RTOS based applications for ARM R5F, ARM M4F CPUs and related peripherals.",
         "dependencies": [
-            { "packageId": "sysconfig", "version": "`args.utils.getSysCfgVersionProjectSpec()`", "require": "mandatory" },
+            { "packageId": "sysconfig", "version": "`args.utils.getSysCfgVersionProjectSpec(args.device)`", "require": "mandatory" },
             % if (args.device == "am64x" || (isDevelopmentMode)) {
             { "packageId": "ti_cgt_tiarmclang", "version": "`args.utils.getTiClangVersionProjectSpec()`", "require": "mandatory" },
             { "packageId": "arm.gnu.aarch64-none", "version": "`args.utils.getGCCAarch64NoneVersionProjectSpec()`", "require": "mandatory" }

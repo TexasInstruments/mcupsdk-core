@@ -5,7 +5,7 @@
         deviceName = "AM273x"
     if(args.device == "am62x")
         deviceName = "AM62x"
-    sysCfgVersion = args.utils.getSysCfgVersionProjectSpec();
+    sysCfgVersion = args.utils.getSysCfgVersionProjectSpec(args.device);
 %%}
 {
 % if(isDevelopmentMode) {

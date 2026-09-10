@@ -25,7 +25,7 @@
             </argVar>
             <argVar>
                 <name>SYSCFG_PATH</name>
-                <value>C:\ti\sysconfig_`utils.getSysCfgVersionProjectSpec()`</value>
+                <value>C:\ti\sysconfig_`utils.getSysCfgVersionProjectSpec(project.device)`</value>
             </argVar>
             <argVar>
                 <name>SYSCFG_SDKPRODUCT</name>
