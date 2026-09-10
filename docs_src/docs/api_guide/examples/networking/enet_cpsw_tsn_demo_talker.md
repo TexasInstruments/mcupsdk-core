@@ -417,6 +417,36 @@ EST only                    | Min: 29.37 µs, Max: 63.21 µs, Avg: 39.05 µs   |
 Enabling the Time-Sensitive Networking (TSN) features—IET, cut-through, and EST—provides the most stable and deterministic network performance, significantly reducing multi-hop latency spikes. The combined configuration slashes average latency at the second listener by 47% and caps maximum delay at roughly 55 µs, effectively suppressing the variance seen in the baseline
 \endcond
 
+\cond SOC_AM263X
+## KPI (measured)
+
+Test Parameters: 1 talker + 2 listeners (3 nodes), 125 µs express period, ~900
+Mbit/s PC-driven bulk on the talker's MAC port 1, 10000 samples/run per
+configuration. Values are the mean min/max/avg round-trip latency
+(T4-T1) across repeated runs of the CONTENTION-TSN-ON run mode.
+
+Feature configuration | Listener 1 round-trip latency                  | Listener 2 round-trip latency
+---------------------- | ----------------------------------------------- | -----------------------------------------------
+Baseline (TSN off)     | Min: 29.10 µs, Max: 61.93 µs, Avg: 43.01 µs     | Min: 37.14 µs, Max: 97.46 µs, Avg: 67.70 µs
+**EST only**           | **Min: 29.37 µs, Max: 59.21 µs, Avg: 39.05 µs** | **Min: 39.81 µs, Max: 91.92 µs, Avg: 72.00 µs**
+
+\endcond
+
+\cond SOC_AM263PX
+## KPI (measured)
+
+Test Parameters: 1 talker + 2 listeners (3 nodes), 125 µs express period, ~900
+Mbit/s PC-driven bulk on the talker's MAC port 1, 10000 samples/run per
+configuration. Values are the mean min/max/avg round-trip latency
+(T4-T1) across repeated runs of the CONTENTION-TSN-ON run mode.
+
+Feature configuration | Listener 1 round-trip latency                  | Listener 2 round-trip latency
+---------------------- | ----------------------------------------------- | -----------------------------------------------
+Baseline (TSN off)     | Min: 29.10 µs, Max: 61.93 µs, Avg: 43.01 µs     | Min: 37.14 µs, Max: 97.46 µs, Avg: 67.70 µs
+**EST only**           | **Min: 29.37 µs, Max: 59.21 µs, Avg: 39.05 µs** | **Min: 39.81 µs, Max: 91.92 µs, Avg: 72.00 µs**
+
+\endcond
+
 # Troubleshooting issues
 
 \cond SOC_AM261X

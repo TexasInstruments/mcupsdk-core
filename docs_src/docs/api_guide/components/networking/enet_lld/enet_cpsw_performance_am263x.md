@@ -1,7 +1,7 @@
 # Ethernet Performance on AM263x {#enetlld_performance}
 [TOC]
 # Introduction
-This section provides the performance numbers of Ethernet drivers using CPSW peripheral in MCU+ SDK
+This section provides the performance numbers and memory footprint of Ethernet drivers using CPSW peripheral in MCU+ SDK
 
 # Setup Details
 SOC Details           | Values          |
@@ -10,6 +10,89 @@ Core                  | R5F             |
 Core Operating Speed  | 400 MHz         |
 Memory Type           | MSRAM             |
 Cache status          | Enabled         |
+
+# Library Memory Footprint - Cpsw, Lwip, Gptp
+
+The two tables below capture:
+- **Library Sizes - Feature-rich** is the raw, as-built size of each `.lib`
+this ethernet driver ships (`enet-cpsw`, `lwip`, `tsn` - 167.67 KB,
+152.26 KB and 455.03 KB respectively), before it is ever linked into an
+application. This is a **superset** library size: every function and object in the
+library.
+- **Library Sizes - Per usecase**, by contrast, comes from the linker's `.map` file for a
+ fully linked application image - which reflects actual library content used by application/usecase.
+ Enabling LTO would shrink the `code`/`.text`
+figures in the Example Sizes table further by removing unused/inlined
+functions across translation units at link time.
+
+## Library Sizes - Feature-rich (Without LTO)
+
+Each row is one prebuilt static ethernet library; the columns
+are the standard linker output sections contributed by that library on its
+own (i.e. before it is linked into any particular application).
+
+- **.text** - executable code.
+- **.data** - initialized global/static variables (occupies both flash and RAM).
+- **.bss** - zero-initialized global/static variables (RAM only, not stored in the binary).
+- **Total** - `.text + .data + .bss`, i.e. the library's full static footprint.
+
+<table>
+<thead>
+<tr>
+  <th rowspan="2">Library (FreeRTOS)</th>
+  <th colspan="4">Section Sizes (KB)</th>
+</tr>
+<tr>
+  <th>.text</th><th>.data</th><th>.bss</th><th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>enet-cpsw</td><td class="num">147.97</td><td class="num">14.32</td><td class="num">5.38</td><td class="num">167.67</td></tr>
+<tr><td>lwip </td><td class="num">139.85</td><td class="num">3.77</td><td class="num">8.64</td><td class="num">152.26</td></tr>
+<tr><td>tsn </td><td class="num">289.71</td><td class="num">4.38</td><td class="num">160.94</td><td class="num">455.03</td></tr>
+</tbody>
+</table>
+
+## Library Sizes - Per usecase (Without LTO)
+
+Each row is a complete, linked application image, so
+ unused library code has already been stripped by the compiler
+
+- **code** - linked `.text`, i.e. actual code retained in this image (a subset
+  of the library's full `.text` from the table above, since the linker drops
+  unreferenced functions).
+- **ro_data** - read-only data (`.rodata`), e.g. string literals and const tables.
+- **rw_data** - `.data` + `.bss` combined for that library's contribution to this image.
+- **Total** - sum of every non-`---` cell in the row, i.e. the whole image's
+  static footprint attributable to these libraries (excludes application
+  code/OS/driver layers not listed here).
+
+<table>
+<thead>
+<tr>
+  <th rowspan="2">Use Case</th>
+  <th colspan="3">enet-cpsw</th>
+  <th colspan="3">lwip (freertos)</th>
+  <th colspan="3">tsn (freertos)</th>
+  <th rowspan="2">Total (KB)</th>
+</tr>
+<tr>
+  <th>code</th><th>ro_data</th><th>rw_data</th>
+  <th>code</th><th>ro_data</th><th>rw_data</th>
+  <th>code</th><th>ro_data</th><th>rw_data</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Basic Layer2 TX/RX</td><td class="num">69.37</td><td class="num">16.58</td><td class="num">3.86</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="num">89.81</td></tr>
+<tr><td>LwIP - TCP Server</td><td class="num">69.55</td><td class="num">15.81</td><td class="num">5.16</td><td class="num">56.55</td><td class="num">17.56</td><td class="num">140.16</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="num">304.79</td></tr>
+<tr><td>LwIP - UDP/IGMP Multicast</td><td class="num">69.77</td><td class="num">15.91</td><td class="num">5.16</td><td class="num">60.60</td><td class="num">18.18</td><td class="num">140.44</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="num">310.06</td></tr>
+<tr><td>Gptp (master/slave)</td><td class="num">80.95</td><td class="num">15.47</td><td class="num">3.86</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="num">157.93</td><td class="num">39.23</td><td class="num">156.25</td><td class="num">453.69</td></tr>
+</tbody>
+</table>
+
+**Analysis:** Adding `lwip` to a bare Layer2 example costs roughly +215 to
++220 KB, almost entirely `rw_data` (~140 KB) for socket/PCB state and packet
+buffer pools. The Gptp use case is the largest at ~454 KB total.
 
 # Layer 2 Performance
   \imageStyle{CPSW_latency_measurement_diagram.bmp,width:30%}
@@ -33,6 +116,13 @@ Tx packet length     | 200 B                       |
 \n
 
 ## Layer 2 Latency
+RX/TX Latency here is one-way, wire-to-application (or application-to-wire)
+latency, split into where it's spent: **CPU<->CPSW** is time inside the SoC
+(CPSW switch + CPDMA + interrupt/ISR handling up to/from the application
+buffer), and **PHY** is the fixed latency contributed by the DP83869HM PHY
+itself (from its datasheet, not measured on this setup). **Total Latency**
+is the sum of Phy delay and time taken by packet to/from CPU DMA Trigger to Mac.
+
 <table>
     <tr>
         <td style="text-align: center;"><b>Parameter</b></td>
@@ -42,9 +132,9 @@ Tx packet length     | 200 B                       |
     </tr>
     <tr>
         <td>RX Latency</td>
-        <td>6400</td>
+        <td>9800</td>
         <td>193</td>
-        <td>6193</td>
+        <td>9993</td>
     </tr>
     <tr>
         <td>TX Latency</td>
@@ -55,6 +145,10 @@ Tx packet length     | 200 B                       |
 </table>
 
 ## Layer 2 Throughput
+Raw Layer-2 (no TCP/IP) transmit throughput achievable at the given packet
+size, and the CPU load needed to sustain it - useful as a "best case" upper
+bound before any protocol-stack (TCP/IP) overhead is added.
+
 <table>
     <tr>
         <td style="text-align: left;"><b>Test</b></td>
@@ -63,10 +157,36 @@ Tx packet length     | 200 B                       |
         <td style="text-align: center;"><b>Packet Size \n (bytes)</b></td>
     </tr>
     <tr>
-        <td>Layer 2 Transmission</td><td>950</td><td>24</td><td>1500</td>
+        <td>Layer 2 Transmission</td><td>938</td><td>21</td><td>1500</td>
     </tr>
 </table>
 
+**Analysis:** 938 Mbps at 1500-byte packets is ~94% of the 1 Gbps link's raw
+capacity, achieved at only 21% CPU load - CPDMA scatter-gather
+and interrupt pacing keep the R5F largely free for other work even at
+near-line-rate Layer-2 transmission.
+
+## Forwarding Latency
+Packet Length(Bytes) | 100M Link Store and Forward(us) | 1G Link Store and Forward(us)
+--------|------------ |------------
+64 | 8.5 | 1.8
+256 | 19 | 2.7
+1024 | 83 | 9.9
+1470 | 125 | 13.5
+
+> Forwarding latency is calculated as MAC-to-MAC switching latency + PHY delay + wire (path) latency/delay.
+
+**Analysis:** Larger packets take longer to forward, causing a linear latency increase as packet size grows. Upgrading from 100M to 1G link reduces store-and-forward latency by 80% to 90% across all packet sizes.
+
+# gPTP Performance
+This table measures how quickly and how precisely a slave synchronizes to a gPTP
+grandmaster over a single hop - see the TSN demo's daisy-chain KPI data
+(\ref EXAMPLES_ENET_CPSW_TSN_DEMO_TALKER) for multi-hop accuracy under load.
+
+gPTP Parameter | Value | Notes
+--------|------------ |------------
+Initial time to sync | ~500 ms | Measured from link up with Quick sync enabled.
+Sync accuracy | < 100 ns | Tested with Intel I210, I229, and I350 NICs and TI EVM-to-EVM setups.
 
 # TCP/IP Performance
 
@@ -89,6 +209,11 @@ Number of Rx packet buffers     | 32                       |
 Number of Tx packet buffers     | 16                       |
 \n
 ### TCP Throughput
+Maximum sustained TCP throughput as measured by iperf, and the R5F CPU load
+required to sustain it. **TCP RX**/**TX** are single-direction tests; **TCP
+Bidirectional** runs both directions simultaneously, so its Bandwidth column
+reports the RX and TX rates achieved concurrently.
+
 <table>
     <tr>
         <td style="text-align: left;"><b>Test</b></td>
@@ -96,15 +221,19 @@ Number of Tx packet buffers     | 16                       |
         <td style="text-align: center;"><b>CPU Load \n (%) </b></td>
     </tr>
     <tr>
-        <td>TCP RX</td><td>178</td><td>98</td>
+        <td>TCP RX</td><td>150</td><td>99</td>
     </tr>
     <tr>
-        <td>TCP TX</td><td>178</td><td>98</td>
+        <td>TCP TX</td><td>183</td><td>98</td>
     </tr>
     <tr>
-        <td>TCP Bidirectional</td><td>RX=53 \n TX=132</td><td>100</td>
+        <td>TCP Bidirectional</td><td>RX=60 \n TX=72</td><td>100</td>
     </tr>
 </table>
+
+**Analysis:** Single-direction TCP TX (183 Mbps) outperforms RX (150 Mbps)
+since RX contains LwIP's receive-side buffer copy/ACK processing; both
+directions run near 100% CPU load.
 
 <b>Host PC commands:</b>
 - TCP Rx and Tx (Sequential):\n
@@ -113,6 +242,16 @@ Number of Tx packet buffers     | 16                       |
     $```iperf -c <evm_ip> -d```\n
 
 ### UDP Throughput
+Unlike the TCP table above, the **Bandwidth** column in the **UDP RX** rows
+is the *offered* load requested on the host PC (via iperf's `-b <bw>`, see
+the commands below) - not necessarily what the EVM actually received. Each
+of the 3 UDP RX rows is one offered-load step (5/10/15 Mbps for 64B
+datagrams, scaling up for larger datagrams); **Packet Loss (%)** at that row
+shows how much of that offered load the EVM failed to receive.
+ **UDP RX (Max)** and **UDP TX (Max)** are the highest
+offered load (RX) or transmit rate (TX) the EVM could sustain at that
+datagram size while keeping packet loss low.
+
 <table>
     <tr>
         <td rowspan="2" style="text-align: left;"><b>Test</b></td>
@@ -129,38 +268,48 @@ Number of Tx packet buffers     | 16                       |
     </tr>
     <tr>
         <td rowspan="3">UDP RX</td>
-        <td>5</td><td>37</td><td>0.0</td>
-        <td>5</td><td>18</td><td>0.0</td>
-        <td>25</td><td>44</td><td>0.0</td>
-        <td>50</td><td>37</td><td>0.0</td>
+        <td>5</td><td>73</td><td>0.45</td>
+        <td>5</td><td>22</td><td>0.0</td>
+        <td>25</td><td>55</td><td>0.0</td>
+        <td>50</td><td>45</td><td>0.0</td>
     </tr>
     <tr>
-        <td>10</td><td>67</td><td>2.6</td>
-        <td>15</td><td>50</td><td>0.0</td>
-        <td>50</td><td>80</td><td>0.0</td>
-        <td>60</td><td>44</td><td>0.0</td>
+        <td>10</td><td>87</td><td>37</td>
+        <td>15</td><td>60</td><td>0.13</td>
+        <td>50</td><td>95</td><td>0.9</td>
+        <td>60</td><td>54</td><td>0.0</td>
     </tr>
     <tr>
-        <td>15</td><td>96</td><td>5.5</td>
-        <td>25</td><td>73</td><td>4.4</td>
-        <td>55</td><td>88</td><td>4.9</td>
-        <td>95</td><td>68</td><td>0.0</td>
+        <td>15</td><td>90</td><td>58</td>
+        <td>25</td><td>91</td><td>3</td>
+        <td>55</td><td>98</td><td>11</td>
+        <td>95</td><td>80</td><td>0.0</td>
     </tr>
     <tr>
         <td>UDP RX (Max)</td>
-        <td>7</td><td>51</td><td>0.8</td>
-        <td>19</td><td>60</td><td>0.6</td>
-        <td>51</td><td>64</td><td>0.0</td>
-        <td>110</td><td>78</td><td>2.4</td>
+        <td>5</td><td>73</td><td>0.45</td>
+        <td>19</td><td>74</td><td>0.02</td>
+        <td>50</td><td>95</td><td>0.9</td>
+        <td>115</td><td>94</td><td>1.7</td>
     </tr>
     <tr>
         <td>UDP TX (Max)</td>
-        <td>24.6</td><td>100</td><td>0.0</td>
-        <td>56.2</td><td>100</td><td>0.0</td>
-        <td>112</td><td>100</td><td>0.0</td>
-        <td>323</td><td>100</td><td>0.0</td>
+        <td>12.6</td><td>100</td><td>0.0</td>
+        <td>47</td><td>100</td><td>0.0</td>
+        <td>96</td><td>100</td><td>0.0</td>
+        <td>275</td><td>100</td><td>0.0</td>
     </tr>
 </table>
+
+**Analysis:** Small datagrams (64B) are the worst case by far - sustainable
+throughput tops out around 5 Mbps with 73% CPU load, because per-packet
+software overhead (not link bandwidth) dominates at high packet rates for
+tiny payloads. Throughput scales up sharply with datagram size: max-size
+1470B datagrams sustain 115 Mbps RX / 275 Mbps TX, since the same per-packet
+overhead is amortized over far more payload bytes. TX consistently
+out-sustains RX at every datagram size (e.g. 275 vs 115 Mbps at 1470B)
+for the same reason as TCP above - the receive path pays extra for
+buffer/queue management that the transmit path doesn't.
 
 <b>Host PC commands:</b>
 - Test with datagram length of 64B:\n
@@ -181,6 +330,13 @@ where \<bw\> is 25M, 50M, 100M, etc\n
 
 # Ether-Ring Performance
 
+Redundancy-traffic latency in an Ether-Ring topology, measured for the three
+traffic profiles defined by \ref EXAMPLES_ENET_CPSW_ETHERRING_TRAFFICGEN (background
+LwIP traffic running concurrently in all three): **Profile-A** sends more
+than it receives (simulating a Zonal controller streaming to a central
+compute node), **Profile-B** is the inverse, and **Profile-C** sends/receives
+at the same rate.
+
 Traffic Type | Average Latency(us) | Max Latency(us)
 --------|------------ |------------
 Profile-A(Transmit-Heavy) |  44 | 94
@@ -188,74 +344,17 @@ Profile-B(Receive-Heavy) |  40 | 96
 Profile-C(Symmetric Traffic) |  27 | 80
 
 # Ether-Ring Round Trip Latency with CAN(Vehicle) traffic
+Round-trip latency for CAN traffic tunneled over the Ether-Ring redundant
+Ethernet path (vehicle in-cabin/backbone use case), at a fixed, sustained
+packet rate.
+
+\image html etherring_can_latency_measurement.png Round Trip Latency Measurement width=60%
 Packet Rate(per sec) | Average Latency(us) | Max Latency(us)
 --------|------------ |------------
 2000 |  561 | 569
 
-# Daisy Chain KPI performance with TSN Features(EST,Gptp)
-
-## Test Setup
-
-A line (daisy-chain) topology with 1 talker and N listeners, each board
-connecting its MAC port 2 to the next node's MAC port 1. An external PC
-is connected to the talker's MAC port 1 to inject the saturating bulk
-background load.
-
-\image html tsn_demo_talker_listener_setup.png Talker,Listener EVM Connections width=60%
-
-- Talker (CPSW_TSN_DEMO_TALKER): gPTP grandmaster, generates the express probe
-  stream, computes/reports round-trip latency statistics.
-- Listener 1, Listener 2 (CPSW_TSN_DEMO_LISTENER):
-  gPTP slaves; each echoes its own express probe back to the talker.
-- PC -> Talker MAC port 1: bulk background load only.
-- Talker MAC port 2 -> Listener 1 MAC port 1; Listener 1 MAC port 2 ->
-  Listener 2 MAC port 1.
-
-## Test Configuration
-Configuration                   | Value                    |
----------------------------------|--------------------------|
-Boards                           | 1x AM263x-LP/AM263x-CC (talker) + 2x AM263x-LP/AM263x-CC (listener) |
-Chain length                     | 3 nodes (1 talker + 2 listeners) |
-RTOS                             | FreeRTOS                 |
-RTOS application                 | CPSW_TSN_DEMO_TALKER, CPSW_TSN_DEMO_LISTENER |
-Ethernet Interface Type          | RGMII at 1 Gbps           |
-Express probe stream             | 256 B payload, 125 µs period, VLAN 100, PCP 5 |
-Background bulk load             | External PC on talker's MAC port 1, ~900 Mbit/s, PC-driven |
-TSN features under test          | gPTP (802.1AS), EST (802.1Qbv) |
-Latency measurement              | Round-trip calculated by Tsn Talker |
-Sample size                      | 10,000 samples/run |
-\n
-
-## Round Trip Latencies with 3 nodes(1 talker, 2listener)
-<table>
-    <tr>
-        <td rowspan="2" style="text-align: left;"><b>Feature Configuration</b></td>
-        <td colspan="3" style="text-align: center;"><b>Listener 1 Round Trip Latency (us)</b></td>
-        <td colspan="3" style="text-align: center;"><b>Listener 2 Round Trip Latency (us)</b></td>
-    </tr>
-    <tr>
-        <td><b>Min</b></td><td><b>Max</b></td><td><b>Avg</b></td>
-        <td><b>Min</b></td><td><b>Max</b></td><td><b>Avg</b></td>
-    </tr>
-    <tr>
-        <td><b>Baseline (TSN off)</b></td>
-        <td>29.10</td><td>61.93</td><td>43.01</td>
-        <td>37.14</td><td>97.46</td><td>67.70</td>
-    </tr>
-    <tr>
-        <td><b>EST only</b></td>
-        <td>29.37</td><td>59.21</td><td>39.05</td>
-        <td>39.81</td><td>91.92</td><td>72.00</td>
-    </tr>
-</table>
-
-## KPI Summary
-KPI                               | Value                    |
-----------------------------------|--------------------------|
-Round trip latency (EST only)     | Listener 1: Min 29.37 us / Max 59.21 us / Avg 39.05 us \n Listener 2: Min 39.81 us / Max 91.92 us / Avg 72.00 us |
-gPTP sync accuracy                | < 100 ns                 |
-CPU load - Talker                 | 45%                      |
-CPU load - Listener                | 32%                      |
+**Analysis:** Max latency (569 us) is within ~1.5% of the average (561 us),
+indicating very low jitter at this packet rate.
 
 # See Also
 \ref NETWORKING
