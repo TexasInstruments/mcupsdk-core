@@ -186,7 +186,7 @@ const utils = {
         if ((device == "am64x") || (device == "am243x")) {
             return "1.27.0";
         }
-        return "1.28.0";
+        return "1.27.0";
     },
 
     getCCSVersionProjectSpec: () => {
