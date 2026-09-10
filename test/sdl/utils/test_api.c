@@ -63,6 +63,26 @@ void    print_CPU_RegisterValue(SDL_R5FCPU_StaticRegs  *pCPUStaticRegs);
 /*===========================================================================*/
 /*                         Local Function definitions                        */
 /*===========================================================================*/
+static int32_t SDL_UTILS_enable_event_bus_test()
+{
+    volatile uint32_t r5_before1 = 0;
+    volatile uint32_t r5_after1 = 0;
+    asm volatile ("mov %0, r5" : "=r" (r5_before1));
+    SDL_UTILS_enable_event_bus();
+    asm volatile ("mov %0, r5" : "=r" (r5_after1));
+
+    return (r5_after1 == r5_before1) ? 0 : 1;  /* 0 = pass */
+}
+static int32_t SDL_UTILS_enable_cache_event_bus_test()
+{
+    volatile uint32_t r5_before2 = 0;
+    volatile uint32_t r5_after2 = 0;
+    asm volatile ("mov %0, r5" : "=r" (r5_before2));
+    SDL_UTILS_enable_cache_event_bus();
+    asm volatile ("mov %0, r5" : "=r" (r5_after2));
+
+    return (r5_after2 == r5_before2) ? 0 : 1;  /* 0 = pass */
+}
 void  print_CPU_RegisterValue(SDL_R5FCPU_StaticRegs  *pCPUStaticRegs)
 {
     DebugP_log("The SCTLR register value  is  0x%x \r\n",pCPUStaticRegs->SCTLR);
@@ -183,6 +203,26 @@ int32_t sdl_apiTest(void)
 		if (testResult != SDL_PASS)
 		{
 			DebugP_log("\n SDL_UTILS_getIFAR API test failed on line no: %d\r\n", __LINE__);
+			testResult = -1;
+		}
+	}
+    if(testResult == 0)
+  	{
+		testResult=SDL_UTILS_enable_event_bus_test();
+
+		if (testResult != SDL_PASS)
+		{
+			DebugP_log("\n SDL_UTILS_enable_event_bus API test failed on line no: %d\r\n", __LINE__);
+			testResult = -1;
+		}
+	}
+    if(testResult == 0)
+  	{
+		testResult=SDL_UTILS_enable_cache_event_bus_test();
+
+		if (testResult != SDL_PASS)
+		{
+			DebugP_log("\n SDL_UTILS_enable_cache_event_bus API test failed on line no: %d\r\n", __LINE__);
 			testResult = -1;
 		}
 	}
