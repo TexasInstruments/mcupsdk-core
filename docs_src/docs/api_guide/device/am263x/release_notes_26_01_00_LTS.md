@@ -21,6 +21,9 @@ Feature                                                                         
 ---------------------------------------------------------------------------------------------|-----------------------------------
 ICSS-EMAC and ICSS TimeSync driver sources are now at `source/networking/icss_emac_lld/` . Check \ref ICSS_EMAC_SOURCE_PATH_CHANGE &zwj; for the migration guide | Networking
 ICSS-EMAC: Added `pruRstIsoStatusParams` field to `ICSS_EMAC_Params` and `ICSS_EMAC_getResetIsolationStatus()` API for PRU reset isolation support. Reset isolation requires firmware support — do not enable unless the PRU firmware explicitly supports it. Supported on AM243x and AM64x only. | Networking
+CPSW: Added OOB Example to showcase performance of TSN Features(EST, GPTP)  | Networking
+CPSW: zero-copy stats IOCTL implementation   | Networking
+CPSW: Add MII Pinmux support in Syscfg   | Networking
 
 ## Device and Validation Information
 
@@ -263,6 +266,46 @@ Integrated Example  | R5F             | NA                |FreeRTOS | Integrated
     <td> 10.00.00 onwards
     <td> AM263x, AM263Px, AM261x
     <td> Added validation of the ELF Program Header entry size (e_phentsize) in Bootloader_parseAndLoadMultiCoreELF to prevent an out-of-bounds write into the PHT buffer
+</tr>
+<tr>
+    <td> MCUSDK-15819
+    <td> CPTS: `ENET_TIMESYNC_IOCTL_ADJUST_TIMESTAMP` applies only 1/(tsAddVal+1) of the requested frequency correction
+    <td> Networking
+    <td> 26.00.00
+    <td> AM263x, AM263Px, AM261x
+    <td> Updated CPSW_CPTS_IOCTL_SET_GEN, CPSW_CPTS_IOCTL_SET_ESTF IOCTLs to account tsAddVal for PPM Corrections
+</tr>
+<tr>
+    <td> MCUSDK-15827
+    <td> Networking: ENET_TIMESYNC_IOCTL_ADJUST_TIMESTAMP IOCTL needs boundary checks
+    <td> Networking
+    <td> 26.00.00
+    <td> AM263x, AM263Px, AM261x
+    <td> Updated ENET_TIMESYNC_IOCTL_ADJUST_TIMESTAMP, CPSW_CPTS_IOCTL_SET_GEN, CPSW_CPTS_IOCTL_SET_ESTF IOCTLs to report error in case of out-of-bound adjust values
+</tr>
+<tr>
+    <td> MCUSDK-15981
+    <td> Poll Enable Mask generated incorrectly
+    <td> Networking
+    <td> 26.00.00
+    <td> AM263x, AM263Px, AM261x
+    <td> Updated logic to generate Poll Enable Mask based on PHY address 
+</tr>
+<tr>
+    <td> MCUSDK-15562
+    <td> EEPROM dependency cannot be removed even if MAC address is configured manually
+    <td> Networking
+    <td> 11.01.00
+    <td> AM263x, AM263Px, AM261x
+    <td> Remove EEPROM dependency for Manual MAC address assignment mode
+</tr>
+<tr>
+    <td> MCUSDK-15754
+    <td> UDP port number in lwip cpsw example
+    <td> Networking
+    <td> 26.00.00
+    <td> AM263x, AM263Px, AM261x
+    <td> Corrected the UDP Port number in LWIP CPSW example
 </tr>
 </table>
 
