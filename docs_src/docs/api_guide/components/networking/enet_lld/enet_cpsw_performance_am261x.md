@@ -36,7 +36,6 @@ own (i.e. before it is linked into any particular application).
 - **Total** - `.text + .data + .bss`, i.e. the library's full static footprint.
 
 <table>
-<thead>
 <tr>
   <th rowspan="2">Library</th>
   <th colspan="4">Section Sizes (KB)</th>
@@ -44,12 +43,9 @@ own (i.e. before it is linked into any particular application).
 <tr>
   <th>.text</th><th>.data</th><th>.bss</th><th>Total</th>
 </tr>
-</thead>
-<tbody>
 <tr><td>enet-cpsw.freertos</td><td class="num">150.50</td><td class="num">8.26</td><td class="num">2.63</td><td class="num">161.39</td></tr>
 <tr><td>lwip (freertos)</td><td class="num">139.85</td><td class="num">3.77</td><td class="num">8.64</td><td class="num">152.26</td></tr>
 <tr><td>tsn (freertos)</td><td class="num">290.42</td><td class="num">4.38</td><td class="num">158.94</td><td class="num">453.74</td></tr>
-</tbody>
 </table>
 
 ## Library Sizes - Per usecase (Without LTO)
@@ -67,7 +63,6 @@ Each row is a complete, linked application image, so
   code/OS/driver layers not listed here).
 
 <table>
-<thead>
 <tr>
   <th rowspan="2">Use Case</th>
   <th colspan="3">enet-cpsw</th>
@@ -80,13 +75,10 @@ Each row is a complete, linked application image, so
   <th>code</th><th>ro_data</th><th>rw_data</th>
   <th>code</th><th>ro_data</th><th>rw_data</th>
 </tr>
-</thead>
-<tbody>
 <tr><td>Basic Layer2 TX/RX</td><td class="num">67.65</td><td class="num">16.78</td><td class="num">4.91</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">89.34</td></tr>
 <tr><td>LwIP - TCP Server</td><td class="num">66.39</td><td class="num">15.21</td><td class="num">5.17</td><td class="num">56.55</td><td class="num">17.56</td><td class="num">140.16</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">301.04</td></tr>
 <tr><td>LwIP - UDP/IGMP Multicast</td><td class="num">66.60</td><td class="num">15.31</td><td class="num">5.17</td><td class="num">60.60</td><td class="num">18.18</td><td class="num">140.44</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">306.10</td></tr>
 <tr><td>Basic TSN (talker/listener)</td><td class="num">80.51</td><td class="num">16.08</td><td class="num">4.91</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="num">158.34</td><td class="num">39.33</td><td class="num">154.25</td><td class="na">453.41</td></tr>
-</tbody>
 </table>
 
 **Analysis:** Adding `lwip` to a bare Layer2 example costs roughly +215 to

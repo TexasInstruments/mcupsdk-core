@@ -35,7 +35,6 @@ own (i.e. before it is linked into any particular application).
 - **Total** - `.text + .data + .bss`, i.e. the library's full static footprint.
 
 <table>
-<thead>
 <tr>
   <th rowspan="2">Library</th>
   <th colspan="4">Section Sizes (KB)</th>
@@ -43,12 +42,9 @@ own (i.e. before it is linked into any particular application).
 <tr>
   <th>.text</th><th>.data</th><th>.bss</th><th>Total</th>
 </tr>
-</thead>
-<tbody>
 <tr><td>enet-cpsw.freertos</td><td class="num">147.97</td><td class="num">14.32</td><td class="num">5.38</td><td class="num">167.67</td></tr>
 <tr><td>lwip (freertos)</td><td class="num">158.64</td><td class="num">3.38</td><td class="num">9.01</td><td class="num">171.03</td></tr>
 <tr><td>tsn (freertos)</td><td class="num">291.40</td><td class="num">4.35</td><td class="num">160.97</td><td class="num">456.72</td></tr>
-</tbody>
 </table>
 
 ## Library Sizes - Per usecase (Without LTO)
@@ -66,7 +62,6 @@ Each row is a complete, linked application image, so
   code/OS/driver layers not listed here).
 
 <table>
-<thead>
 <tr>
   <th rowspan="2">Use Case</th>
   <th colspan="3">enet-cpsw</th>
@@ -79,13 +74,10 @@ Each row is a complete, linked application image, so
   <th>code</th><th>ro_data</th><th>rw_data</th>
   <th>code</th><th>ro_data</th><th>rw_data</th>
 </tr>
-</thead>
-<tbody>
 <tr><td>Basic Layer2 TX/RX</td><td class="num">65.57</td><td class="num">16.06</td><td class="num">3.86</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="num">85.49</td></tr>
 <tr><td>LwIP - TCP Server</td><td class="num">65.76</td><td class="num">15.29</td><td class="num">5.16</td><td class="num">63.30</td><td class="num">17.49</td><td class="num">140.15</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="num">306.96</td></tr>
 <tr><td>LwIP - UDP/IGMP Multicast</td><td class="num">65.97</td><td class="num">15.39</td><td class="num">5.16</td><td class="num">67.63</td><td class="num">18.07</td><td class="num">140.43</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="num">312.15</td></tr>
 <tr><td>Basic TSN (talker/listener)</td><td class="num">77.15</td><td class="num">14.96</td><td class="num">3.86</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="num">160.19</td><td class="num">43.81</td><td class="num">162.27</td><td class="num">462.24</td></tr>
-</tbody>
 </table>
 
 # Layer 2 Performance
