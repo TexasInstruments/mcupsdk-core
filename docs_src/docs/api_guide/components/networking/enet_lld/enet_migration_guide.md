@@ -269,7 +269,7 @@ Enable "Custom Board" syscfg option
   \image html CustomBoardSyscfg.png
 
 - Enabling “Custom Board” will prevent auto generation of board specific code.
-- A C file will have to be then written that is specific to the board.
+- A C file will have to be then written that is specific to the board(eg:enet_custom_board_config.c) and needed to be included in example compilation with same prototype as enet_custom_board_config.c
 
 ### Board config C file
 The board specific file should contain the following
@@ -280,7 +280,8 @@ The board specific file should contain the following
     + Refer API documentation for mcu_plus_sdk/source/networking/enet/utils/include/enet_board.h for details of function and arguments
 - **EnetBoard_getPhyCfg()**: This function should return the ETHPHY specific configuration for a given port including any extended phy 
   configuration
-    + Refer API documentation for mcu_plus_sdk/source/networking/enet/utils/include/enet_board.h for details of function and arguments
+   + Refer API documentation for mcu_plus_sdk/source/networking/enet/utils/include/enet_board.h for details of function and arguments
+- **EnetBoard_getMiiCfg()**:  This function should return the Macport interface(MII) configuration of each enabled Macports in this example
 - **EnetBoard_getMacAddrList()**: This function should populate any board specific MAC addresses that are available on board eeprom.
   If the board does not have any board specific macAddresses this function should set argument `*pAvailMacEntries = 0`
 - **EnetBoard_getId()**: This function should return the board id. This is not used anywhere outside this file so the board id returned 
