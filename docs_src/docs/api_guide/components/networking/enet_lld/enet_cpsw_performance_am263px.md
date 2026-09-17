@@ -13,40 +13,12 @@ Cache status          | Enabled         |
 
 # Library Memory Footprint - Cpsw, Lwip, Gptp
 
-The two tables below capture:
-- **Library Sizes - Feature-rich** is the raw, as-built size of each `.lib`
-this ethernet driver ships (`enet-cpsw`, `lwip`, `tsn`), before it is ever linked into an
-application. This is a **superset** library size: every function and object in the
-library.
+The table below capture:
 - **Library Sizes - Per usecase**, by contrast, comes from the linker's `.map` file for a
  fully linked application image - which reflects actual library content used by application/usecase.
  Enabling LTO would shrink the `code`/`.text`
 figures in the Example Sizes table further by removing unused/inlined
 functions across translation units at link time.
-
-## Library Sizes - Feature-rich(Without LTO)
-Each row is one prebuilt static ethernet library; the columns
-are the standard linker output sections contributed by that library on its
-own (i.e. before it is linked into any particular application).
-
-- **.text** - executable code.
-- **.data** - initialized global/static variables (occupies both flash and RAM).
-- **.bss** - zero-initialized global/static variables (RAM only, not stored in the binary).
-- **Total** - `.text + .data + .bss`, i.e. the library's full static footprint.
-
-<table>
-<tr>
-  <th rowspan="2">Library</th>
-  <th colspan="4">Section Sizes (KB)</th>
-</tr>
-<tr>
-  <th>.text</th><th>.data</th><th>.bss</th><th>Total</th>
-</tr>
-<tr><td>enet-cpsw.freertos</td><td class="num">147.97</td><td class="num">14.32</td><td class="num">5.38</td><td class="num">167.67</td></tr>
-<tr><td>lwip (freertos)</td><td class="num">158.64</td><td class="num">3.38</td><td class="num">9.01</td><td class="num">171.03</td></tr>
-<tr><td>tsn (freertos)</td><td class="num">291.40</td><td class="num">4.35</td><td class="num">160.97</td><td class="num">456.72</td></tr>
-</table>
-
 ## Library Sizes - Per usecase (Without LTO)
 
 Each row is a complete, linked application image, so
@@ -67,17 +39,28 @@ Each row is a complete, linked application image, so
   <th colspan="3">enet-cpsw</th>
   <th colspan="3">lwip (freertos)</th>
   <th colspan="3">tsn (freertos)</th>
+  <th colspan="3">FreeRTOS and other libraries</th>
+  <th colspan="3">Packet Buffers</th>
   <th rowspan="2">Total (KB)</th>
 </tr>
 <tr>
   <th>code</th><th>ro_data</th><th>rw_data</th>
   <th>code</th><th>ro_data</th><th>rw_data</th>
   <th>code</th><th>ro_data</th><th>rw_data</th>
+  <th>code</th><th>ro_data</th><th>rw_data</th>
+  <th>code</th><th>ro_data</th><th>rw_data</th>
 </tr>
-<tr><td>Basic Layer2 TX/RX</td><td class="num">65.57</td><td class="num">16.06</td><td class="num">3.86</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="num">85.49</td></tr>
-<tr><td>LwIP - TCP Server</td><td class="num">65.76</td><td class="num">15.29</td><td class="num">5.16</td><td class="num">63.30</td><td class="num">17.49</td><td class="num">140.15</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="num">306.96</td></tr>
-<tr><td>LwIP - UDP/IGMP Multicast</td><td class="num">65.97</td><td class="num">15.39</td><td class="num">5.16</td><td class="num">67.63</td><td class="num">18.07</td><td class="num">140.43</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="num">312.15</td></tr>
-<tr><td>Basic TSN (talker/listener)</td><td class="num">77.15</td><td class="num">14.96</td><td class="num">3.86</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="num">160.19</td><td class="num">43.81</td><td class="num">162.27</td><td class="num">462.24</td></tr>
+<tr><td>Basic Layer2 TX/RX</td><td class="num">65.57</td><td class="num">16.06</td><td class="num">3.86</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">42.38</td><td class="na">6.90</td><td class="na">9.35</td>
+<td class="na">---</td><td class="na">---</td><td class="na">12.4</td>
+<td class="num">156.52</td></tr>
+<tr><td>LwIP - TCP Server</td><td class="num">65.76</td><td class="num">15.29</td><td class="num">5.16</td><td class="num">63.30</td><td class="num">17.49</td><td class="num">140.15</td><td class="na">---</td><td class="na">---</td><td class="na">---</td>
+<td class="na">41.24</td><td class="na">6.42</td><td class="na">9.01</td><td class="na">---</td><td class="na">---</td><td class="na">13.6</td>
+<td class="num">377.63</td></tr>
+<tr><td>LwIP - UDP/IGMP Multicast</td><td class="num">65.97</td><td class="num">15.39</td><td class="num">5.16</td><td class="num">67.63</td><td class="num">18.07</td><td class="num">140.43</td><td class="na">---</td><td class="na">---</td><td class="na">---</td>
+<td class="na">45.1</td><td class="na">7.21</td><td class="na">10.03</td><td class="na">---</td><td class="na">---</td><td class="na">15.3</td>
+<td class="num">390.29</td></tr>
+<tr><td>Basic TSN (talker/listener)</td><td class="num">77.15</td><td class="num">14.96</td><td class="num">3.86</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="num">160.19</td><td class="num">43.81</td><td class="num">162.27</td>
+<td class="na">47.3</td><td class="na">5.83</td><td class="na">7.9</td><td class="na">---</td><td class="na">---</td><td class="na">12</td><td class="num">527.47</td></tr>
 </table>
 
 # Layer 2 Performance

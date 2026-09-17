@@ -13,41 +13,12 @@ Cache status          | Enabled         |
 
 # Library Memory Footprint - Cpsw, Lwip, Gptp
 
-The two tables below capture:
-- **Library Sizes - Feature-rich** is the raw, as-built size of each `.lib`
-this ethernet driver ships (`enet-cpsw`, `lwip`, `tsn` - 167.67 KB,
-152.26 KB and 455.03 KB respectively), before it is ever linked into an
-application. This is a **superset** library size: every function and object in the
-library.
+The table below capture:
 - **Library Sizes - Per usecase**, by contrast, comes from the linker's `.map` file for a
  fully linked application image - which reflects actual library content used by application/usecase.
  Enabling LTO would shrink the `code`/`.text`
 figures in the Example Sizes table further by removing unused/inlined
 functions across translation units at link time.
-
-## Library Sizes - Feature-rich (Without LTO)
-
-Each row is one prebuilt static ethernet library; the columns
-are the standard linker output sections contributed by that library on its
-own (i.e. before it is linked into any particular application).
-
-- **.text** - executable code.
-- **.data** - initialized global/static variables (occupies both flash and RAM).
-- **.bss** - zero-initialized global/static variables (RAM only, not stored in the binary).
-- **Total** - `.text + .data + .bss`, i.e. the library's full static footprint.
-
-<table>
-<tr>
-  <th rowspan="2">Library (FreeRTOS)</th>
-  <th colspan="4">Section Sizes (KB)</th>
-</tr>
-<tr>
-  <th>.text</th><th>.data</th><th>.bss</th><th>Total</th>
-</tr>
-<tr><td>enet-cpsw</td><td class="num">147.97</td><td class="num">14.32</td><td class="num">5.38</td><td class="num">167.67</td></tr>
-<tr><td>lwip </td><td class="num">139.85</td><td class="num">3.77</td><td class="num">8.64</td><td class="num">152.26</td></tr>
-<tr><td>tsn </td><td class="num">289.71</td><td class="num">4.38</td><td class="num">160.94</td><td class="num">455.03</td></tr>
-</table>
 
 ## Library Sizes - Per usecase (Without LTO)
 
@@ -69,22 +40,37 @@ Each row is a complete, linked application image, so
   <th colspan="3">enet-cpsw</th>
   <th colspan="3">lwip (freertos)</th>
   <th colspan="3">tsn (freertos)</th>
+  <th colspan="3">FreeRTOS and other libraries</th>
+  <th colspan="3">Packet Buffers</th>
   <th rowspan="2">Total (KB)</th>
 </tr>
 <tr>
   <th>code</th><th>ro_data</th><th>rw_data</th>
   <th>code</th><th>ro_data</th><th>rw_data</th>
   <th>code</th><th>ro_data</th><th>rw_data</th>
+  <th>code</th><th>ro_data</th><th>rw_data</th>
+  <th>code</th><th>ro_data</th><th>rw_data</th>
 </tr>
-<tr><td>Basic Layer2 TX/RX</td><td class="num">69.37</td><td class="num">16.58</td><td class="num">3.86</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="num">89.81</td></tr>
-<tr><td>LwIP - TCP Server</td><td class="num">69.55</td><td class="num">15.81</td><td class="num">5.16</td><td class="num">56.55</td><td class="num">17.56</td><td class="num">140.16</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="num">304.79</td></tr>
-<tr><td>LwIP - UDP/IGMP Multicast</td><td class="num">69.77</td><td class="num">15.91</td><td class="num">5.16</td><td class="num">60.60</td><td class="num">18.18</td><td class="num">140.44</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="num">310.06</td></tr>
-<tr><td>Gptp (master/slave)</td><td class="num">80.95</td><td class="num">15.47</td><td class="num">3.86</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="num">157.93</td><td class="num">39.23</td><td class="num">156.25</td><td class="num">453.69</td></tr>
+<tr><td>Basic Layer2 TX/RX</td><td class="num">69.37</td><td class="num">16.58</td><td class="num">3.86</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="na">---</td>
+<td class="na">40.3</td><td class="na">6.76</td><td class="na">9.82</td>
+<td class="na">---</td><td class="na">---</td><td class="na">12.2</td>
+<td class="num">146.69</td></tr>
+<tr><td>LwIP - TCP Server</td><td class="num">69.55</td><td class="num">15.81</td><td class="num">5.16</td><td class="num">56.55</td><td class="num">17.56</td><td class="num">140.16</td><td class="na">---</td><td class="na">---</td><td class="na">---</td>
+<td class="na">40.1</td><td class="na">6.82</td><td class="na">9.42</td>
+<td class="na">---</td><td class="na">---</td><td class="na">15.61</td>
+<td class="num">361.13</td></tr>
+<tr><td>LwIP - UDP/IGMP Multicast</td><td class="num">69.77</td><td class="num">15.91</td><td class="num">5.16</td><td class="num">60.60</td><td class="num">18.18</td><td class="num">140.44</td><td class="na">---</td><td class="na">---</td><td class="na">---</td>
+<td class="na">45.1</td><td class="na">7.85</td><td class="na">10.21</td>
+<td class="na">---</td><td class="na">---</td><td class="na">15.6</td>
+<td class="num">373.22</td></tr>
+<tr><td>Gptp (master/slave)</td><td class="num">80.95</td><td class="num">15.47</td><td class="num">3.86</td><td class="na">---</td><td class="na">---</td><td class="na">---</td><td class="num">157.93</td><td class="num">39.23</td><td class="num">156.25</td>
+<td class="na">48.2</td><td class="na">6.01</td><td class="na">7.91</td>
+<td class="na">---</td><td class="na">---</td><td class="na">12</td>
+<td class="num">515.81</td></tr>
 </table>
 
-**Analysis:** Adding `lwip` to a bare Layer2 example costs roughly +215 to
-+220 KB, almost entirely `rw_data` (~140 KB) for socket/PCB state and packet
-buffer pools. The Gptp use case is the largest at ~454 KB total.
+**Analysis:** Adding `lwip` to a bare Layer2 example costs roughly +155 to
++160 KB. The Gptp use case is the largest at ~515.81 KB total.
 
 # Layer 2 Performance
   \imageStyle{CPSW_latency_measurement_diagram.bmp,width:30%}
