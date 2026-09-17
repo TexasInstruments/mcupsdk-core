@@ -34,13 +34,13 @@ Data Placement          | MSRAM
 Boot time breakdown                     |   Time (us)
 ----------------------------------------|--------------
 ROM : init + SBL load from flash        |   22400
-SBL : System Init                       |   499
-SBL : Drivers_open                      |   92
-SBL : LoadHsmRtFw                       |   9402
-SBL : Board_driversOpen                 |   111
-SBL : CPU Load                          |   11812
-SBL : SBL End                           |   17
-SBL : Total time taken                  |   21935
+SBL : System Init                       |   156
+SBL : Drivers_open                      |   38
+SBL : LoadHsmRtFw                       |   9386
+SBL : Board_driversOpen                 |   27
+SBL : CPU Load                          |   7582
+SBL : SBL End                           |   3
+SBL : Total time taken                  |   17194
 
 - Please note that the total time taken provided at the end is not including the ROM boot time.
 
@@ -57,14 +57,14 @@ Please check out the secure boot times using the boot time calculator tool <a hr
 Boot time breakdown                     |   Time (us)
 ----------------------------------------|--------------
 ROM : init + SBL load from flash        |   22400
-SBL : System Init                       |   518
-SBL : Drivers_open                      |   139667
-SBL : LoadHsmRtFw                       |   9615
-SBL : Board_driversOpen                 |   2950
-SBL : File read from SD card            |   7886
-SBL : CPU Load                          |   2779
-SBL : SBL End                           |   2
-SBL : Total time taken                  |   163419
+SBL : System Init                       |   526
+SBL : Drivers_open                      |   141679
+SBL : LoadHsmRtFw                       |   9618
+SBL : Board_driversOpen                 |   2951
+SBL : File read from SD card            |   9718
+SBL : CPU Load                          |   5581
+SBL : SBL End                           |   1
+SBL : Total time taken                  |   170077
 
 - Please note that the total time taken provided at the end is not including the ROM boot time.
 
@@ -113,7 +113,7 @@ Local Core  | Remote Core | Average Message Latency (us)
 ------------|-------------|------------------------------
  r5f0-0	| r5f0-1	|  1.90
  r5f0-0	| r5f1-0	|  1.85
- r5f0-0	| r5f1-1	|  1.92
+ r5f0-0	| r5f1-1	|  1.89
 
 #### IPC RPMSG
 
@@ -121,12 +121,12 @@ Local Core  | Remote Core | Average Message Latency (us)
 
 Local Core  | Remote Core | Message Size | Average Message Latency (us)
 ------------|-------------|--------------|------------------------------
- r5f0-0	| r5f0-1	| 4	| 11.832
- r5f0-0	| r5f1-0	| 4	| 11.820
- r5f0-0	| r5f1-1	| 4	| 11.787
- r5f0-0	| r5f0-1	| 32	| 14.599
- r5f0-0	| r5f0-1	| 64	| 17.242
- r5f0-0	| r5f0-1	| 112	| 21.055
+ r5f0-0	| r5f0-1	| 4	| 11.784
+ r5f0-0	| r5f1-0	| 4	| 11.893
+ r5f0-0	| r5f1-1	| 4	| 11.875
+ r5f0-0	| r5f0-1	| 32	| 14.549
+ r5f0-0	| r5f0-1	| 64	| 17.175
+ r5f0-0	| r5f0-1	| 112	| 21.068
 
 ### MCSPI performance
 
@@ -141,9 +141,9 @@ Local Core  | Remote Core | Message Size | Average Message Latency (us)
 
 Number of Words | Word Width (Bits)     | Polled mode Throughput / Transfer time  | Interrupt mode (Mbps) Throughput / Transfer time | Dma mode (Mbps) Throughput / Transfer time
 ----------------|-----------------------|-------------------------------|-------------------------------|-------------------------------
- 400		| 08			|  8.61 Mbps / 371.59 us 	| 22.20 Mbps / 144.16 us 	|  0.91 Mbps / 3529.38 us
- 200		| 16			| 17.42 Mbps / 183.68 us 	| 28.54 Mbps / 112.14 us 	|  0.95 Mbps / 3373.52 us
- 100		| 32			| 31.53 Mbps / 101.48 us 	| 33.48 Mbps / 95.57 us 	|  0.97 Mbps / 3295.78 us
+ 400		| 08			|  8.61 Mbps / 371.64 us 	| 22.24 Mbps / 143.92 us 	|  0.91 Mbps / 3529.71 us
+ 200		| 16			| 17.43 Mbps / 183.63 us 	| 28.46 Mbps / 112.42 us 	|  0.95 Mbps / 3373.81 us
+ 100		| 32			| 31.58 Mbps / 101.34 us 	| 33.39 Mbps / 95.85 us 	|  0.97 Mbps / 3296.02 us
 
 - Theoretically for 400 Bytes at 50MHz time required for clocks is 64us.
 - Additionally hardware adds 160ns + 1bit time delay between each word transfer as measured in the scope
@@ -164,10 +164,10 @@ Re-entrant, With FPU context save	      |             496
 2K performance run parameters for coremark.
 - CoreMark Size    : 666
 - Begin tick       : 71
-- End tick         : 10236520
-- Total ticks      : 10236449
-- Total time (secs): 10.236449
-- Iterations/Sec   : 1465.351901
+- End tick         : 10235774
+- Total ticks      : 10235703
+- Total time (secs): 10.235703
+- Iterations/Sec   : 1465.458699
 - Iterations       : 15000
 - Memory location  : STACK
 - seedcrc          : 0xe9f5
@@ -175,19 +175,19 @@ Re-entrant, With FPU context save	      |             496
 - [0]crcmatrix     : 0x1fd7
 - [0]crcstate      : 0x8e3a
 - [0]crcfinal      : 0x65c5
-CoreMark 1.0 : 1465.351901 
-CoreMark/MHz :3.663380 / STACK
+CoreMark 1.0 : 1465.458699 
+CoreMark/MHz :3.663647 / STACK
 
 ### DHRYSTONE
 
 - BEGIN cycle count:                         7
-- END Cycle count:                           146129138
-- USER cycle count:                          146129131
+- END Cycle count:                           146129201
+- USER cycle count:                          146129194
 
 BENCHMARK Using clock 400000000
 - Usertime in sec:                           0.365323
 - Microseconds for one run through Dhrystone:   0.7 
-- Dhrystones per Second:                     1368652.5 
+- Dhrystones per Second:                     1368651.8 
 
 Normalized MIPS/MHz:                         1.9474
 
@@ -202,20 +202,20 @@ Normalized MIPS/MHz:                         1.9474
 - CPU with operating speed  : R5F with 400MHZ 
 | Key Length | Size | Performance (Mbps) | 
 |------------|------|--------------------| 
-| 256 |  32.00 KB | 204.012242 |
-| 256 |  16.00 KB | 204.669683 |
-| 256 |  8.00 KB | 202.678212 |
-| 256 |  4.00 KB | 189.951162 |
-| 256 |  2.00 KB | 167.967809 |
-| 256 |  1024.00 B | 136.658604 |
-| 256 |  512.00 B | 99.526182 |
-| 128 |  32.00 KB | 205.179903 |
-| 128 |  16.00 KB | 203.179327 |
-| 128 |  8.00 KB | 203.040841 |
-| 128 |  4.00 KB | 190.578109 |
-| 128 |  2.00 KB | 167.260477 |
-| 128 |  1024.00 B | 137.599731 |
-| 128 |  512.00 B | 100.238605 |
+| 256 |  32.00 KB | 189.331744 |
+| 256 |  16.00 KB | 187.539750 |
+| 256 |  8.00 KB | 185.558458 |
+| 256 |  4.00 KB | 175.596163 |
+| 256 |  2.00 KB | 155.541843 |
+| 256 |  1024.00 B | 126.968382 |
+| 256 |  512.00 B | 92.408347 |
+| 128 |  32.00 KB | 189.563466 |
+| 128 |  16.00 KB | 187.788288 |
+| 128 |  8.00 KB | 185.000600 |
+| 128 |  4.00 KB | 175.916680 |
+| 128 |  2.00 KB | 154.690082 |
+| 128 |  1024.00 B | 127.650954 |
+| 128 |  512.00 B | 93.858845 |
 
 ### AES ECB
 
@@ -226,34 +226,34 @@ Normalized MIPS/MHz:                         1.9474
 - CPU with operating speed  : R5F with 400MHZ 
 | Key Length | operation  | Size | Performance (Mbps) | 
 |-------------|------------|------|-------------| 
-| 256 | Encryption |  32.00 KB | 95.895670 |
-| 256 | Decryption |  32.00 KB | 95.857624 |
-| 256 | Encryption |  16.00 KB | 95.925410 |
-| 256 | Decryption |  16.00 KB | 95.620471 |
-| 256 | Encryption |  8.00 KB | 95.268969 |
-| 256 | Decryption |  8.00 KB | 96.288324 |
-| 256 | Encryption |  4.00 KB | 97.341295 |
-| 256 | Decryption |  4.00 KB | 98.011680 |
-| 256 | Encryption |  2.00 KB | 96.478624 |
-| 256 | Decryption |  2.00 KB | 96.936708 |
-| 256 | Encryption |  1024.00 B | 92.864025 |
-| 256 | Decryption |  1024.00 B | 93.247204 |
-| 256 | Encryption |  512.00 B | 84.917591 |
-| 256 | Decryption |  512.00 B | 85.306675 |
-| 128 | Encryption |  32.00 KB | 104.112364 |
-| 128 | Decryption |  32.00 KB | 104.021372 |
-| 128 | Encryption |  16.00 KB | 103.532385 |
-| 128 | Decryption |  16.00 KB | 103.739496 |
-| 128 | Encryption |  8.00 KB | 103.599488 |
-| 128 | Decryption |  8.00 KB | 103.449446 |
-| 128 | Encryption |  4.00 KB | 106.372342 |
-| 128 | Decryption |  4.00 KB | 106.364573 |
-| 128 | Encryption |  2.00 KB | 105.194222 |
-| 128 | Decryption |  2.00 KB | 105.476961 |
-| 128 | Encryption |  1024.00 B | 100.740923 |
-| 128 | Decryption |  1024.00 B | 100.275415 |
-| 128 | Encryption |  512.00 B | 91.540954 |
-| 128 | Decryption |  512.00 B | 91.597249 |
+| 256 | Encryption |  32.00 KB | 95.793871 |
+| 256 | Decryption |  32.00 KB | 95.852629 |
+| 256 | Encryption |  16.00 KB | 95.633553 |
+| 256 | Decryption |  16.00 KB | 95.379370 |
+| 256 | Encryption |  8.00 KB | 95.127226 |
+| 256 | Decryption |  8.00 KB | 96.246255 |
+| 256 | Encryption |  4.00 KB | 97.470143 |
+| 256 | Decryption |  4.00 KB | 97.736882 |
+| 256 | Encryption |  2.00 KB | 96.144592 |
+| 256 | Decryption |  2.00 KB | 96.195397 |
+| 256 | Encryption |  1024.00 B | 90.986838 |
+| 256 | Decryption |  1024.00 B | 91.761411 |
+| 256 | Encryption |  512.00 B | 83.771347 |
+| 256 | Decryption |  512.00 B | 83.613167 |
+| 128 | Encryption |  32.00 KB | 103.943521 |
+| 128 | Decryption |  32.00 KB | 104.100271 |
+| 128 | Encryption |  16.00 KB | 103.373977 |
+| 128 | Decryption |  16.00 KB | 103.777689 |
+| 128 | Encryption |  8.00 KB | 105.589121 |
+| 128 | Decryption |  8.00 KB | 104.430687 |
+| 128 | Encryption |  4.00 KB | 105.436234 |
+| 128 | Decryption |  4.00 KB | 106.053030 |
+| 128 | Encryption |  2.00 KB | 104.483132 |
+| 128 | Decryption |  2.00 KB | 104.558145 |
+| 128 | Encryption |  1024.00 B | 99.170752 |
+| 128 | Decryption |  1024.00 B | 99.131750 |
+| 128 | Encryption |  512.00 B | 89.962662 |
+| 128 | Decryption |  512.00 B | 89.888627 |
 
 ### AES ECB
 
@@ -264,118 +264,118 @@ Normalized MIPS/MHz:                         1.9474
 - CPU with operating speed  : R5F with 400MHZ 
 | Key Length | operation  | Size | Stream Size | Performance (Mbps) | 
 |------------|------------|------|-------------|--------------------| 
-| 256 | Encryption |  512.00 B | 256 | 70.865052 |
-| 256 | Decryption |  512.00 B | 256 | 77.014196 |
-| 256 | Encryption |  1024.00 B | 256 | 84.227843 |
-| 256 | Decryption |  1024.00 B | 256 | 85.701582 |
-| 256 | Encryption |  1024.00 B | 512 | 87.509681 |
-| 256 | Decryption |  1024.00 B | 512 | 88.230701 |
-| 256 | Encryption |  2.00 KB | 256 | 89.947845 |
-| 256 | Decryption |  2.00 KB | 256 | 90.064041 |
-| 256 | Encryption |  2.00 KB | 512 | 92.455279 |
-| 256 | Decryption |  2.00 KB | 512 | 92.911421 |
-| 256 | Encryption |  2.00 KB | 1024 | 94.779163 |
-| 256 | Decryption |  2.00 KB | 1024 | 94.732582 |
-| 256 | Encryption |  4.00 KB | 256 | 92.456583 |
-| 256 | Decryption |  4.00 KB | 256 | 92.761500 |
-| 256 | Encryption |  4.00 KB | 512 | 95.395857 |
-| 256 | Decryption |  4.00 KB | 512 | 95.636693 |
-| 256 | Encryption |  4.00 KB | 1024 | 97.248850 |
-| 256 | Decryption |  4.00 KB | 1024 | 96.779243 |
-| 256 | Encryption |  4.00 KB | 2048 | 97.894556 |
-| 256 | Decryption |  4.00 KB | 2048 | 97.589159 |
-| 256 | Encryption |  8.00 KB | 256 | 90.742119 |
-| 256 | Decryption |  8.00 KB | 256 | 90.526214 |
-| 256 | Encryption |  8.00 KB | 512 | 93.428992 |
-| 256 | Decryption |  8.00 KB | 512 | 93.789333 |
-| 256 | Encryption |  8.00 KB | 1024 | 94.792529 |
-| 256 | Decryption |  8.00 KB | 1024 | 95.058926 |
-| 256 | Encryption |  8.00 KB | 2048 | 95.777509 |
-| 256 | Decryption |  8.00 KB | 2048 | 96.009376 |
-| 256 | Encryption |  8.00 KB | 4096 | 96.113924 |
-| 256 | Decryption |  8.00 KB | 4096 | 95.922953 |
-| 256 | Encryption |  16.00 KB | 256 | 90.201483 |
-| 256 | Decryption |  16.00 KB | 256 | 90.010850 |
-| 256 | Encryption |  16.00 KB | 512 | 92.815528 |
-| 256 | Decryption |  16.00 KB | 512 | 92.727376 |
-| 256 | Encryption |  16.00 KB | 1024 | 94.196954 |
-| 256 | Decryption |  16.00 KB | 1024 | 94.059056 |
-| 256 | Encryption |  16.00 KB | 2048 | 94.937573 |
-| 256 | Decryption |  16.00 KB | 2048 | 94.768884 |
-| 256 | Encryption |  16.00 KB | 4096 | 95.278491 |
-| 256 | Decryption |  16.00 KB | 4096 | 95.017924 |
-| 256 | Encryption |  16.00 KB | 8192 | 95.502726 |
-| 256 | Decryption |  16.00 KB | 8192 | 95.169705 |
-| 256 | Encryption |  32.00 KB | 256 | 90.179839 |
-| 256 | Decryption |  32.00 KB | 256 | 90.285595 |
-| 256 | Encryption |  32.00 KB | 512 | 92.943787 |
-| 256 | Decryption |  32.00 KB | 512 | 92.966448 |
-| 256 | Encryption |  32.00 KB | 1024 | 94.458562 |
-| 256 | Decryption |  32.00 KB | 1024 | 94.273174 |
-| 256 | Encryption |  32.00 KB | 2048 | 95.124551 |
-| 256 | Decryption |  32.00 KB | 2048 | 94.981775 |
-| 256 | Encryption |  32.00 KB | 4096 | 95.408443 |
-| 256 | Decryption |  32.00 KB | 4096 | 95.449696 |
-| 256 | Encryption |  32.00 KB | 8192 | 95.713426 |
-| 256 | Decryption |  32.00 KB | 8192 | 95.559646 |
-| 256 | Encryption |  32.00 KB | 16384 | 95.713077 |
-| 256 | Decryption |  32.00 KB | 16384 | 95.717183 |
-| 128 | Encryption |  512.00 B | 256 | 79.000916 |
-| 128 | Decryption |  512.00 B | 256 | 82.302708 |
-| 128 | Encryption |  1024.00 B | 256 | 91.390322 |
-| 128 | Decryption |  1024.00 B | 256 | 92.672304 |
-| 128 | Encryption |  1024.00 B | 512 | 95.796059 |
-| 128 | Decryption |  1024.00 B | 512 | 95.692550 |
-| 128 | Encryption |  2.00 KB | 256 | 97.318167 |
-| 128 | Decryption |  2.00 KB | 256 | 97.795950 |
-| 128 | Encryption |  2.00 KB | 512 | 101.025111 |
-| 128 | Decryption |  2.00 KB | 512 | 101.000200 |
-| 128 | Encryption |  2.00 KB | 1024 | 102.840285 |
-| 128 | Decryption |  2.00 KB | 1024 | 101.743437 |
-| 128 | Encryption |  4.00 KB | 256 | 99.133999 |
-| 128 | Decryption |  4.00 KB | 256 | 99.835476 |
-| 128 | Encryption |  4.00 KB | 512 | 103.885234 |
-| 128 | Decryption |  4.00 KB | 512 | 103.914884 |
-| 128 | Encryption |  4.00 KB | 1024 | 105.643588 |
-| 128 | Decryption |  4.00 KB | 1024 | 105.580616 |
-| 128 | Encryption |  4.00 KB | 2048 | 106.123440 |
-| 128 | Decryption |  4.00 KB | 2048 | 106.374932 |
-| 128 | Encryption |  8.00 KB | 256 | 97.583347 |
-| 128 | Decryption |  8.00 KB | 256 | 97.957475 |
-| 128 | Encryption |  8.00 KB | 512 | 101.281551 |
-| 128 | Decryption |  8.00 KB | 512 | 101.698440 |
-| 128 | Encryption |  8.00 KB | 1024 | 102.927099 |
-| 128 | Decryption |  8.00 KB | 1024 | 102.963888 |
-| 128 | Encryption |  8.00 KB | 2048 | 103.763107 |
-| 128 | Decryption |  8.00 KB | 2048 | 103.772554 |
-| 128 | Encryption |  8.00 KB | 4096 | 104.096860 |
-| 128 | Decryption |  8.00 KB | 4096 | 104.149384 |
-| 128 | Encryption |  16.00 KB | 256 | 97.318348 |
-| 128 | Decryption |  16.00 KB | 256 | 97.312929 |
-| 128 | Encryption |  16.00 KB | 512 | 100.473153 |
-| 128 | Decryption |  16.00 KB | 512 | 100.372553 |
-| 128 | Encryption |  16.00 KB | 1024 | 102.227292 |
-| 128 | Decryption |  16.00 KB | 1024 | 101.941463 |
-| 128 | Encryption |  16.00 KB | 2048 | 102.915179 |
-| 128 | Decryption |  16.00 KB | 2048 | 102.622884 |
-| 128 | Encryption |  16.00 KB | 4096 | 103.393751 |
-| 128 | Decryption |  16.00 KB | 4096 | 103.112929 |
-| 128 | Encryption |  16.00 KB | 8192 | 103.615253 |
-| 128 | Decryption |  16.00 KB | 8192 | 103.241255 |
-| 128 | Encryption |  32.00 KB | 256 | 97.422962 |
-| 128 | Decryption |  32.00 KB | 256 | 97.615233 |
-| 128 | Encryption |  32.00 KB | 512 | 100.707349 |
-| 128 | Decryption |  32.00 KB | 512 | 100.630901 |
-| 128 | Encryption |  32.00 KB | 1024 | 102.357917 |
-| 128 | Decryption |  32.00 KB | 1024 | 102.166334 |
-| 128 | Encryption |  32.00 KB | 2048 | 103.164566 |
-| 128 | Decryption |  32.00 KB | 2048 | 103.000703 |
-| 128 | Encryption |  32.00 KB | 4096 | 103.575644 |
-| 128 | Decryption |  32.00 KB | 4096 | 103.349931 |
-| 128 | Encryption |  32.00 KB | 8192 | 103.852824 |
-| 128 | Decryption |  32.00 KB | 8192 | 103.607472 |
-| 128 | Encryption |  32.00 KB | 16384 | 103.976400 |
-| 128 | Decryption |  32.00 KB | 16384 | 103.840791 |
+| 256 | Encryption |  512.00 B | 256 | 64.733307 |
+| 256 | Decryption |  512.00 B | 256 | 70.076989 |
+| 256 | Encryption |  1024.00 B | 256 | 77.324964 |
+| 256 | Decryption |  1024.00 B | 256 | 77.954086 |
+| 256 | Encryption |  1024.00 B | 512 | 83.988210 |
+| 256 | Decryption |  1024.00 B | 512 | 83.876417 |
+| 256 | Encryption |  2.00 KB | 256 | 82.375123 |
+| 256 | Decryption |  2.00 KB | 256 | 82.485022 |
+| 256 | Encryption |  2.00 KB | 512 | 87.947717 |
+| 256 | Decryption |  2.00 KB | 512 | 88.433098 |
+| 256 | Encryption |  2.00 KB | 1024 | 92.105744 |
+| 256 | Decryption |  2.00 KB | 1024 | 91.928742 |
+| 256 | Encryption |  4.00 KB | 256 | 84.503701 |
+| 256 | Decryption |  4.00 KB | 256 | 84.636843 |
+| 256 | Encryption |  4.00 KB | 512 | 90.967894 |
+| 256 | Decryption |  4.00 KB | 512 | 90.997577 |
+| 256 | Encryption |  4.00 KB | 1024 | 94.332371 |
+| 256 | Decryption |  4.00 KB | 1024 | 94.483330 |
+| 256 | Encryption |  4.00 KB | 2048 | 96.484306 |
+| 256 | Decryption |  4.00 KB | 2048 | 96.322643 |
+| 256 | Encryption |  8.00 KB | 256 | 82.796871 |
+| 256 | Decryption |  8.00 KB | 256 | 83.110295 |
+| 256 | Encryption |  8.00 KB | 512 | 89.172209 |
+| 256 | Decryption |  8.00 KB | 512 | 89.141886 |
+| 256 | Encryption |  8.00 KB | 1024 | 92.549612 |
+| 256 | Decryption |  8.00 KB | 1024 | 92.711634 |
+| 256 | Encryption |  8.00 KB | 2048 | 94.682284 |
+| 256 | Decryption |  8.00 KB | 2048 | 94.391813 |
+| 256 | Encryption |  8.00 KB | 4096 | 95.389956 |
+| 256 | Decryption |  8.00 KB | 4096 | 95.395163 |
+| 256 | Encryption |  16.00 KB | 256 | 82.808771 |
+| 256 | Decryption |  16.00 KB | 256 | 82.642997 |
+| 256 | Encryption |  16.00 KB | 512 | 88.730480 |
+| 256 | Decryption |  16.00 KB | 512 | 88.638973 |
+| 256 | Encryption |  16.00 KB | 1024 | 92.044136 |
+| 256 | Decryption |  16.00 KB | 1024 | 91.820390 |
+| 256 | Encryption |  16.00 KB | 2048 | 93.822397 |
+| 256 | Decryption |  16.00 KB | 2048 | 93.437151 |
+| 256 | Encryption |  16.00 KB | 4096 | 94.702636 |
+| 256 | Decryption |  16.00 KB | 4096 | 94.381448 |
+| 256 | Encryption |  16.00 KB | 8192 | 95.150533 |
+| 256 | Decryption |  16.00 KB | 8192 | 94.903547 |
+| 256 | Encryption |  32.00 KB | 256 | 82.738530 |
+| 256 | Decryption |  32.00 KB | 256 | 82.846522 |
+| 256 | Encryption |  32.00 KB | 512 | 88.842421 |
+| 256 | Decryption |  32.00 KB | 512 | 88.830529 |
+| 256 | Encryption |  32.00 KB | 1024 | 92.225558 |
+| 256 | Decryption |  32.00 KB | 1024 | 92.086412 |
+| 256 | Encryption |  32.00 KB | 2048 | 93.945038 |
+| 256 | Decryption |  32.00 KB | 2048 | 93.859433 |
+| 256 | Encryption |  32.00 KB | 4096 | 94.895731 |
+| 256 | Decryption |  32.00 KB | 4096 | 94.750472 |
+| 256 | Encryption |  32.00 KB | 8192 | 95.355865 |
+| 256 | Decryption |  32.00 KB | 8192 | 95.268017 |
+| 256 | Encryption |  32.00 KB | 16384 | 95.588306 |
+| 256 | Decryption |  32.00 KB | 16384 | 95.473074 |
+| 128 | Encryption |  512.00 B | 256 | 70.886514 |
+| 128 | Decryption |  512.00 B | 256 | 74.327451 |
+| 128 | Encryption |  1024.00 B | 256 | 82.534885 |
+| 128 | Decryption |  1024.00 B | 256 | 83.897893 |
+| 128 | Encryption |  1024.00 B | 512 | 90.469354 |
+| 128 | Decryption |  1024.00 B | 512 | 90.324715 |
+| 128 | Encryption |  2.00 KB | 256 | 87.237101 |
+| 128 | Decryption |  2.00 KB | 256 | 88.478466 |
+| 128 | Encryption |  2.00 KB | 512 | 95.709320 |
+| 128 | Decryption |  2.00 KB | 512 | 95.638088 |
+| 128 | Encryption |  2.00 KB | 1024 | 98.746384 |
+| 128 | Decryption |  2.00 KB | 1024 | 99.185761 |
+| 128 | Encryption |  4.00 KB | 256 | 90.504336 |
+| 128 | Decryption |  4.00 KB | 256 | 90.938231 |
+| 128 | Encryption |  4.00 KB | 512 | 98.554822 |
+| 128 | Decryption |  4.00 KB | 512 | 98.146720 |
+| 128 | Encryption |  4.00 KB | 1024 | 102.688008 |
+| 128 | Decryption |  4.00 KB | 1024 | 102.599588 |
+| 128 | Encryption |  4.00 KB | 2048 | 104.426527 |
+| 128 | Decryption |  4.00 KB | 2048 | 104.685915 |
+| 128 | Encryption |  8.00 KB | 256 | 88.646916 |
+| 128 | Decryption |  8.00 KB | 256 | 89.050435 |
+| 128 | Encryption |  8.00 KB | 512 | 96.102649 |
+| 128 | Decryption |  8.00 KB | 512 | 96.173163 |
+| 128 | Encryption |  8.00 KB | 1024 | 100.289609 |
+| 128 | Decryption |  8.00 KB | 1024 | 100.587461 |
+| 128 | Encryption |  8.00 KB | 2048 | 102.358017 |
+| 128 | Decryption |  8.00 KB | 2048 | 102.168126 |
+| 128 | Encryption |  8.00 KB | 4096 | 103.337709 |
+| 128 | Decryption |  8.00 KB | 4096 | 103.450263 |
+| 128 | Encryption |  16.00 KB | 256 | 88.608712 |
+| 128 | Decryption |  16.00 KB | 256 | 88.636875 |
+| 128 | Encryption |  16.00 KB | 512 | 95.718232 |
+| 128 | Decryption |  16.00 KB | 512 | 95.380759 |
+| 128 | Encryption |  16.00 KB | 1024 | 99.586866 |
+| 128 | Decryption |  16.00 KB | 1024 | 99.202089 |
+| 128 | Encryption |  16.00 KB | 2048 | 101.489567 |
+| 128 | Decryption |  16.00 KB | 2048 | 101.286051 |
+| 128 | Encryption |  16.00 KB | 4096 | 102.703094 |
+| 128 | Decryption |  16.00 KB | 4096 | 102.405000 |
+| 128 | Encryption |  16.00 KB | 8192 | 103.200002 |
+| 128 | Decryption |  16.00 KB | 8192 | 103.028028 |
+| 128 | Encryption |  32.00 KB | 256 | 88.677728 |
+| 128 | Decryption |  32.00 KB | 256 | 88.850250 |
+| 128 | Encryption |  32.00 KB | 512 | 95.838874 |
+| 128 | Decryption |  32.00 KB | 512 | 95.797372 |
+| 128 | Encryption |  32.00 KB | 1024 | 99.751614 |
+| 128 | Decryption |  32.00 KB | 1024 | 99.666661 |
+| 128 | Encryption |  32.00 KB | 2048 | 101.732677 |
+| 128 | Decryption |  32.00 KB | 2048 | 101.635057 |
+| 128 | Encryption |  32.00 KB | 4096 | 102.754120 |
+| 128 | Decryption |  32.00 KB | 4096 | 102.799855 |
+| 128 | Encryption |  32.00 KB | 8192 | 103.383251 |
+| 128 | Decryption |  32.00 KB | 8192 | 103.310118 |
+| 128 | Encryption |  32.00 KB | 16384 | 103.810258 |
+| 128 | Decryption |  32.00 KB | 16384 | 103.506325 |
 
 
 ### AES CBC
@@ -387,34 +387,34 @@ Normalized MIPS/MHz:                         1.9474
 - CPU with operating speed  : R5F with 400MHZ 
 | Key Length | operation  | Size | Performance (Mbps) | 
 |-------------|------------|------|-------------| 
-| 256 | Encryption |  32.00 KB | 95.716484 |
-| 256 | Decryption |  32.00 KB | 95.744889 |
-| 256 | Encryption |  16.00 KB | 95.757567 |
-| 256 | Decryption |  16.00 KB | 95.499073 |
-| 256 | Encryption |  8.00 KB | 96.097364 |
-| 256 | Decryption |  8.00 KB | 96.066374 |
-| 256 | Encryption |  4.00 KB | 97.358648 |
-| 256 | Decryption |  4.00 KB | 97.832448 |
-| 256 | Encryption |  2.00 KB | 96.268876 |
-| 256 | Decryption |  2.00 KB | 96.605198 |
-| 256 | Encryption |  1024.00 B | 91.640798 |
-| 256 | Decryption |  1024.00 B | 92.213311 |
-| 256 | Encryption |  512.00 B | 83.775630 |
-| 256 | Decryption |  512.00 B | 84.610618 |
-| 128 | Encryption |  32.00 KB | 104.064214 |
-| 128 | Decryption |  32.00 KB | 104.053681 |
-| 128 | Encryption |  16.00 KB | 103.655200 |
-| 128 | Decryption |  16.00 KB | 103.768036 |
-| 128 | Encryption |  8.00 KB | 103.246948 |
-| 128 | Decryption |  8.00 KB | 103.837500 |
-| 128 | Encryption |  4.00 KB | 105.200976 |
-| 128 | Decryption |  4.00 KB | 106.544411 |
-| 128 | Encryption |  2.00 KB | 104.393259 |
-| 128 | Decryption |  2.00 KB | 104.564819 |
-| 128 | Encryption |  1024.00 B | 99.200775 |
-| 128 | Decryption |  1024.00 B | 99.716990 |
-| 128 | Encryption |  512.00 B | 89.878765 |
-| 128 | Decryption |  512.00 B | 90.609446 |
+| 256 | Encryption |  32.00 KB | 88.097863 |
+| 256 | Decryption |  32.00 KB | 88.223426 |
+| 256 | Encryption |  16.00 KB | 87.829263 |
+| 256 | Decryption |  16.00 KB | 87.797493 |
+| 256 | Encryption |  8.00 KB | 87.942406 |
+| 256 | Decryption |  8.00 KB | 87.526628 |
+| 256 | Encryption |  4.00 KB | 88.713214 |
+| 256 | Decryption |  4.00 KB | 89.442079 |
+| 256 | Encryption |  2.00 KB | 87.466467 |
+| 256 | Decryption |  2.00 KB | 87.767510 |
+| 256 | Encryption |  1024.00 B | 83.106343 |
+| 256 | Decryption |  1024.00 B | 83.681495 |
+| 256 | Encryption |  512.00 B | 75.228431 |
+| 256 | Decryption |  512.00 B | 75.718643 |
+| 128 | Encryption |  32.00 KB | 95.741304 |
+| 128 | Decryption |  32.00 KB | 95.606173 |
+| 128 | Encryption |  16.00 KB | 95.480638 |
+| 128 | Decryption |  16.00 KB | 95.575673 |
+| 128 | Encryption |  8.00 KB | 95.197699 |
+| 128 | Decryption |  8.00 KB | 95.642973 |
+| 128 | Encryption |  4.00 KB | 96.725679 |
+| 128 | Decryption |  4.00 KB | 97.247407 |
+| 128 | Encryption |  2.00 KB | 94.809328 |
+| 128 | Decryption |  2.00 KB | 95.383361 |
+| 128 | Encryption |  1024.00 B | 89.910825 |
+| 128 | Decryption |  1024.00 B | 90.274946 |
+| 128 | Encryption |  512.00 B | 80.737200 |
+| 128 | Decryption |  512.00 B | 81.854516 |
 
 ### AES CBC
 
@@ -425,118 +425,118 @@ Normalized MIPS/MHz:                         1.9474
 - CPU with operating speed  : R5F with 400MHZ 
 | Key Length | operation  | Size | Stream Size | Performance (Mbps) | 
 |------------|------------|------|-------------|--------------------| 
-| 256 | Encryption |  512.00 B | 256 | 69.826117 |
-| 256 | Decryption |  512.00 B | 256 | 76.034899 |
-| 256 | Encryption |  1024.00 B | 256 | 84.022667 |
-| 256 | Decryption |  1024.00 B | 256 | 84.566945 |
-| 256 | Encryption |  1024.00 B | 512 | 86.557308 |
-| 256 | Decryption |  1024.00 B | 512 | 87.793377 |
-| 256 | Encryption |  2.00 KB | 256 | 89.721264 |
-| 256 | Decryption |  2.00 KB | 256 | 90.145805 |
-| 256 | Encryption |  2.00 KB | 512 | 92.151073 |
-| 256 | Decryption |  2.00 KB | 512 | 92.677546 |
-| 256 | Encryption |  2.00 KB | 1024 | 94.200170 |
-| 256 | Decryption |  2.00 KB | 1024 | 94.236742 |
-| 256 | Encryption |  4.00 KB | 256 | 92.172458 |
-| 256 | Decryption |  4.00 KB | 256 | 92.604865 |
-| 256 | Encryption |  4.00 KB | 512 | 95.112730 |
-| 256 | Decryption |  4.00 KB | 512 | 95.372257 |
-| 256 | Encryption |  4.00 KB | 1024 | 96.757096 |
-| 256 | Decryption |  4.00 KB | 1024 | 96.814270 |
-| 256 | Encryption |  4.00 KB | 2048 | 97.627684 |
-| 256 | Decryption |  4.00 KB | 2048 | 97.322503 |
-| 256 | Encryption |  8.00 KB | 256 | 90.653314 |
-| 256 | Decryption |  8.00 KB | 256 | 90.551230 |
-| 256 | Encryption |  8.00 KB | 512 | 93.588430 |
-| 256 | Decryption |  8.00 KB | 512 | 93.582750 |
-| 256 | Encryption |  8.00 KB | 1024 | 94.890664 |
-| 256 | Decryption |  8.00 KB | 1024 | 94.666898 |
-| 256 | Encryption |  8.00 KB | 2048 | 95.839137 |
-| 256 | Decryption |  8.00 KB | 2048 | 95.869280 |
-| 256 | Encryption |  8.00 KB | 4096 | 96.031534 |
-| 256 | Decryption |  8.00 KB | 4096 | 95.773660 |
-| 256 | Encryption |  16.00 KB | 256 | 89.985514 |
-| 256 | Decryption |  16.00 KB | 256 | 90.042077 |
-| 256 | Encryption |  16.00 KB | 512 | 92.825059 |
-| 256 | Decryption |  16.00 KB | 512 | 92.674270 |
-| 256 | Encryption |  16.00 KB | 1024 | 94.184432 |
-| 256 | Decryption |  16.00 KB | 1024 | 93.961117 |
-| 256 | Encryption |  16.00 KB | 2048 | 94.936885 |
-| 256 | Decryption |  16.00 KB | 2048 | 94.570931 |
-| 256 | Encryption |  16.00 KB | 4096 | 95.264987 |
-| 256 | Decryption |  16.00 KB | 4096 | 95.420164 |
-| 256 | Encryption |  16.00 KB | 8192 | 95.516297 |
-| 256 | Decryption |  16.00 KB | 8192 | 95.036181 |
-| 256 | Encryption |  32.00 KB | 256 | 90.147432 |
-| 256 | Decryption |  32.00 KB | 256 | 90.191086 |
-| 256 | Encryption |  32.00 KB | 512 | 92.992583 |
-| 256 | Decryption |  32.00 KB | 512 | 92.847909 |
-| 256 | Encryption |  32.00 KB | 1024 | 94.403456 |
-| 256 | Decryption |  32.00 KB | 1024 | 94.210495 |
-| 256 | Encryption |  32.00 KB | 2048 | 95.048500 |
-| 256 | Decryption |  32.00 KB | 2048 | 94.978678 |
-| 256 | Encryption |  32.00 KB | 4096 | 95.410179 |
-| 256 | Decryption |  32.00 KB | 4096 | 95.263776 |
-| 256 | Encryption |  32.00 KB | 8192 | 95.578548 |
-| 256 | Decryption |  32.00 KB | 8192 | 95.550590 |
-| 256 | Encryption |  32.00 KB | 16384 | 95.734923 |
-| 256 | Decryption |  32.00 KB | 16384 | 95.693773 |
-| 128 | Encryption |  512.00 B | 256 | 78.149296 |
-| 128 | Decryption |  512.00 B | 256 | 80.836787 |
-| 128 | Encryption |  1024.00 B | 256 | 90.979260 |
-| 128 | Decryption |  1024.00 B | 256 | 91.874614 |
-| 128 | Encryption |  1024.00 B | 512 | 95.089959 |
-| 128 | Decryption |  1024.00 B | 512 | 93.794367 |
-| 128 | Encryption |  2.00 KB | 256 | 96.833582 |
-| 128 | Decryption |  2.00 KB | 256 | 97.299384 |
-| 128 | Encryption |  2.00 KB | 512 | 100.584759 |
-| 128 | Decryption |  2.00 KB | 512 | 99.357186 |
-| 128 | Encryption |  2.00 KB | 1024 | 102.364812 |
-| 128 | Decryption |  2.00 KB | 1024 | 102.361614 |
-| 128 | Encryption |  4.00 KB | 256 | 97.264005 |
-| 128 | Decryption |  4.00 KB | 256 | 99.132500 |
-| 128 | Encryption |  4.00 KB | 512 | 103.516850 |
-| 128 | Decryption |  4.00 KB | 512 | 103.126721 |
-| 128 | Encryption |  4.00 KB | 1024 | 105.284634 |
-| 128 | Decryption |  4.00 KB | 1024 | 105.160462 |
-| 128 | Encryption |  4.00 KB | 2048 | 106.281776 |
-| 128 | Decryption |  4.00 KB | 2048 | 106.198247 |
-| 128 | Encryption |  8.00 KB | 256 | 97.422690 |
-| 128 | Decryption |  8.00 KB | 256 | 97.923811 |
-| 128 | Encryption |  8.00 KB | 512 | 101.121368 |
-| 128 | Decryption |  8.00 KB | 512 | 101.202177 |
-| 128 | Encryption |  8.00 KB | 1024 | 103.085762 |
-| 128 | Decryption |  8.00 KB | 1024 | 102.544203 |
-| 128 | Encryption |  8.00 KB | 2048 | 103.883176 |
-| 128 | Decryption |  8.00 KB | 2048 | 103.690460 |
-| 128 | Encryption |  8.00 KB | 4096 | 104.398663 |
-| 128 | Decryption |  8.00 KB | 4096 | 103.894292 |
-| 128 | Encryption |  16.00 KB | 256 | 97.201252 |
-| 128 | Decryption |  16.00 KB | 256 | 97.158741 |
-| 128 | Encryption |  16.00 KB | 512 | 100.438507 |
-| 128 | Decryption |  16.00 KB | 512 | 100.044270 |
-| 128 | Encryption |  16.00 KB | 1024 | 102.091134 |
-| 128 | Decryption |  16.00 KB | 1024 | 101.677139 |
-| 128 | Encryption |  16.00 KB | 2048 | 102.863892 |
-| 128 | Decryption |  16.00 KB | 2048 | 102.520141 |
-| 128 | Encryption |  16.00 KB | 4096 | 103.349727 |
-| 128 | Decryption |  16.00 KB | 4096 | 102.974404 |
-| 128 | Encryption |  16.00 KB | 8192 | 103.661963 |
-| 128 | Decryption |  16.00 KB | 8192 | 103.244101 |
-| 128 | Encryption |  32.00 KB | 256 | 97.291530 |
-| 128 | Decryption |  32.00 KB | 256 | 97.483917 |
-| 128 | Encryption |  32.00 KB | 512 | 100.608018 |
-| 128 | Decryption |  32.00 KB | 512 | 100.610431 |
-| 128 | Encryption |  32.00 KB | 1024 | 102.232774 |
-| 128 | Decryption |  32.00 KB | 1024 | 102.140459 |
-| 128 | Encryption |  32.00 KB | 2048 | 103.101878 |
-| 128 | Decryption |  32.00 KB | 2048 | 103.064282 |
-| 128 | Encryption |  32.00 KB | 4096 | 103.484260 |
-| 128 | Decryption |  32.00 KB | 4096 | 103.414349 |
-| 128 | Encryption |  32.00 KB | 8192 | 103.783544 |
-| 128 | Decryption |  32.00 KB | 8192 | 103.489265 |
-| 128 | Encryption |  32.00 KB | 16384 | 103.772451 |
-| 128 | Decryption |  32.00 KB | 16384 | 103.818172 |
+| 256 | Encryption |  512.00 B | 256 | 64.938565 |
+| 256 | Decryption |  512.00 B | 256 | 69.482612 |
+| 256 | Encryption |  1024.00 B | 256 | 77.452904 |
+| 256 | Decryption |  1024.00 B | 256 | 77.870722 |
+| 256 | Encryption |  1024.00 B | 512 | 83.364286 |
+| 256 | Decryption |  1024.00 B | 512 | 83.404602 |
+| 256 | Encryption |  2.00 KB | 256 | 81.218475 |
+| 256 | Decryption |  2.00 KB | 256 | 81.976359 |
+| 256 | Encryption |  2.00 KB | 512 | 87.460631 |
+| 256 | Decryption |  2.00 KB | 512 | 87.874603 |
+| 256 | Encryption |  2.00 KB | 1024 | 91.558859 |
+| 256 | Decryption |  2.00 KB | 1024 | 91.572932 |
+| 256 | Encryption |  4.00 KB | 256 | 83.418403 |
+| 256 | Decryption |  4.00 KB | 256 | 84.190513 |
+| 256 | Encryption |  4.00 KB | 512 | 90.667737 |
+| 256 | Decryption |  4.00 KB | 512 | 90.778884 |
+| 256 | Encryption |  4.00 KB | 1024 | 94.093999 |
+| 256 | Decryption |  4.00 KB | 1024 | 94.263851 |
+| 256 | Encryption |  4.00 KB | 2048 | 96.185514 |
+| 256 | Decryption |  4.00 KB | 2048 | 95.928569 |
+| 256 | Encryption |  8.00 KB | 256 | 82.717448 |
+| 256 | Decryption |  8.00 KB | 256 | 82.985324 |
+| 256 | Encryption |  8.00 KB | 512 | 89.235954 |
+| 256 | Decryption |  8.00 KB | 512 | 89.257527 |
+| 256 | Encryption |  8.00 KB | 1024 | 92.532625 |
+| 256 | Decryption |  8.00 KB | 1024 | 92.617952 |
+| 256 | Encryption |  8.00 KB | 2048 | 94.388754 |
+| 256 | Decryption |  8.00 KB | 2048 | 94.260462 |
+| 256 | Encryption |  8.00 KB | 4096 | 95.108934 |
+| 256 | Decryption |  8.00 KB | 4096 | 95.546063 |
+| 256 | Encryption |  16.00 KB | 256 | 82.571411 |
+| 256 | Decryption |  16.00 KB | 256 | 82.534365 |
+| 256 | Encryption |  16.00 KB | 512 | 88.560816 |
+| 256 | Decryption |  16.00 KB | 512 | 88.479362 |
+| 256 | Encryption |  16.00 KB | 1024 | 91.896999 |
+| 256 | Decryption |  16.00 KB | 1024 | 91.802865 |
+| 256 | Encryption |  16.00 KB | 2048 | 93.707026 |
+| 256 | Decryption |  16.00 KB | 2048 | 93.574399 |
+| 256 | Encryption |  16.00 KB | 4096 | 94.649637 |
+| 256 | Decryption |  16.00 KB | 4096 | 94.415951 |
+| 256 | Encryption |  16.00 KB | 8192 | 95.125673 |
+| 256 | Decryption |  16.00 KB | 8192 | 94.811043 |
+| 256 | Encryption |  32.00 KB | 256 | 82.667821 |
+| 256 | Decryption |  32.00 KB | 256 | 82.871337 |
+| 256 | Encryption |  32.00 KB | 512 | 88.804048 |
+| 256 | Decryption |  32.00 KB | 512 | 88.781266 |
+| 256 | Encryption |  32.00 KB | 1024 | 92.178373 |
+| 256 | Decryption |  32.00 KB | 1024 | 92.022003 |
+| 256 | Encryption |  32.00 KB | 2048 | 93.998263 |
+| 256 | Decryption |  32.00 KB | 2048 | 93.768366 |
+| 256 | Encryption |  32.00 KB | 4096 | 94.853668 |
+| 256 | Decryption |  32.00 KB | 4096 | 94.702807 |
+| 256 | Encryption |  32.00 KB | 8192 | 95.292085 |
+| 256 | Decryption |  32.00 KB | 8192 | 95.180244 |
+| 256 | Encryption |  32.00 KB | 16384 | 95.582904 |
+| 256 | Decryption |  32.00 KB | 16384 | 95.331851 |
+| 128 | Encryption |  512.00 B | 256 | 71.175985 |
+| 128 | Decryption |  512.00 B | 256 | 73.136327 |
+| 128 | Encryption |  1024.00 B | 256 | 81.770768 |
+| 128 | Decryption |  1024.00 B | 256 | 83.404602 |
+| 128 | Encryption |  1024.00 B | 512 | 89.745837 |
+| 128 | Decryption |  1024.00 B | 512 | 89.681975 |
+| 128 | Encryption |  2.00 KB | 256 | 87.803963 |
+| 128 | Decryption |  2.00 KB | 256 | 88.280619 |
+| 128 | Encryption |  2.00 KB | 512 | 95.311227 |
+| 128 | Decryption |  2.00 KB | 512 | 94.481287 |
+| 128 | Encryption |  2.00 KB | 1024 | 99.005952 |
+| 128 | Decryption |  2.00 KB | 1024 | 99.020911 |
+| 128 | Encryption |  4.00 KB | 256 | 90.281164 |
+| 128 | Decryption |  4.00 KB | 256 | 90.629494 |
+| 128 | Encryption |  4.00 KB | 512 | 98.154070 |
+| 128 | Decryption |  4.00 KB | 512 | 97.707739 |
+| 128 | Encryption |  4.00 KB | 1024 | 102.183658 |
+| 128 | Decryption |  4.00 KB | 1024 | 102.016641 |
+| 128 | Encryption |  4.00 KB | 2048 | 104.400742 |
+| 128 | Decryption |  4.00 KB | 2048 | 104.409059 |
+| 128 | Encryption |  8.00 KB | 256 | 88.886176 |
+| 128 | Decryption |  8.00 KB | 256 | 89.336005 |
+| 128 | Encryption |  8.00 KB | 512 | 96.750311 |
+| 128 | Decryption |  8.00 KB | 512 | 96.268169 |
+| 128 | Encryption |  8.00 KB | 1024 | 99.870088 |
+| 128 | Decryption |  8.00 KB | 1024 | 100.119160 |
+| 128 | Encryption |  8.00 KB | 2048 | 102.466043 |
+| 128 | Decryption |  8.00 KB | 2048 | 101.998381 |
+| 128 | Encryption |  8.00 KB | 4096 | 103.297803 |
+| 128 | Decryption |  8.00 KB | 4096 | 103.442507 |
+| 128 | Encryption |  16.00 KB | 256 | 88.317350 |
+| 128 | Decryption |  16.00 KB | 256 | 88.468314 |
+| 128 | Encryption |  16.00 KB | 512 | 95.530220 |
+| 128 | Decryption |  16.00 KB | 512 | 95.393427 |
+| 128 | Encryption |  16.00 KB | 1024 | 99.408993 |
+| 128 | Decryption |  16.00 KB | 1024 | 99.221802 |
+| 128 | Encryption |  16.00 KB | 2048 | 101.498212 |
+| 128 | Decryption |  16.00 KB | 2048 | 101.227579 |
+| 128 | Encryption |  16.00 KB | 4096 | 102.437013 |
+| 128 | Decryption |  16.00 KB | 4096 | 102.402800 |
+| 128 | Encryption |  16.00 KB | 8192 | 103.212598 |
+| 128 | Decryption |  16.00 KB | 8192 | 102.762881 |
+| 128 | Encryption |  32.00 KB | 256 | 88.647890 |
+| 128 | Decryption |  32.00 KB | 256 | 88.764131 |
+| 128 | Encryption |  32.00 KB | 512 | 95.787571 |
+| 128 | Decryption |  32.00 KB | 512 | 95.711941 |
+| 128 | Encryption |  32.00 KB | 1024 | 99.702294 |
+| 128 | Decryption |  32.00 KB | 1024 | 99.609381 |
+| 128 | Encryption |  32.00 KB | 2048 | 101.840375 |
+| 128 | Decryption |  32.00 KB | 2048 | 101.646979 |
+| 128 | Encryption |  32.00 KB | 4096 | 102.917704 |
+| 128 | Decryption |  32.00 KB | 4096 | 102.593364 |
+| 128 | Encryption |  32.00 KB | 8192 | 103.419551 |
+| 128 | Decryption |  32.00 KB | 8192 | 103.226010 |
+| 128 | Encryption |  32.00 KB | 16384 | 103.658376 |
+| 128 | Decryption |  32.00 KB | 16384 | 103.615048 |
 
 ### SHA
 
@@ -547,20 +547,41 @@ Normalized MIPS/MHz:                         1.9474
 - CPU with operating speed  : R5F with 400MHZ 
 | SHA | Size | Performance (Mbps) | 
 |-----|------|-------------| 
-| 512 |  32.00 KB | 310.742587 |
-| 512 |  16.00 KB | 309.976469 |
-| 512 |  8.00 KB | 306.242991 |
-| 512 |  4.00 KB | 299.141866 |
-| 512 |  2.00 KB | 286.183406 |
-| 512 |  1024.00 B | 263.048888 |
-| 512 |  512.00 B | 225.768224 |
-| 256 |  32.00 KB | 300.894727 |
-| 256 |  16.00 KB | 300.104177 |
-| 256 |  8.00 KB | 297.394126 |
-| 256 |  4.00 KB | 292.206171 |
-| 256 |  2.00 KB | 282.263761 |
-| 256 |  1024.00 B | 264.535400 |
-| 256 |  512.00 B | 235.030842 |
+| 512 |  32.00 KB | 310.749954 |
+| 512 |  16.00 KB | 309.442248 |
+| 512 |  8.00 KB | 305.999907 |
+| 512 |  4.00 KB | 298.637503 |
+| 512 |  2.00 KB | 285.336120 |
+| 512 |  1024.00 B | 262.374890 |
+| 512 |  512.00 B | 224.931356 |
+| 256 |  32.00 KB | 300.071543 |
+| 256 |  16.00 KB | 298.961054 |
+| 256 |  8.00 KB | 296.147676 |
+| 256 |  4.00 KB | 291.102918 |
+| 256 |  2.00 KB | 281.234176 |
+| 256 |  1024.00 B | 262.648285 |
+| 256 |  512.00 B | 233.323839 |
+| 384 |  32.00 KB | 310.919496 |
+| 384 |  16.00 KB | 309.562835 |
+| 384 |  8.00 KB | 304.556544 |
+| 384 |  4.00 KB | 298.773649 |
+| 384 |  2.00 KB | 285.584800 |
+| 384 |  1024.00 B | 262.353883 |
+| 384 |  512.00 B | 224.315444 |
+| 224 |  32.00 KB | 311.091069 |
+| 224 |  16.00 KB | 309.676200 |
+| 224 |  8.00 KB | 304.411543 |
+| 224 |  4.00 KB | 299.381010 |
+| 224 |  2.00 KB | 286.608939 |
+| 224 |  1024.00 B | 264.087685 |
+| 224 |  512.00 B | 227.523955 |
+| 1 |  32.00 KB | 311.432933 |
+| 1 |  16.00 KB | 309.504357 |
+| 1 |  8.00 KB | 306.071362 |
+| 1 |  4.00 KB | 298.800894 |
+| 1 |  2.00 KB | 284.765795 |
+| 1 |  1024.00 B | 262.353883 |
+| 1 |  512.00 B | 224.131327 |
 
 ### AES CTR
 
@@ -571,118 +592,118 @@ Normalized MIPS/MHz:                         1.9474
 - CPU with operating speed  : R5F with 400MHZ 
 | Key Length | operation  | Size | Stream Size | Performance (Mbps) | 
 |------------|------------|------|-------------|--------------------| 
-| 256 | Encryption |  512.00 B | 256 | 69.867804 |
-| 256 | Decryption |  512.00 B | 256 | 76.428605 |
-| 256 | Encryption |  1024.00 B | 256 | 84.597511 |
-| 256 | Decryption |  1024.00 B | 256 | 84.860413 |
-| 256 | Encryption |  1024.00 B | 512 | 87.554107 |
-| 256 | Decryption |  1024.00 B | 512 | 87.989044 |
-| 256 | Encryption |  2.00 KB | 256 | 88.541821 |
-| 256 | Decryption |  2.00 KB | 256 | 90.230202 |
-| 256 | Encryption |  2.00 KB | 512 | 92.848238 |
-| 256 | Decryption |  2.00 KB | 512 | 92.875870 |
-| 256 | Encryption |  2.00 KB | 1024 | 93.907262 |
-| 256 | Decryption |  2.00 KB | 1024 | 94.059562 |
-| 256 | Encryption |  4.00 KB | 256 | 91.482174 |
-| 256 | Decryption |  4.00 KB | 256 | 92.228883 |
-| 256 | Encryption |  4.00 KB | 512 | 95.370869 |
-| 256 | Decryption |  4.00 KB | 512 | 95.015513 |
-| 256 | Encryption |  4.00 KB | 1024 | 96.909473 |
-| 256 | Decryption |  4.00 KB | 1024 | 96.700702 |
-| 256 | Encryption |  4.00 KB | 2048 | 97.669151 |
-| 256 | Decryption |  4.00 KB | 2048 | 97.781359 |
-| 256 | Encryption |  8.00 KB | 256 | 90.380770 |
-| 256 | Decryption |  8.00 KB | 256 | 90.745574 |
-| 256 | Encryption |  8.00 KB | 512 | 93.436651 |
-| 256 | Decryption |  8.00 KB | 512 | 93.350141 |
-| 256 | Encryption |  8.00 KB | 1024 | 94.663479 |
-| 256 | Decryption |  8.00 KB | 1024 | 94.970764 |
-| 256 | Encryption |  8.00 KB | 2048 | 95.379197 |
-| 256 | Decryption |  8.00 KB | 2048 | 95.691153 |
-| 256 | Encryption |  8.00 KB | 4096 | 95.818469 |
-| 256 | Decryption |  8.00 KB | 4096 | 95.904704 |
-| 256 | Encryption |  16.00 KB | 256 | 89.921311 |
-| 256 | Decryption |  16.00 KB | 256 | 89.967293 |
-| 256 | Encryption |  16.00 KB | 512 | 92.845278 |
-| 256 | Decryption |  16.00 KB | 512 | 92.602248 |
-| 256 | Encryption |  16.00 KB | 1024 | 94.071714 |
-| 256 | Decryption |  16.00 KB | 1024 | 93.979307 |
-| 256 | Encryption |  16.00 KB | 2048 | 94.838826 |
-| 256 | Decryption |  16.00 KB | 2048 | 94.777792 |
-| 256 | Encryption |  16.00 KB | 4096 | 95.268623 |
-| 256 | Decryption |  16.00 KB | 4096 | 95.048931 |
-| 256 | Encryption |  16.00 KB | 8192 | 95.451781 |
-| 256 | Decryption |  16.00 KB | 8192 | 95.060994 |
-| 256 | Encryption |  32.00 KB | 256 | 90.141155 |
-| 256 | Decryption |  32.00 KB | 256 | 90.259250 |
-| 256 | Encryption |  32.00 KB | 512 | 92.974361 |
-| 256 | Decryption |  32.00 KB | 512 | 92.902695 |
-| 256 | Encryption |  32.00 KB | 1024 | 94.443163 |
-| 256 | Decryption |  32.00 KB | 1024 | 94.247753 |
-| 256 | Encryption |  32.00 KB | 2048 | 95.075819 |
-| 256 | Decryption |  32.00 KB | 2048 | 94.977301 |
-| 256 | Encryption |  32.00 KB | 4096 | 95.404884 |
-| 256 | Decryption |  32.00 KB | 4096 | 95.274163 |
-| 256 | Encryption |  32.00 KB | 8192 | 95.628843 |
-| 256 | Decryption |  32.00 KB | 8192 | 95.582294 |
-| 256 | Encryption |  32.00 KB | 16384 | 95.673167 |
-| 256 | Decryption |  32.00 KB | 16384 | 95.651523 |
-| 128 | Encryption |  512.00 B | 256 | 77.239299 |
-| 128 | Decryption |  512.00 B | 256 | 80.566483 |
-| 128 | Encryption |  1024.00 B | 256 | 90.724846 |
-| 128 | Decryption |  1024.00 B | 256 | 91.753703 |
-| 128 | Encryption |  1024.00 B | 512 | 94.716152 |
-| 128 | Decryption |  1024.00 B | 512 | 95.007248 |
-| 128 | Encryption |  2.00 KB | 256 | 95.483420 |
-| 128 | Decryption |  2.00 KB | 256 | 97.445505 |
-| 128 | Encryption |  2.00 KB | 512 | 99.538275 |
-| 128 | Decryption |  2.00 KB | 512 | 100.376781 |
-| 128 | Encryption |  2.00 KB | 1024 | 102.224302 |
-| 128 | Decryption |  2.00 KB | 1024 | 102.342432 |
-| 128 | Encryption |  4.00 KB | 256 | 99.817989 |
-| 128 | Decryption |  4.00 KB | 256 | 100.135223 |
-| 128 | Encryption |  4.00 KB | 512 | 103.274607 |
-| 128 | Decryption |  4.00 KB | 512 | 103.493146 |
-| 128 | Encryption |  4.00 KB | 1024 | 105.233072 |
-| 128 | Decryption |  4.00 KB | 1024 | 104.824056 |
-| 128 | Encryption |  4.00 KB | 2048 | 106.278329 |
-| 128 | Decryption |  4.00 KB | 2048 | 106.246454 |
-| 128 | Encryption |  8.00 KB | 256 | 97.475217 |
-| 128 | Decryption |  8.00 KB | 256 | 97.820765 |
-| 128 | Encryption |  8.00 KB | 512 | 101.474049 |
-| 128 | Decryption |  8.00 KB | 512 | 101.142826 |
-| 128 | Encryption |  8.00 KB | 1024 | 102.692030 |
-| 128 | Decryption |  8.00 KB | 1024 | 102.812858 |
-| 128 | Encryption |  8.00 KB | 2048 | 103.604401 |
-| 128 | Decryption |  8.00 KB | 2048 | 103.724103 |
-| 128 | Encryption |  8.00 KB | 4096 | 104.098100 |
-| 128 | Decryption |  8.00 KB | 4096 | 104.246300 |
-| 128 | Encryption |  16.00 KB | 256 | 97.104756 |
-| 128 | Decryption |  16.00 KB | 256 | 97.264005 |
-| 128 | Encryption |  16.00 KB | 512 | 100.304959 |
-| 128 | Decryption |  16.00 KB | 512 | 100.234389 |
-| 128 | Encryption |  16.00 KB | 1024 | 101.941661 |
-| 128 | Decryption |  16.00 KB | 1024 | 101.777804 |
-| 128 | Encryption |  16.00 KB | 2048 | 102.830603 |
-| 128 | Decryption |  16.00 KB | 2048 | 102.518938 |
-| 128 | Encryption |  16.00 KB | 4096 | 103.176646 |
-| 128 | Decryption |  16.00 KB | 4096 | 103.164465 |
-| 128 | Encryption |  16.00 KB | 8192 | 103.425774 |
-| 128 | Decryption |  16.00 KB | 8192 | 103.284779 |
-| 128 | Encryption |  32.00 KB | 256 | 97.359190 |
-| 128 | Decryption |  32.00 KB | 256 | 97.539594 |
-| 128 | Encryption |  32.00 KB | 512 | 100.634378 |
-| 128 | Decryption |  32.00 KB | 512 | 100.607921 |
-| 128 | Encryption |  32.00 KB | 1024 | 102.263781 |
-| 128 | Decryption |  32.00 KB | 1024 | 102.218124 |
-| 128 | Encryption |  32.00 KB | 2048 | 103.160608 |
-| 128 | Decryption |  32.00 KB | 2048 | 102.895385 |
-| 128 | Encryption |  32.00 KB | 4096 | 103.528501 |
-| 128 | Decryption |  32.00 KB | 4096 | 103.276031 |
-| 128 | Encryption |  32.00 KB | 8192 | 103.780565 |
-| 128 | Decryption |  32.00 KB | 8192 | 103.617915 |
-| 128 | Encryption |  32.00 KB | 16384 | 103.879883 |
-| 128 | Decryption |  32.00 KB | 16384 | 103.807689 |
+| 256 | Encryption |  512.00 B | 256 | 63.808077 |
+| 256 | Decryption |  512.00 B | 256 | 69.633219 |
+| 256 | Encryption |  1024.00 B | 256 | 75.484911 |
+| 256 | Decryption |  1024.00 B | 256 | 77.121137 |
+| 256 | Encryption |  1024.00 B | 512 | 82.898199 |
+| 256 | Decryption |  1024.00 B | 512 | 83.273189 |
+| 256 | Encryption |  2.00 KB | 256 | 81.643433 |
+| 256 | Decryption |  2.00 KB | 256 | 82.041010 |
+| 256 | Encryption |  2.00 KB | 512 | 88.174908 |
+| 256 | Decryption |  2.00 KB | 512 | 87.466467 |
+| 256 | Encryption |  2.00 KB | 1024 | 91.523057 |
+| 256 | Decryption |  2.00 KB | 1024 | 91.514111 |
+| 256 | Encryption |  4.00 KB | 256 | 83.086851 |
+| 256 | Decryption |  4.00 KB | 256 | 84.308025 |
+| 256 | Encryption |  4.00 KB | 512 | 90.558738 |
+| 256 | Decryption |  4.00 KB | 512 | 90.849986 |
+| 256 | Encryption |  4.00 KB | 1024 | 94.435679 |
+| 256 | Decryption |  4.00 KB | 1024 | 94.102781 |
+| 256 | Encryption |  4.00 KB | 2048 | 96.259685 |
+| 256 | Decryption |  4.00 KB | 2048 | 95.948933 |
+| 256 | Encryption |  8.00 KB | 256 | 83.329837 |
+| 256 | Decryption |  8.00 KB | 256 | 82.841089 |
+| 256 | Encryption |  8.00 KB | 512 | 88.974269 |
+| 256 | Decryption |  8.00 KB | 512 | 89.215606 |
+| 256 | Encryption |  8.00 KB | 1024 | 92.608137 |
+| 256 | Decryption |  8.00 KB | 1024 | 92.375133 |
+| 256 | Encryption |  8.00 KB | 2048 | 94.038642 |
+| 256 | Decryption |  8.00 KB | 2048 | 94.195769 |
+| 256 | Encryption |  8.00 KB | 4096 | 95.347281 |
+| 256 | Decryption |  8.00 KB | 4096 | 94.970764 |
+| 256 | Encryption |  16.00 KB | 256 | 82.529818 |
+| 256 | Decryption |  16.00 KB | 256 | 82.562439 |
+| 256 | Encryption |  16.00 KB | 512 | 88.721021 |
+| 256 | Decryption |  16.00 KB | 512 | 88.269917 |
+| 256 | Encryption |  16.00 KB | 1024 | 92.022164 |
+| 256 | Decryption |  16.00 KB | 1024 | 91.625423 |
+| 256 | Encryption |  16.00 KB | 2048 | 93.628040 |
+| 256 | Decryption |  16.00 KB | 2048 | 93.498304 |
+| 256 | Encryption |  16.00 KB | 4096 | 94.468008 |
+| 256 | Decryption |  16.00 KB | 4096 | 94.357837 |
+| 256 | Encryption |  16.00 KB | 8192 | 95.074095 |
+| 256 | Decryption |  16.00 KB | 8192 | 94.936026 |
+| 256 | Encryption |  32.00 KB | 256 | 82.706617 |
+| 256 | Decryption |  32.00 KB | 256 | 82.732981 |
+| 256 | Encryption |  32.00 KB | 512 | 88.780214 |
+| 256 | Decryption |  32.00 KB | 512 | 88.740392 |
+| 256 | Encryption |  32.00 KB | 1024 | 92.142004 |
+| 256 | Decryption |  32.00 KB | 1024 | 91.983740 |
+| 256 | Encryption |  32.00 KB | 2048 | 93.895994 |
+| 256 | Decryption |  32.00 KB | 2048 | 93.777087 |
+| 256 | Encryption |  32.00 KB | 4096 | 94.860447 |
+| 256 | Decryption |  32.00 KB | 4096 | 94.642631 |
+| 256 | Encryption |  32.00 KB | 8192 | 95.286110 |
+| 256 | Decryption |  32.00 KB | 8192 | 95.169532 |
+| 256 | Encryption |  32.00 KB | 16384 | 95.536661 |
+| 256 | Decryption |  32.00 KB | 16384 | 95.386312 |
+| 128 | Encryption |  512.00 B | 256 | 70.387077 |
+| 128 | Decryption |  512.00 B | 256 | 73.254046 |
+| 128 | Encryption |  1024.00 B | 256 | 80.582333 |
+| 128 | Decryption |  1024.00 B | 256 | 83.129535 |
+| 128 | Encryption |  1024.00 B | 512 | 89.400595 |
+| 128 | Decryption |  1024.00 B | 512 | 89.454287 |
+| 128 | Encryption |  2.00 KB | 256 | 86.742906 |
+| 128 | Decryption |  2.00 KB | 256 | 87.194157 |
+| 128 | Encryption |  2.00 KB | 512 | 94.872463 |
+| 128 | Decryption |  2.00 KB | 512 | 95.034803 |
+| 128 | Encryption |  2.00 KB | 1024 | 98.980532 |
+| 128 | Decryption |  2.00 KB | 1024 | 98.976047 |
+| 128 | Encryption |  4.00 KB | 256 | 89.051948 |
+| 128 | Decryption |  4.00 KB | 256 | 89.520882 |
+| 128 | Encryption |  4.00 KB | 512 | 97.753647 |
+| 128 | Decryption |  4.00 KB | 512 | 98.001421 |
+| 128 | Encryption |  4.00 KB | 1024 | 101.833551 |
+| 128 | Decryption |  4.00 KB | 1024 | 102.267372 |
+| 128 | Encryption |  4.00 KB | 2048 | 104.456487 |
+| 128 | Decryption |  4.00 KB | 2048 | 104.222261 |
+| 128 | Encryption |  8.00 KB | 256 | 88.517903 |
+| 128 | Decryption |  8.00 KB | 256 | 89.134005 |
+| 128 | Encryption |  8.00 KB | 512 | 96.074472 |
+| 128 | Decryption |  8.00 KB | 512 | 96.347425 |
+| 128 | Encryption |  8.00 KB | 1024 | 100.206419 |
+| 128 | Decryption |  8.00 KB | 1024 | 99.977117 |
+| 128 | Encryption |  8.00 KB | 2048 | 102.256202 |
+| 128 | Decryption |  8.00 KB | 2048 | 102.243041 |
+| 128 | Encryption |  8.00 KB | 4096 | 103.207925 |
+| 128 | Decryption |  8.00 KB | 4096 | 103.122664 |
+| 128 | Encryption |  16.00 KB | 256 | 88.354410 |
+| 128 | Decryption |  16.00 KB | 256 | 88.367217 |
+| 128 | Encryption |  16.00 KB | 512 | 95.498899 |
+| 128 | Decryption |  16.00 KB | 512 | 95.269315 |
+| 128 | Encryption |  16.00 KB | 1024 | 99.277603 |
+| 128 | Decryption |  16.00 KB | 1024 | 99.243213 |
+| 128 | Encryption |  16.00 KB | 2048 | 101.392021 |
+| 128 | Decryption |  16.00 KB | 2048 | 101.314040 |
+| 128 | Encryption |  16.00 KB | 4096 | 102.564263 |
+| 128 | Decryption |  16.00 KB | 4096 | 102.127925 |
+| 128 | Encryption |  16.00 KB | 8192 | 103.114957 |
+| 128 | Decryption |  16.00 KB | 8192 | 102.791088 |
+| 128 | Encryption |  32.00 KB | 256 | 88.368557 |
+| 128 | Decryption |  32.00 KB | 256 | 88.661907 |
+| 128 | Encryption |  32.00 KB | 512 | 95.761765 |
+| 128 | Decryption |  32.00 KB | 512 | 95.658330 |
+| 128 | Encryption |  32.00 KB | 1024 | 99.643078 |
+| 128 | Decryption |  32.00 KB | 1024 | 99.541487 |
+| 128 | Encryption |  32.00 KB | 2048 | 101.676942 |
+| 128 | Decryption |  32.00 KB | 2048 | 101.649935 |
+| 128 | Encryption |  32.00 KB | 4096 | 102.808019 |
+| 128 | Decryption |  32.00 KB | 4096 | 102.747777 |
+| 128 | Encryption |  32.00 KB | 8192 | 103.300856 |
+| 128 | Decryption |  32.00 KB | 8192 | 103.357877 |
+| 128 | Encryption |  32.00 KB | 16384 | 103.699689 |
+| 128 | Decryption |  32.00 KB | 16384 | 103.529932 |
 
 ### AES CTR
 
@@ -693,34 +714,34 @@ Normalized MIPS/MHz:                         1.9474
 - CPU with operating speed  : R5F with 400MHZ 
 | Key Length | operation  | Size | Performance (Mbps) | 
 |-------------|------------|------|-------------| 
-| 256 | Encryption |  32.00 KB | 95.857536 |
-| 256 | Decryption |  32.00 KB | 95.736060 |
-| 256 | Encryption |  16.00 KB | 95.511251 |
-| 256 | Decryption |  16.00 KB | 95.387353 |
-| 256 | Encryption |  8.00 KB | 95.842291 |
-| 256 | Decryption |  8.00 KB | 95.401065 |
-| 256 | Encryption |  4.00 KB | 96.981177 |
-| 256 | Decryption |  4.00 KB | 97.805437 |
-| 256 | Encryption |  2.00 KB | 95.975631 |
-| 256 | Decryption |  2.00 KB | 96.301412 |
-| 256 | Encryption |  1024.00 B | 91.684387 |
-| 256 | Decryption |  1024.00 B | 91.982933 |
-| 256 | Encryption |  512.00 B | 84.098142 |
-| 256 | Decryption |  512.00 B | 84.397054 |
-| 128 | Encryption |  32.00 KB | 103.931158 |
-| 128 | Decryption |  32.00 KB | 103.923020 |
-| 128 | Encryption |  16.00 KB | 103.411086 |
-| 128 | Decryption |  16.00 KB | 103.722256 |
-| 128 | Encryption |  8.00 KB | 103.780771 |
-| 128 | Decryption |  8.00 KB | 104.060497 |
-| 128 | Encryption |  4.00 KB | 105.781709 |
-| 128 | Decryption |  4.00 KB | 106.480361 |
-| 128 | Encryption |  2.00 KB | 104.320143 |
-| 128 | Decryption |  2.00 KB | 104.889486 |
-| 128 | Encryption |  1024.00 B | 98.847662 |
-| 128 | Decryption |  1024.00 B | 99.339114 |
-| 128 | Encryption |  512.00 B | 89.854119 |
-| 128 | Decryption |  512.00 B | 91.017166 |
+| 256 | Encryption |  32.00 KB | 95.693686 |
+| 256 | Decryption |  32.00 KB | 95.692987 |
+| 256 | Encryption |  16.00 KB | 95.646289 |
+| 256 | Decryption |  16.00 KB | 95.364797 |
+| 256 | Encryption |  8.00 KB | 94.962507 |
+| 256 | Decryption |  8.00 KB | 95.839137 |
+| 256 | Encryption |  4.00 KB | 97.179632 |
+| 256 | Decryption |  4.00 KB | 97.634229 |
+| 256 | Encryption |  2.00 KB | 95.413913 |
+| 256 | Decryption |  2.00 KB | 95.873137 |
+| 256 | Encryption |  1024.00 B | 90.724846 |
+| 256 | Decryption |  1024.00 B | 90.669618 |
+| 256 | Encryption |  512.00 B | 82.034849 |
+| 256 | Decryption |  512.00 B | 82.055391 |
+| 128 | Encryption |  32.00 KB | 103.864551 |
+| 128 | Decryption |  32.00 KB | 103.877310 |
+| 128 | Encryption |  16.00 KB | 103.292308 |
+| 128 | Decryption |  16.00 KB | 103.718768 |
+| 128 | Encryption |  8.00 KB | 103.152286 |
+| 128 | Decryption |  8.00 KB | 103.988671 |
+| 128 | Encryption |  4.00 KB | 105.517719 |
+| 128 | Decryption |  4.00 KB | 105.941594 |
+| 128 | Encryption |  2.00 KB | 103.170555 |
+| 128 | Decryption |  2.00 KB | 103.858893 |
+| 128 | Encryption |  1024.00 B | 96.975437 |
+| 128 | Decryption |  1024.00 B | 97.911375 |
+| 128 | Encryption |  512.00 B | 88.199828 |
+| 128 | Decryption |  512.00 B | 88.595685 |
 
 ### HMAC SHA
 
@@ -731,20 +752,20 @@ Normalized MIPS/MHz:                         1.9474
 - CPU with operating speed  : R5F with 400MHZ 
 | SHA | Size | Performance (Mbps) | 
 |-----|------|-------------| 
-| 512 |  32.00 KB | 308.784329 |
-| 512 |  16.00 KB | 304.857598 |
-| 512 |  8.00 KB | 295.640014 |
-| 512 |  4.00 KB | 282.397552 |
-| 512 |  2.00 KB | 256.480902 |
-| 512 |  1024.00 B | 217.035369 |
-| 512 |  512.00 B | 165.645536 |
-| 256 |  32.00 KB | 299.569177 |
-| 256 |  16.00 KB | 296.325100 |
-| 256 |  8.00 KB | 289.042274 |
-| 256 |  4.00 KB | 278.983440 |
-| 256 |  2.00 KB | 258.933228 |
-| 256 |  1024.00 B | 227.066731 |
-| 256 |  512.00 B | 181.379387 |
+| 512 |  32.00 KB | 308.312212 |
+| 512 |  16.00 KB | 305.034967 |
+| 512 |  8.00 KB | 296.898997 |
+| 512 |  4.00 KB | 282.202988 |
+| 512 |  2.00 KB | 256.822635 |
+| 512 |  1024.00 B | 217.756512 |
+| 512 |  512.00 B | 166.639544 |
+| 256 |  32.00 KB | 298.425022 |
+| 256 |  16.00 KB | 295.756755 |
+| 256 |  8.00 KB | 289.873278 |
+| 256 |  4.00 KB | 277.330625 |
+| 256 |  2.00 KB | 260.156405 |
+| 256 |  1024.00 B | 228.794861 |
+| 256 |  512.00 B | 184.317696 |
 
 ### AES CMAC
 
@@ -755,20 +776,20 @@ Normalized MIPS/MHz:                         1.9474
 - CPU with operating speed  : R5F with 400MHZ 
 | Key Length | Size | Performance (Mbps) | 
 |------------|------|--------------------| 
-| 256 |  32.00 KB | 248.978041 |
-| 256 |  16.00 KB | 246.235928 |
-| 256 |  8.00 KB | 247.651438 |
-| 256 |  4.00 KB | 229.507967 |
-| 256 |  2.00 KB | 199.531131 |
-| 256 |  1024.00 B | 157.281367 |
-| 256 |  512.00 B | 111.010231 |
-| 128 |  32.00 KB | 250.275916 |
-| 128 |  16.00 KB | 252.681093 |
-| 128 |  8.00 KB | 248.546046 |
-| 128 |  4.00 KB | 230.521114 |
-| 128 |  2.00 KB | 200.471078 |
-| 128 |  1024.00 B | 158.590650 |
-| 128 |  512.00 B | 112.188442 |
+| 256 |  32.00 KB | 246.805065 |
+| 256 |  16.00 KB | 251.438985 |
+| 256 |  8.00 KB | 246.059116 |
+| 256 |  4.00 KB | 227.856199 |
+| 256 |  2.00 KB | 196.227319 |
+| 256 |  1024.00 B | 153.343629 |
+| 256 |  512.00 B | 106.770935 |
+| 128 |  32.00 KB | 252.530784 |
+| 128 |  16.00 KB | 249.220663 |
+| 128 |  8.00 KB | 247.060930 |
+| 128 |  4.00 KB | 228.627246 |
+| 128 |  2.00 KB | 197.451116 |
+| 128 |  1024.00 B | 154.887502 |
+| 128 |  512.00 B | 108.138077 |
 
 ### AES CMAC
 
@@ -779,48 +800,48 @@ Normalized MIPS/MHz:                         1.9474
 - CPU with operating speed  : R5F with 400MHZ 
 | Key Length | Input Data Size   | Stream Size        | Performance (Mbps) | 
 |------------|-------------------|--------------------|--------------------| 
-| 256        |      32.00 KB     |        512        |      203.124225      |
-| 256        |      32.00 KB     |        1024        |      225.010032      |
-| 256        |      32.00 KB     |        2048        |      235.979746      |
-| 256        |      32.00 KB     |        4096        |      243.747181      |
-| 256        |      32.00 KB     |        8192        |      247.522827      |
-| 256        |      32.00 KB     |        16384        |      246.235928      |
-| 256        |      16.00 KB     |        512        |      208.398124      |
-| 256        |      16.00 KB     |        1024        |      228.649181      |
-| 256        |      16.00 KB     |        2048        |      242.415051      |
-| 256        |      16.00 KB     |        4096        |      249.191049      |
-| 256        |      16.00 KB     |        8192        |      252.854139      |
-| 256        |      8.00 KB     |        512        |      202.418421      |
-| 256        |      8.00 KB     |        1024        |      224.188831      |
-| 256        |      8.00 KB     |        2048        |      236.572842      |
-| 256        |      8.00 KB     |        4096        |      241.919528      |
-| 256        |      4.00 KB     |        512        |      189.585744      |
-| 256        |      4.00 KB     |        1024        |      207.077856      |
-| 256        |      4.00 KB     |        2048        |      219.404084      |
-| 256        |      2.00 KB     |        512        |      167.328806      |
-| 256        |      2.00 KB     |        1024        |      183.440631      |
-| 256        |      1024.00 B     |        512        |      136.124958      |
-| 128        |      32.00 KB     |        512        |      205.124915      |
-| 128        |      32.00 KB     |        1024        |      225.526405      |
-| 128        |      32.00 KB     |        2048        |      236.095575      |
-| 128        |      32.00 KB     |        4096        |      243.047739      |
-| 128        |      32.00 KB     |        8192        |      246.482502      |
-| 128        |      32.00 KB     |        16384        |      248.892940      |
-| 128        |      16.00 KB     |        512        |      202.615551      |
-| 128        |      16.00 KB     |        1024        |      226.331558      |
-| 128        |      16.00 KB     |        2048        |      242.158647      |
-| 128        |      16.00 KB     |        4096        |      249.384255      |
-| 128        |      16.00 KB     |        8192        |      253.100712      |
-| 128        |      8.00 KB     |        512        |      202.243516      |
-| 128        |      8.00 KB     |        1024        |      224.225265      |
-| 128        |      8.00 KB     |        2048        |      237.099210      |
-| 128        |      8.00 KB     |        4096        |      242.353420      |
-| 128        |      4.00 KB     |        512        |      190.315227      |
-| 128        |      4.00 KB     |        1024        |      209.473886      |
-| 128        |      4.00 KB     |        2048        |      218.580839      |
-| 128        |      2.00 KB     |        512        |      168.109994      |
-| 128        |      2.00 KB     |        1024        |      184.400675      |
-| 128        |      1024.00 B     |        512        |      136.721325      |
+| 256        |      32.00 KB     |        512        |      189.064106      |
+| 256        |      32.00 KB     |        1024        |      215.267376      |
+| 256        |      32.00 KB     |        2048        |      231.287883      |
+| 256        |      32.00 KB     |        4096        |      241.582324      |
+| 256        |      32.00 KB     |        8192        |      244.873672      |
+| 256        |      32.00 KB     |        16384        |      247.090039      |
+| 256        |      16.00 KB     |        512        |      186.948600      |
+| 256        |      16.00 KB     |        1024        |      217.747469      |
+| 256        |      16.00 KB     |        2048        |      233.843135      |
+| 256        |      16.00 KB     |        4096        |      245.188022      |
+| 256        |      16.00 KB     |        8192        |      250.039584      |
+| 256        |      8.00 KB     |        512        |      185.872910      |
+| 256        |      8.00 KB     |        1024        |      212.903645      |
+| 256        |      8.00 KB     |        2048        |      229.829914      |
+| 256        |      8.00 KB     |        4096        |      238.881700      |
+| 256        |      4.00 KB     |        512        |      175.272124      |
+| 256        |      4.00 KB     |        1024        |      198.485674      |
+| 256        |      4.00 KB     |        2048        |      212.765405      |
+| 256        |      2.00 KB     |        512        |      155.313300      |
+| 256        |      2.00 KB     |        1024        |      174.121898      |
+| 256        |      1024.00 B     |        512        |      126.629826      |
+| 128        |      32.00 KB     |        512        |      189.698928      |
+| 128        |      32.00 KB     |        1024        |      215.617070      |
+| 128        |      32.00 KB     |        2048        |      230.784942      |
+| 128        |      32.00 KB     |        4096        |      239.802775      |
+| 128        |      32.00 KB     |        8192        |      244.036492      |
+| 128        |      32.00 KB     |        16384        |      250.248440      |
+| 128        |      16.00 KB     |        512        |      187.897989      |
+| 128        |      16.00 KB     |        1024        |      216.186973      |
+| 128        |      16.00 KB     |        2048        |      236.201941      |
+| 128        |      16.00 KB     |        4096        |      245.458929      |
+| 128        |      16.00 KB     |        8192        |      251.396787      |
+| 128        |      8.00 KB     |        512        |      186.937268      |
+| 128        |      8.00 KB     |        1024        |      212.938233      |
+| 128        |      8.00 KB     |        2048        |      229.692976      |
+| 128        |      8.00 KB     |        4096        |      239.162842      |
+| 128        |      4.00 KB     |        512        |      175.405821      |
+| 128        |      4.00 KB     |        1024        |      199.288429      |
+| 128        |      4.00 KB     |        2048        |      213.350696      |
+| 128        |      2.00 KB     |        512        |      155.767357      |
+| 128        |      2.00 KB     |        1024        |      172.986670      |
+| 128        |      1024.00 B     |        512        |      127.244486      |
 
 ### MATHLIB
 
@@ -831,14 +852,14 @@ Normalized MIPS/MHz:                         1.9474
 - The max error for each operation between the optimized Mathlib mcusdk functions and the compiler mathlib version is printed 
 Function	| Err		| Max Cycles Mathlib (mcusdk) 	| avg cycles Mathlib (mcusdk) 	| max cycles mathlib (clang) 	| avg cycles mathlib (clang) 	|
 ----------------|---------------|-----------------------|-----------------------|-----------------------|-----------------------|
-sin 		|0.0000007150	| 52			| 52.048000 		| 493			| 276.440002		|
-cos  		|0.0000002870	| 65			| 65.082001 		| 497			| 277.664001		|
-sincos sin  	|0.0000001790	| 79			| 78.958000 		| 477			| 275.514008		|
+sin 		|0.0000007150	| 52			| 52.051998 		| 493			| 276.477997		|
+cos  		|0.0000002870	| 65			| 65.082001 		| 497			| 277.644012		|
+sincos sin  	|0.0000001790	| 79			| 78.998001 		| 467			| 275.503998		|
 sincos cos	|0.0000001900	|			|			|			|			|
-asin 		|0.0000003430	| 74			| 74.008003 		| 580			| 428.794006		|
-acos 		|0.0000004770	| 76			| 76.000000 		| 818			| 384.067993		|
-atan 		|0.0000005360	| 80			| 80.019997 		| 719			| 371.600006		|
-atan2 		|0.0000007150	| 117			| 104.680000 		| 733			| 480.196014		|
+asin 		|0.0000003430	| 74			| 74.008003 		| 579			| 428.769989		|
+acos 		|0.0000004770	| 76			| 76.000000 		| 818			| 384.003998		|
+atan 		|0.0000005360	| 80			| 80.019997 		| 518			| 370.962006		|
+atan2 		|0.0000007150	| 117			| 104.646004 		| 860			| 480.273987		|
 
 ### Ethernet Performance
 
@@ -852,16 +873,16 @@ CPU with operating speed  : R5F with 400MHZ
 
 | Size(KB) | Time(us) | Throughput(Mbps) |
 |----------|----------|------------------|
-|        1 |      921 |         8.686211 |
-|        2 |     1828 |         8.752735 |
+|        1 |      920 |         8.695652 |
+|        2 |     1829 |         8.747950 |
 |        4 |     3656 |         8.752735 |
-|        8 |     7301 |         8.765922 |
-|       16 |    14597 |         8.768925 |
-|       32 |    29186 |         8.771329 |
-|       64 |    58366 |         8.772230 |
+|        8 |     7304 |         8.762322 |
+|       16 |    14595 |         8.770127 |
+|       32 |    29184 |         8.771930 |
+|       64 |    58364 |         8.772531 |
 |      128 |   116724 |         8.772832 |
-|      256 |   233443 |         8.773020 |
-|      512 |   466878 |         8.773170 |
+|      256 |   233438 |         8.773207 |
+|      512 |   466873 |         8.773264 |
 
 #### DMA Read
 
@@ -871,11 +892,11 @@ CPU with operating speed  : R5F with 400MHZ
 |----------|----------|------------------|
 |        1 |       73 |       109.589041 |
 |        2 |      128 |       125.000000 |
-|        4 |      253 |       126.482213 |
+|        4 |      254 |       125.984252 |
 |        8 |      494 |       129.554656 |
-|       16 |      973 |       131.551901 |
-|       32 |     1926 |       132.917965 |
-|       64 |     3840 |       133.333333 |
-|      128 |     7664 |       133.611691 |
-|      256 |    15316 |       133.716375 |
+|       16 |      975 |       131.282051 |
+|       32 |     1925 |       132.987013 |
+|       64 |     3839 |       133.368065 |
+|      128 |     7671 |       133.489767 |
+|      256 |    15317 |       133.707645 |
 |      512 |    30623 |       133.755674 |
