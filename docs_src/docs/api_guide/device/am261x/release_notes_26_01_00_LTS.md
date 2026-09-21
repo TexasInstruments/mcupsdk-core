@@ -1104,6 +1104,109 @@ ZCZ users must stay on SysConfig 1.27.0, since there is a compatibility issue wi
 
 SysConfig 1.28.0 introduces two new device variants, AM261x_ZEJ_400 and AM261x_ZNC_400, which can be selected in SysConfig to run at 400 MHz.
 
+#### Networking (Enet CPSW) - SysConfig Module Functions for 1.28.0 Migration
+
+When migrating to SysConfig 1.28.0, replace the entire content of `getEnetClockConfig`, `getClockEnableIds`, and `getClockFrequencies` in `source/networking/enet/core/sysconfig/networking/.meta/enet_cpsw/am261x/enet_cpsw_am261x.syscfg.js` with:
+
+```javascript
+function getEnetClockConfig(device_name)
+{
+    var enet_clock_config;
+
+    if((device_name == "AM261x_ZFG") || (device_name == "AM261x_ZCZ") ||
+       (device_name == "AM261x_ZNC") || (device_name == "AM261x_ZEJ"))
+    {
+enet_clock_config =
+    {
+
+    clockIds        : [ "SOC_RcmPeripheralId_CPTS", "SOC_RcmPeripheralId_CPSW_5_50_250"],
+    clockFrequencies: [
+        {
+            moduleId: "SOC_RcmPeripheralId_CPTS",
+            clkId   : "SOC_RcmPeripheralClockSource_SYS_CLK",
+            clkRate : 250000000,
+        },
+        {
+            moduleId: "SOC_RcmPeripheralId_CPSW_5_50_250",
+            clkId   : "SOC_RcmPeripheralClockSource_DPLL_CORE_HSDIV0_CLKOUT1",
+            clkRate : 500000000,
+        },
+    ],
+    }
+    }
+    else if((device_name == "AM261x_ZFG_400") || (device_name == "AM261x_ZCZ_400") ||
+            (device_name == "AM261x_ZNC_400") || (device_name == "AM261x_ZEJ_400"))
+    {
+enet_clock_config =
+    {
+
+    clockIds        : [ "SOC_RcmPeripheralId_CPTS", "SOC_RcmPeripheralId_CPSW_5_50_250"],
+    clockFrequencies: [
+        {
+            moduleId: "SOC_RcmPeripheralId_CPTS",
+            clkId   : "SOC_RcmPeripheralClockSource_SYS_CLK",
+            clkRate : 200000000,
+        },
+        {
+            moduleId: "SOC_RcmPeripheralId_CPSW_5_50_250",
+            clkId   : "SOC_RcmPeripheralClockSource_DPLL_CORE_HSDIV0_CLKOUT1",
+            clkRate : 500000000,
+        },
+    ],
+    }
+    }
+    else
+    {
+        throw new Error(`enet_cpsw_am261x: unrecognized device "${device_name}" - ` +
+                        `expected AM261x_ZFG/ZCZ/ZNC/ZEJ with or without _400 suffix`);
+    }
+
+    return enet_clock_config;
+}
+
+function getClockEnableIds(instance) {
+    let instConfig = getEnetClockConfig(system.deviceData.device);
+    return instConfig.clockIds;
+}
+
+function getClockFrequencies(inst) {
+    let instConfig = getEnetClockConfig(system.deviceData.device);
+    return instConfig.clockFrequencies;
+}
+```
+
+This changes device detection from board names (`am261x-lp`/`am261x-som`) to package names (`AM261x_ZFG`/`AM261x_ZCZ`/`AM261x_ZNC`/`AM261x_ZEJ` with `_400` suffix for 400MHz variants).
+
+#### Networking (Enet CPSW) - Example SysConfig Updates for 1.28.0 Migration
+
+When migrating to SysConfig 1.28.0, update `cptsRftClkFreq` in example `.syscfg` files based on package:
+
+**For ZNC_400 / ZEJ_400 packages (400MHz CPU / 200MHz CPTS):**
+```javascript
+enet_cpsw1.cptsRftClkFreq = "CPSW_CPTS_RFTCLK_FREQ_200MHZ";
+```
+
+**For ZNC / ZEJ / ZFG / ZCZ packages (500MHz CPU / 250MHz CPTS):**
+```javascript
+enet_cpsw1.cptsRftClkFreq = "CPSW_CPTS_RFTCLK_FREQ_250MHZ";
+```
+
+#### Networking (Enet CPSW) - TSN Demo Talker Out of Box Example Update for 1.28.0 Migration
+
+For users using the `tsn_demo` talker Out of Box example, update `TSNDEMO_CPTS_TICK_NS` in the example `.syscfg` file based on package:
+
+**For 400MHz CPU packages (ZNC_400, ZEJ_400, ZFG_400, ZCZ_400):**
+```javascript
+TSNDEMO_CPTS_TICK_NS = 5U;
+```
+
+**For 500MHz CPU packages (ZNC, ZEJ, ZFG, ZCZ):**
+```javascript
+TSNDEMO_CPTS_TICK_NS = 4U;
+```
+
+This accounts for the CPTS reference clock frequency difference (200MHz for 400MHz CPU packages vs 250MHz for 500MHz CPU packages).
+
 ### Compiling examples in MacOS machines
 
 Currently the gmac library packaged within SDK is compiled using gcc darwin23.6.0 on Apple MAC.
