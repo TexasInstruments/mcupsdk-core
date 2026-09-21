@@ -19,6 +19,9 @@
 
 Feature                                                                                      | Module
 ---------------------------------------------------------------------------------------------|-----------------------------------
+OSPI/QSPI NAND Flash support on OSPI interface | Flash/OSPI
+SBL QSPI flash examples added for AM261x  | Flash/QSPI
+Option to disable FIFO via Sysconfig for a McSPI instance  | McSPI
 ICSS-EMAC and ICSS TimeSync driver sources are now at `source/networking/icss_emac_lld/` . Check \ref ICSS_EMAC_SOURCE_PATH_CHANGE &zwj; for the migration guide | Networking
 ICSS-EMAC: Added `pruRstIsoStatusParams` field to `ICSS_EMAC_Params` and `ICSS_EMAC_getResetIsolationStatus()` API for PRU reset isolation support. Reset isolation requires firmware support — do not enable unless the PRU firmware explicitly supports it. Supported on AM243x and AM64x only. | Networking
 CPSW: Added OOB Example to showcase performance of TSN Features(EST, GPTP)  | Networking
