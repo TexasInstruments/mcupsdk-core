@@ -257,6 +257,34 @@ Empty           | PRU               | YES                | Bare Metal        | E
     <td> Fixed in header file
 </tr>
 <tr>
+    <td> PROC_SDL-10274
+    <td> Remove sdl_rom_checksum.h from AM26x SDK package
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> Fixed in installer package script
+</tr>
+<tr>
+    <td> PROC_SDL-10283
+    <td> SDL is not unlocked before write CTRL MMR registers
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> Fixed in code and example
+</tr>
+<tr>
+    <td> PROC_SDL-10276
+    <td> AM26x: Altering R5 register values directly in SDL_UTILS_enable_event_bus and SDL_UTILS_enable_cache_event_bus APIs without store and restore creating issues in customer application
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> Fixed in r5 asm code
+</tr>
+<tr>
+    <td> PROC_SDL-10190
+    <td> Fix reverted bug and testcase on SDL_RTI_clearStatus
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> Fixed in library and test
+</tr>
+<tr>
     <td> MCUSDK-15576
     <td> I2C Target doesn't work with 0 write size interaction
     <td> I2C
@@ -312,6 +340,110 @@ Empty           | PRU               | YES                | Bare Metal        | E
     <td> AM263x, AM263Px, AM261x
     <td> Corrected the UDP Port number in LWIP CPSW example
 </tr>
+<tr>
+    <td> MCUSDK-15738
+    <td> Unable to disable shadow loading for Action Qualifier using sysconfig
+    <td> EPWM
+    <td> 10.02.00, 11.01.00
+    <td> AM261x, AM263Px, AM263x
+    <td> Generate EPWM_setActionQualifierShadowLoadMode only when shadow load mode is enabled
+</tr>
+<tr>
+    <td> MCUSDK-15591
+    <td> SOC_configureWarmResetSource API needs to be corrected
+    <td> SOC
+    <td> 11.01.00
+    <td> AM261x, AM263Px
+    <td> Corrected address being passed to the API
+</tr>
+<tr>
+    <td> MCUSDK-15749
+    <td> AM26x: Multicore FreeRTOS project with IPC enabled on all cores crashes
+    <td> IPC
+    <td> 26.00.00
+    <td> AM261x, AM263Px, AM263x
+    <td> Updated docs with correct steps to run and debug multicore examples
+</tr>
+<tr>
+    <td> MCUSDK-15337
+    <td> AM26x: RTI: Sysconfig does not free up the RTI instance used by clock module
+    <td> RTI
+    <td> 11.01.00
+    <td> AM261x, AM263Px, AM263x
+    <td> Workaround provided to free up the RTI instance used by clock module
+</tr>
+<tr>
+    <td> MCUSDK-15386
+    <td> AM26x: CPSW ethernet examples have issues with RJ-45 LEDs configuration
+    <td> Networking
+    <td> 11.01.00
+    <td> AM261x, AM263Px, AM263x
+    <td> Updated default PHY LED configuration based on schematics
+</tr>
+<tr>
+    <td> MCUSDK-15132
+    <td> OSPI: phy tuning failure causing boot fail
+    <td> OSPI
+    <td> 11.01.00
+    <td> AM261x, AM263Px
+    <td> Fixed phy tuning failure causing boot fail
+</tr>
+<tr>
+    <td> MCUSDK-15221
+    <td> AM26x: Issues with Parsing the MMCSD response register
+    <td> MMCSD
+    <td> 11.01.00
+    <td> AM261x, AM263Px, AM263x
+    <td> Fixed parsing of CSD and CID registers in mmcsd_parse.c
+</tr>
+<tr>
+    <td> MCUSDK-15577
+    <td> OSPI EDMA copy is not working correctly after STC reset
+    <td> OSPI
+    <td> 26.00.00
+    <td> AM261x, AM263Px, AM263x
+    <td> Fixed in driver (soc.c) - Kept isMapAvailable flag uninitialized so it stays in .bss area
+</tr>
+<tr>
+    <td> MCUSDK-15144
+    <td> GPMC syscfg data not populated.
+    <td> GPMC
+    <td> 11.00.00
+    <td> AM263Px, AM263x
+    <td> Fixed in GPMC Sysconfig
+</tr>
+<tr>
+    <td> MCUSDK-15145
+    <td> AM263Px: SBL: SBL over Ethernet example broken
+    <td> Networking
+    <td> 11.00.00
+    <td> AM263Px
+    <td> Example fixed
+</tr>
+<tr>
+    <td> MCUSDK-15916
+    <td> I2C_transfer() returns success after timeout when enableIntr=true, causing data corruption
+    <td> I2C
+    <td> 26.00.00
+    <td> AM261x, AM263Px, AM263x
+    <td> Implemented fix similar to the poll-mode code path
+</tr>
+<tr>
+    <td> MCUSDK-15708
+    <td> AM261x: WDT: RCCLK23K and RCCLK10M are marked as unsupported in SOC RCM CLock settings
+    <td> SOC
+    <td> 26.00.01
+    <td> AM261x, AM263Px, AM263x
+    <td> Enabled support for RCCLK10M
+</tr>
+<tr>
+    <td> MCUSDK-15261
+    <td> VPP_EN bit to be set to 1 after boot to disconnect VDDA18_LDO from Vpp circuit when eFuse is not being programmed
+    <td> SBL
+    <td> 11.01.00
+    <td> AM261x, AM263Px
+    <td> Set the VPP_EN bit in all SBLs
+</tr>
 </table>
 
 ## Known Issues
@@ -350,13 +482,6 @@ Empty           | PRU               | YES                | Bare Metal        | E
     <td> CMPSS
     <td> 10.00.01 onwards
     <td> None
-</tr>
-<tr>
-    <td> MCUSDK-13011
-    <td> Multicore Empty project not working properly
-    <td> FreeRTOS
-    <td> 09.01.00 onwards
-    <td> -
 </tr>
 <tr>
     <td> PINDSW-7715
@@ -402,7 +527,7 @@ Empty           | PRU               | YES                | Bare Metal        | E
 </tr>
 <tr>
     <td> PROC_SDL-9596
-    <td> SEC and DED failure in ecc_bus_safety example
+    <td> SEC and DED failure in ecc_bus_safety example and function test
     <td> SDL
     <td> 11.01.00 onwards
     <td> For AXI_RD_SEC nodes can test in specific core.
@@ -450,10 +575,24 @@ Empty           | PRU               | YES                | Bare Metal        | E
     <td> None
 </tr>
 <tr>
-    <td> PROC_SDL-9820
-    <td> End of Conversion bit (EOCZ) is not using for reading temperature sensor results in SDL_VTM_getTemp API for AM26x controllers
+    <td> PROC_SDL-9517
+    <td> Wrong key is configuring for CCMSelfTestErrorForce test in CCM example
     <td> SDL
     <td> 11.01.00 onwards
+    <td> None
+</tr>
+<tr>
+    <td> PROC_SDL-10277
+    <td> ECC EDMA Example not run in SBL
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> None
+</tr>
+<tr>
+    <td> PROC_SDL-10284
+    <td> AM263Px SDL_TEST_CCMSelftestPolarityInvert test fail
+    <td> SDL
+    <td> 26.00.00 onwards
     <td> None
 </tr>
 <tr>
@@ -520,13 +659,6 @@ Empty           | PRU               | YES                | Bare Metal        | E
     <td> -
 </tr>
 <tr>
-    <td> MCUSDK-13011
-    <td> Data Abort in application when all cores are running freertos using Gel files(CCS)
-    <td> FreeRTOS
-    <td> 10.00.00 onwards
-    <td> Flash and use SBL NULL instead of gel files
-</tr>
-<tr>
     <td> MCUSDK-14941
     <td> McSPI: Non Multiple's of FIFO cannot be transferred in DMA mode
     <td> McSPI
@@ -555,11 +687,18 @@ Empty           | PRU               | YES                | Bare Metal        | E
     <td> Re-apply the EST configuration post link-up
 </tr>
 <tr>
-    <td> MCUSDK-15145
-    <td> SBL over Ethernet example broken
-    <td> Networking
-    <td> 11.00.00 onwards
-    <td> -
+    <td> MCUSDK-15963
+    <td> MCSPI LLD driver generates redundant TX_EMPTY interrupt during single transfer
+    <td> McSPI
+    <td> 26.01.00 onwards
+    <td> Disable FIFO in the driver/SysConfig. This results in one interrupt per word (no buffering), but eliminates the initial TXx_EMPTY burst. Or Use DMA mode (MCSPI_lld_readWriteDma()) to offload data movement and bypass the interrupt-driven FIFO filling.
+</tr>
+<tr>
+    <td> MCUSDK-15953
+    <td> AllSoc: Libraries Don't Build When DebugP_ASSERT_ENABLED is 0
+    <td> Build
+    <td> 26.00.00 onwards
+    <td> None
 </tr>
 </table>
 
@@ -653,13 +792,13 @@ Empty           | PRU               | YES                | Bare Metal        | E
     <td> i2427
     <td> SDL: RAM SEC can cause spurious RAM writes resulting in L2 and MBOX memory corruption
     <td> ECC
-    <td> Workaround added as an example in examples/sdl/ecc/ (EDMA case only; PRU fix is ongoing)
+    <td> Workaround added as an example in examples/sdl/ecc/
 </tr>
 <tr>
     <td> i2499
     <td> SDL: Incorrect data returned to master on single error detection during burst read
     <td> ECC
-    <td> Workaround added as an example in examples/sdl/ecc/ (EDMA case only; PRU fix is ongoing)
+    <td> Workaround added as an example in examples/sdl/ecc/
 </tr>
 </table>
 
@@ -975,6 +1114,9 @@ faultInsert and stcDiagnostic are removed from SDL_STC_Config structure as unuse
 
 ### SDL Handler API name update
 Handler API names are added prefix with "SDL_". For example, undefInstructionExptnHandler changed to SDL_undefInstructionExptnHandler.
+
+### SDL MMR Control
+Added unlock and lock APIs before write CTRL MMRs like MSS_CTRL and MSS_RCM.
 
 ### Compiler Options
 

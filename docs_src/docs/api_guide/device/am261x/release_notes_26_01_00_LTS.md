@@ -236,6 +236,34 @@ Integrated Example  | R5F             | NA                |FreeRTOS | Integrated
     <td> Fixed in library
 </tr>
 <tr>
+    <td> PROC_SDL-10274
+    <td> Remove sdl_rom_checksum.h from AM26x SDK package
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> Fixed in installer package script
+</tr>
+<tr>
+    <td> PROC_SDL-10283
+    <td> SDL is not unlocked before write CTRL MMR registers
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> Fixed in code and example
+</tr>
+<tr>
+    <td> PROC_SDL-10276
+    <td> AM26x: Altering R5 register values directly in SDL_UTILS_enable_event_bus and SDL_UTILS_enable_cache_event_bus APIs without store and restore creating issues in customer application
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> Fixed in r5 asm code
+</tr>
+<tr>
+    <td> PROC_SDL-10190
+    <td> Fix reverted bug and testcase on SDL_RTI_clearStatus
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> Fixed in library and test
+</tr>
+<tr>
     <td> MCUSDK-15576
     <td> I2C Target doesn't work with 0 write size interaction
     <td> I2C
@@ -290,6 +318,150 @@ Integrated Example  | R5F             | NA                |FreeRTOS | Integrated
     <td> 26.00.00
     <td> AM263x, AM263Px, AM261x
     <td> Corrected the UDP Port number in LWIP CPSW example
+</tr>
+<tr>
+    <td> MCUSDK-15738
+    <td> Unable to disable shadow loading for Action Qualifier using sysconfig
+    <td> EPWM
+    <td> 10.02.00, 11.01.00
+    <td> AM261x, AM263Px, AM263x
+    <td> Generate EPWM_setActionQualifierShadowLoadMode only when shadow load mode is enabled
+</tr>
+<tr>
+    <td> MCUSDK-15711
+    <td> AM261x Launchpad fails to start PROFINET when REL_26.0.0.6 Bootloader is used
+    <td> Networking
+    <td> 26.00.00
+    <td> AM261x
+    <td> Call MMR register unlock APIs before write and lock back after to maintain protection
+</tr>
+<tr>
+    <td> MCUSDK-15591
+    <td> SOC_configureWarmResetSource API needs to be corrected
+    <td> SOC
+    <td> 11.01.00
+    <td> AM261x, AM263Px
+    <td> Corrected address being passed to the API
+</tr>
+<tr>
+    <td> MCUSDK-15731
+    <td> AM261x:UART4 and UART5 Support missing in soc_rcm files
+    <td> UART
+    <td> 26.00.00
+    <td> AM261x
+    <td> Added support for UART instance 4 and 5
+</tr>
+<tr>
+    <td> MCUSDK-15749
+    <td> AM26x: Multicore FreeRTOS project with IPC enabled on all cores crashes
+    <td> IPC
+    <td> 26.00.00
+    <td> AM261x, AM263Px, AM263x
+    <td> Updated docs with correct steps to run and debug multicore examples
+</tr>
+<tr>
+    <td> MCUSDK-15337
+    <td> AM26x: RTI: Sysconfig does not free up the RTI instance used by clock module
+    <td> RTI
+    <td> 11.01.00
+    <td> AM261x, AM263Px, AM263x
+    <td> Workaround provided to free up the RTI instance used by clock module
+</tr>
+<tr>
+    <td> MCUSDK-15386
+    <td> AM26x: CPSW ethernet examples have issues with RJ-45 LEDs configuration
+    <td> Networking
+    <td> 11.01.00
+    <td> AM261x, AM263Px, AM263x
+    <td> Updated default PHY LED configuration based on schematics
+</tr>
+<tr>
+    <td> MCUSDK-14929
+    <td> AM261x: OSPI PSRAM testing at 166 Mhz with Phy tuning enable
+    <td> OSPI
+    <td> 10.02.00
+    <td> AM261x
+    <td> Phy tuning enabled and tested at 166Mhz
+</tr>
+<tr>
+    <td> MCUSDK-15132
+    <td> OSPI: phy tuning failure causing boot fail
+    <td> OSPI
+    <td> 11.01.00
+    <td> AM261x, AM263Px
+    <td> Fixed phy tuning failure causing boot fail
+</tr>
+<tr>
+    <td> MCUSDK-15221
+    <td> AM26x: Issues with Parsing the MMCSD response register
+    <td> MMCSD
+    <td> 11.01.00
+    <td> AM261x, AM263Px, AM263x
+    <td> Fixed parsing of CSD and CID registers in mmcsd_parse.c
+</tr>
+<tr>
+    <td> MCUSDK-15577
+    <td> OSPI EDMA copy is not working correctly after STC reset
+    <td> OSPI
+    <td> 26.00.00
+    <td> AM261x, AM263Px, AM263x
+    <td> Fixed in driver (soc.c) - Kept isMapAvailable flag uninitialized so it stays in .bss area
+</tr>
+<tr>
+    <td> MCUSDK-15916
+    <td> I2C_transfer() returns success after timeout when enableIntr=true, causing data corruption
+    <td> I2C
+    <td> 26.00.00
+    <td> AM261x, AM263Px, AM263x
+    <td> Implemented fix similar to the poll-mode code path
+</tr>
+<tr>
+    <td> MCUSDK-15708
+    <td> AM261x: WDT: RCCLK23K and RCCLK10M are marked as unsupported in SOC RCM CLock settings
+    <td> SOC
+    <td> 26.00.01
+    <td> AM261x, AM263Px, AM263x
+    <td> Enabled support for RCCLK10M
+</tr>
+<tr>
+    <td> MCUSDK-15946
+    <td> AM261x- GD25B4.json flash config file causes syscfg hang
+    <td> OSPI
+    <td> 26.00.00
+    <td> AM261x
+    <td> Added complete flash config JSON template with all required fields
+</tr>
+<tr>
+    <td> MCUSDK-15544
+    <td> [AM261x]: OSPI: DPLL_CORE_HSDIV0_CLKOUT3 modeled as 500MHz in SysConfig but actual HW is 333MHz, causing RCM assert and incorrect SCLK calculations
+    <td> OSPI
+    <td> 26.00.01
+    <td> AM261x
+    <td> Added input validation assert to accept only input frequency greater than or equal to output frequency
+</tr>
+<tr>
+    <td> MCUSDK-15578
+    <td> AM261x: Hard coded CPU frequency for ZFG, missing support for ZNC, ZEJ package
+    <td> SOC
+    <td> 26.00.00
+    <td> AM261x
+    <td> Added support for ZNC, ZEJ package CPU frequency. Refer to Compatibility section below for more details.
+</tr>
+<tr>
+    <td> MCUSDK-15261
+    <td> VPP_EN bit to be set to 1 after boot to disconnect VDDA18_LDO from Vpp circuit when eFuse is not being programmed
+    <td> SBL
+    <td> 11.01.00
+    <td> AM261x, AM263Px
+    <td> Set the VPP_EN bit in all SBLs
+</tr>
+<tr>
+    <td> MCUSDK-15730
+    <td> USB: Improve NCM FreeRTOS stability and performance
+    <td> USB
+    <td> 11.01.00
+    <td> AM261x
+    <td> Improved USB NCM FreeRTOS implementation, fixed NCM/LwIP integration and USB stall issues
 </tr>
 </table>
 
@@ -382,7 +554,7 @@ Integrated Example  | R5F             | NA                |FreeRTOS | Integrated
 </tr>
 <tr>
     <td> PROC_SDL-9596
-    <td> SEC and DED failure in ecc_bus_safety example
+    <td> SEC and DED failure in ecc_bus_safety example and function test
     <td> SDL
     <td> 11.01.00 onwards
     <td> For AXI_RD_SEC nodes can test in specific core.
@@ -435,6 +607,13 @@ Integrated Example  | R5F             | NA                |FreeRTOS | Integrated
     <td> SDL
     <td> 10.02.00 onwards
     <td> None
+</tr>
+<tr>
+    <td> PROC_SDL-10320
+    <td> Add AM261x support for ECC EDMA and PRU Example
+    <td> SDL
+    <td> 26.00.00 onwards
+    <td> Refer AM263Px or AM263x example for ECC EDMA and PRU examples
 </tr>
 <tr>
     <td> MCUSDK-14898
@@ -535,13 +714,6 @@ Integrated Example  | R5F             | NA                |FreeRTOS | Integrated
     <td> Use FIFO Trigger level of 1.
 </tr>
 <tr>
-    <td> MCUSDK-13011
-    <td> Data Abort in application when all cores are running freertos using Gel files(CCS)
-    <td> FreeRTOS
-    <td> 10.00.00 onwards
-    <td> Flash and use SBL NULL instead of gel files
-</tr>
-<tr>
     <td> MCUSDK-14636
     <td> AM261x: Phy Tuning not supported for NAND Flash and PSRAM
     <td> OSPI, Flash
@@ -567,6 +739,27 @@ Integrated Example  | R5F             | NA                |FreeRTOS | Integrated
     <td> Adding PSRAM in SBL Null syscfg causes the SBL boot up to fail
     <td> SBL
     <td> 11.00.00 onwards
+    <td> None
+</tr>
+<tr>
+    <td> MCUSDK-15996
+    <td> AM261x: USB VSC Bulk Transfer Application Locks up the Device using MCCI stack
+    <td> USB
+    <td> 26.01.00 onwards
+    <td> None
+</tr>
+<tr>
+    <td> MCUSDK-15963
+    <td> MCSPI LLD driver generates redundant TX_EMPTY interrupt during single transfer
+    <td> McSPI
+    <td> 26.01.00 onwards
+    <td> Disable FIFO in the driver/SysConfig. This results in one interrupt per word (no buffering), but eliminates the initial TXx_EMPTY burst. Or Use DMA mode (MCSPI_lld_readWriteDma()) to offload data movement and bypass the interrupt-driven FIFO filling.
+</tr>
+<tr>
+    <td> MCUSDK-15953
+    <td> AllSoc: Libraries Don't Build When DebugP_ASSERT_ENABLED is 0
+    <td> Build
+    <td> 26.00.00 onwards
     <td> None
 </tr>
 <tr>
@@ -906,6 +1099,14 @@ ICSS-EMAC    |  \ref ICSS_EMAC_SOURCE_PATH_CHANGE    &zwj;      |   <= 25.02.00 
 </tr>
 </table>
 
+### 400MHz support for ZEJ/ZNC packages
+
+Users who want to use this feature must upgrade to SysConfig 1.28.0. Only the ZEJ and ZNC packages are supported at 400 MHz.
+
+ZCZ users must stay on SysConfig 1.27.0, since there is a compatibility issue with the ZCZ package in 1.28.0.
+
+SysConfig 1.28.0 introduces two new device variants, AM261x_ZEJ_400 and AM261x_ZNC_400, which can be selected in SysConfig to run at 400 MHz.
+
 ### Compiling examples in MacOS machines
 
 Currently the gmac library packaged within SDK is compiled using gcc darwin23.6.0 on Apple MAC.
@@ -1027,6 +1228,9 @@ faultInsert and stcDiagnostic are removed from SDL_STC_Config structure as unuse
 
 ### SDL Handler API name update
 Handler API names are added prefix with "SDL_". For example, undefInstructionExptnHandler changed to SDL_undefInstructionExptnHandler.
+
+### SDL MMR Control
+Added unlock and lock APIs before write CTRL MMRs like MSS_CTRL and MSS_RCM.
 
 ### Compiler Options
 
