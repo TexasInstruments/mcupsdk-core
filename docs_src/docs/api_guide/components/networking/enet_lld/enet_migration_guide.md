@@ -125,7 +125,7 @@ All application configurable DMA channels open params that were configurable via
 APIs EnetAppUtils_openTxCh/ EnetAppUtils_openRxCh are now configurable via syscfg GUI
 - One Tx and Rx channel are created by default
   + If application needs additional Tx and Rx channels it should instantiate additional channels via syscfg
-    + Refer mcu_plus_sdk/source/networking/enet/core/examples/enet_layer2_multi_channel/<soc-platform>/r5fss0-0_freertos/example.syscfg
+    + Refer mcu_plus_sdk/source/networking/enet/core/examples/tsn/gptp_cpsw_app/<soc-platform>/r5fss0-0_freertos/example.syscfg
 
 The syscfg generated EnetApp_driverOpen function internally opens all configured DMA channels.
 - Application can no longer opens DMA channels. 
@@ -271,22 +271,31 @@ Enable "Custom Board" syscfg option
 - Enabling “Custom Board” will prevent auto generation of board specific code.
 - A C file will have to be then written that is specific to the board(eg:enet_custom_board_config.c) and needed to be included in example compilation with same prototype as enet_custom_board_config.c
 
+
+- Rebuild examples application and execute.
+
 ### Board config C file
-The board specific file should contain the following
-- **const EnetPhy_DrvInfoTbl gEnetPhyDrvTbl**: This is a table of ENET PHY drivers supported on the board. 
-  Refer Enet custom PHY integration guide for details on how to populate this table @ref enetphy_guide_top
-- **EnetBoard_setupPorts()**: This function should setup any board level muxes and configure any SoC level 
-  RGMII internal delay/ RMII configuration for the specific port. 
-    + Refer API documentation for mcu_plus_sdk/source/networking/enet/utils/include/enet_board.h for details of function and arguments
-- **EnetBoard_getPhyCfg()**: This function should return the ETHPHY specific configuration for a given port including any extended phy 
-  configuration
-   + Refer API documentation for mcu_plus_sdk/source/networking/enet/utils/include/enet_board.h for details of function and arguments
-- **EnetBoard_getMiiCfg()**:  This function should return the Macport interface(MII) configuration of each enabled Macports in this example
-- **EnetBoard_getMacAddrList()**: This function should populate any board specific MAC addresses that are available on board eeprom.
-  If the board does not have any board specific macAddresses this function should set argument `*pAvailMacEntries = 0`
-- **EnetBoard_getId()**: This function should return the board id. This is not used anywhere outside this file so the board id returned 
-  will depend on the implementation of EnetBoard_setupPorts()/EnetBoard_getPhyCfg()  for the custom board if it refers the boardId to 
-  determine PHY config/setup ports.
+
+> **Note**: The images below are for reference only — they illustrate the structure and relationships between the board configuration elements. User must implement the functions and structures in `enet_custom_board_config.c` based on custom board's requirements.
+
+The custom board configuration file (e.g., `enet_custom_board_config.c`) must implement the following:
+
+- **`EnetPhy_Drv` extern declaration** — Declare the PHY driver(s) defined in the PHY driver files as external symbols.
+- **`const EnetPhy_DrvInfoTbl gEnetPhyDrvTbl`** — A table listing all ENET PHY drivers supported on the board. Refer to the [Enet custom PHY integration guide](@ref enetphy_guide_top) for details on populating this table.
+- **PHY configuration structure** — Define a PHY configuration structure (e.g., `Dp83869_Cfg`) for the PHY device used on the board.
+  \image html custom_board_phydrv_object.png "Phy driver and Interface object" width=30%
+- **`EnetBoard_PortCfg` array** — Update this array to point to the correct extended configuration structure for each port.
+  \image html custom_board_phy_ext_port_cfg.png "PhyCfg and BoardCfg structures" width=30%
+- **`EnetBoard_getPhyCfg()`** — Returns the ETHPHY-specific configuration for a given port, including any extended PHY configuration. Refer to the API documentation in `mcu_plus_sdk/source/networking/enet/utils/include/enet_board.h` for function details and arguments.
+  \image html custom_board_get_port_cfg.png "EnetBoard_getPhyCfg()" width=35%
+- **`EnetBoard_setupPorts()`** — Configures board-level muxes and sets up SoC-level RGMII internal delay or RMII configuration for each port. Refer to the API documentation in `mcu_plus_sdk/source/networking/enet/utils/include/enet_board.h` for function details and arguments.
+  \image html custom_board_setup_ports.png "EnetBoard_setupPorts()" width=40%
+- **`EnetBoard_getMiiCfg()`** — Returns the MAC port interface (MII) configuration for each enabled MAC port in the example.
+  \image html custom_board_get_mii_cfg.png "EnetBoard_getMiiCfg()" width=40%
+- **`EnetBoard_getMacAddrList()`** — Populates board-specific MAC addresses available from board EEPROM. If no board-specific MAC addresses exist, set `*pAvailMacEntries = 0`.
+  \image html custom_board_getMacAddrList.png "EnetBoard_getMacAddrList() for reading from EEPROM" width=40%
+- **`EnetBoard_getId()`** — Returns the board ID. This value is only used within this file; the returned ID should match the board ID referenced by `EnetBoard_setupPorts()` and `EnetBoard_getPhyCfg()` if they use the board ID to determine PHY configuration or port setup.
+  \image html custom_board_get_board_id_api.png "EnetBoard_getId()" width=25%
 \cond SOC_AM263X
 - Refer to enet_custom_board_config.c (located at ${MCU_PLUS_SDK_PATH}/source/networking/enet/core/examples/examples/enet_layer2_cpsw/am263x-cc/r5fss0-0_freertos/) as an example of custom board integration.
 \endcond

@@ -508,6 +508,13 @@ Integrated Example  | R5F             | NA                |FreeRTOS | Integrated
     <td> -
 </tr>
 <tr>
+    <td> MCUSDK-16002
+    <td> AM261x-som: Enet: CPSW Phy loopback example fails due to incorrect link params
+    <td> Networking
+    <td> 26.01.00 onwards
+    <td> Update link speed to "100M" and duplexity to "FULL" in phy loopback example syscfg
+</tr>
+<tr>
     <td> PINDSW-7715
     <td> Dual EMAC instance not working with both ports together for icss_emac_lwip example
     <td> ICSS-EMAC
