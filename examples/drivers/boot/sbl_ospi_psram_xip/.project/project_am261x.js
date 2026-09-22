@@ -69,6 +69,7 @@ function getComponentProperty() {
     property.name = "sbl_ospi_psram_xip";
     property.isInternal = false;
     property.isBootLoader = true;
+    property.skipClockTreeConfig = true;
     property.buildOptionCombos = buildOptionCombos;
 
     return property;
