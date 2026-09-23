@@ -652,6 +652,20 @@ Integrated Example  | R5F             | NA                |FreeRTOS | Integrated
     <td> 26.00.00 onwards
     <td> None
 </tr>
+<tr>
+    <td> PINDSW-11658
+    <td> Klocwork issue on icss_emac_lld. Refer MCU_PLUS_SDK_AM263X_SA_Report.html for details.
+    <td> ICSS-EMAC
+    <td> 26.01.00 onwards
+    <td> None
+</tr>
+<tr>
+    <td> MCUSDK-16011
+    <td> Klocwork issues on ENET TSN-STACK. Refer MCU_PLUS_SDK_AM263X_SA_Report.html for details.
+    <td> Networking
+    <td> 26.01.00 onwards
+    <td> None
+</tr>
 </table>
 
 ## Errata
