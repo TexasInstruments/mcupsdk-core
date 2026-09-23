@@ -19,6 +19,7 @@
 
 Feature                                                                                      | Module
 ---------------------------------------------------------------------------------------------|-----------------------------------
+ThreadX RTOS support added  | Kernel
 OSPI/QSPI NAND Flash support on OSPI interface | Flash/OSPI
 SBL QSPI flash examples added for AM261x  | Flash/QSPI
 Option to disable FIFO via Sysconfig for a McSPI instance  | McSPI

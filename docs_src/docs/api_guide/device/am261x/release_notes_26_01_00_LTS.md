@@ -22,7 +22,8 @@
 
 Feature                                                                                      | Module
 ---------------------------------------------------------------------------------------------|-----------------------------------
-Phy Tuning support for OSPI PSRAM  | PSRAM
+ThreadX RTOS support added  | Kernel
+Out-of-box Phy tuning support for OSPI PSRAM at 125Mhz (For running at 133mhz, please refer \ref PSRAM_133MHZ_MODE2_GUIDE)  | PSRAM
 OSPI/QSPI NAND Flash support on OSPI interface | Flash/OSPI
 SBL QSPI flash examples added for AM261x  | Flash/QSPI
 Option to disable FIFO via Sysconfig for a McSPI instance  | McSPI
@@ -380,12 +381,12 @@ Integrated Example  | R5F             | NA                |FreeRTOS | Integrated
     <td> Updated default PHY LED configuration based on schematics
 </tr>
 <tr>
-    <td> MCUSDK-14929
-    <td> AM261x: OSPI PSRAM testing at 166 Mhz with Phy tuning enable
+    <td> MCUSDK-15740
+    <td> AM261x: Phy Tuning Support for OSPI PSRAM
     <td> OSPI
     <td> 10.02.00
     <td> AM261x
-    <td> Phy tuning enabled and tested at 166Mhz
+    <td> Phy tuning enabled and tested at 125Mhz
 </tr>
 <tr>
     <td> MCUSDK-15132
@@ -1105,7 +1106,7 @@ ICSS-EMAC    |  \ref ICSS_EMAC_SOURCE_PATH_CHANGE    &zwj;      |   <= 25.02.00 
 
 ### 400MHz support for ZEJ/ZNC packages
 
-Users who want to use this feature must upgrade to SysConfig 1.28.0. Only the ZEJ and ZNC packages are supported at 400 MHz.
+Users who want to use ZEJ or ZNC package at 400Mhz must upgrade to sysconfig 1.28.0
 
 ZCZ users must stay on SysConfig 1.27.0, since there is a compatibility issue with the ZCZ package in 1.28.0.
 
