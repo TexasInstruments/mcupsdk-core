@@ -4883,8 +4883,7 @@ static int32_t ECC_sdlFuncTest_1(void)
 		}
 	}
 
-	if (retVal == 0) {
-
+    if (retVal == 0) {
 		result = ECC_Test_run_R5FSS0_CORE0_B0TCM0_BANK0_1BitInjectTest();
 		/*Clear the global variable before ECC error injecting , in case ESM callback occurred due to any other operation*/
 		gMsmcMemParityInterrupt = false;
@@ -4902,7 +4901,7 @@ static int32_t ECC_sdlFuncTest_1(void)
 			retVal = -1;
 			DebugP_log("\r\nECC_Test_run_R5FSS0_CORE0_B0TCM0_BANK1_2BitInjectTest has failed... \r\n");
 		}
-   }
+    }
 
 	if (retVal == 0) {
 		result = ECC_Test_run_R5FSS0_CORE0_B0TCM0_BANK1_1BitInjectTest();
@@ -5516,7 +5515,7 @@ int32_t ECC_sdl_funcTest(void)
 		DebugP_log("\r\nECC_Test_init: ECC Callback Init complete for MSS ESM \r\n");
 	}
 
-    /*Execute ECC sdl function test*/
+    /* Execute ECC sdl function test set 1 */
     testResult = ECC_sdlFuncTest_1();
 
     if (testResult != SDL_PASS) {
@@ -5525,16 +5524,19 @@ int32_t ECC_sdl_funcTest(void)
 	    testResult = -1;
 	} else {
 		DebugP_log("\r\nECC_sdlFuncTest_1 Pass \r\n");
-	}
-    /*Execute ECC sdl function test*/
-    testResult = ECC_sdlFuncTest_2();
+
+        /* Execute ECC sdl function test set 2*/
+        testResult = ECC_sdlFuncTest_2();
+
         if (testResult != SDL_PASS) {
-	/* print error and quit */
-	    DebugP_log("ECC_sdlFuncTest_2 Failed\r\n");
-	    testResult = -1;
-	} else {
-		DebugP_log("\r\nECC_sdlFuncTest_2 Pass \r\n");
+        /* print error and quit */
+            DebugP_log("ECC_sdlFuncTest_2 Failed\r\n");
+            testResult = -1;
+        } else {
+            DebugP_log("\r\nECC_sdlFuncTest_2 Pass \r\n");
+        }
 	}
+
     return (testResult);
 }
 

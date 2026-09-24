@@ -1296,11 +1296,101 @@ static int32_t ECC_errNegativeTest(void)
         DebugP_log("sdlEccAggr_negTest: failure on line no. %d \n", __LINE__);
     }
 
-    SDL_ECC_enableTMUROMParity();
-    SDL_ECC_enableTMUROMParityForceError();
-    SDL_ECC_disableTMUROMParity();
-    SDL_ECC_disableTMUROMParityErrorForce();
-    SDL_ECC_clearTMUROMParityError();
+    uint32_t retVal = 0;
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
+        SDL_ECC_enableTMUROMParity();
+        retVal = SDL_REG32_FEXT(SDL_TMU_R5SS0_CORE0_ROM_PARITY_CTRL, MSS_CTRL_TMU_R5SS0_CORE0_ROM_PARITY_CTRL_TMU0_ROM_PARITY_EN);
+        if (retVal != 1U)
+        {
+            testStatus++;
+        }
+        retVal = SDL_REG32_FEXT(SDL_TMU_R5SS0_CORE1_ROM_PARITY_CTRL, MSS_CTRL_TMU_R5SS0_CORE0_ROM_PARITY_CTRL_TMU0_ROM_PARITY_EN);
+        if (retVal != 1U)
+        {
+            testStatus++;
+        }
+    }
+    if (testStatus != SDL_APP_TEST_PASS)
+    {
+        DebugP_log("sdlEccAggr_negTest: failure on line no. %d \n", __LINE__);
+    }
+
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
+        SDL_ECC_enableTMUROMParityForceError();
+        retVal = SDL_REG32_FEXT(SDL_TMU_R5SS0_CORE0_ROM_PARITY_CTRL, MSS_CTRL_TMU_R5SS0_CORE0_ROM_PARITY_CTRL_TMU0_ROM_PARITY_FORCE_ERR);
+        if (retVal != 1U)
+        {
+            testStatus++;
+        }
+        retVal = SDL_REG32_FEXT(SDL_TMU_R5SS0_CORE1_ROM_PARITY_CTRL, MSS_CTRL_TMU_R5SS0_CORE0_ROM_PARITY_CTRL_TMU0_ROM_PARITY_FORCE_ERR);
+        if (retVal != 1U)
+        {
+            testStatus++;
+        }
+    }
+    if (testStatus != SDL_APP_TEST_PASS)
+    {
+        DebugP_log("sdlEccAggr_negTest: failure on line no. %d \n", __LINE__);
+    }
+    
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
+        SDL_ECC_disableTMUROMParity();
+        retVal = SDL_REG32_FEXT(SDL_TMU_R5SS0_CORE0_ROM_PARITY_CTRL, MSS_CTRL_TMU_R5SS0_CORE0_ROM_PARITY_CTRL_TMU0_ROM_PARITY_EN);
+        if (retVal != 0U)
+        {
+            testStatus++;
+        }
+        retVal = SDL_REG32_FEXT(SDL_TMU_R5SS0_CORE1_ROM_PARITY_CTRL, MSS_CTRL_TMU_R5SS0_CORE0_ROM_PARITY_CTRL_TMU0_ROM_PARITY_EN);
+        if (retVal != 0U)
+        {
+            testStatus++;
+        }
+    }
+    if (testStatus != SDL_APP_TEST_PASS)
+    {
+        DebugP_log("sdlEccAggr_negTest: failure on line no. %d \n", __LINE__);
+    }
+
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
+        SDL_ECC_disableTMUROMParityErrorForce();
+        retVal = SDL_REG32_FEXT(SDL_TMU_R5SS0_CORE0_ROM_PARITY_CTRL, MSS_CTRL_TMU_R5SS0_CORE0_ROM_PARITY_CTRL_TMU0_ROM_PARITY_FORCE_ERR);
+        if (retVal != 0U)
+        {
+            testStatus++;
+        }
+        retVal = SDL_REG32_FEXT(SDL_TMU_R5SS0_CORE1_ROM_PARITY_CTRL, MSS_CTRL_TMU_R5SS0_CORE0_ROM_PARITY_CTRL_TMU0_ROM_PARITY_FORCE_ERR);
+        if (retVal != 0U)
+        {
+            testStatus++;
+        }
+    }
+    if (testStatus != SDL_APP_TEST_PASS)
+    {
+        DebugP_log("sdlEccAggr_negTest: failure on line no. %d \n", __LINE__);
+    }
+
+    if (testStatus == SDL_APP_TEST_PASS)
+    {
+        SDL_ECC_clearTMUROMParityError();
+        retVal = SDL_REG32_FEXT(SDL_TMU_R5SS0_CORE0_ROM_PARITY_CTRL, MSS_CTRL_TMU_R5SS0_CORE0_ROM_PARITY_CTRL_TMU0_ROM_PARITY_ERR_CLR);
+        if (retVal != 0U)
+        {
+            testStatus++;
+        }
+        retVal = SDL_REG32_FEXT(SDL_TMU_R5SS0_CORE1_ROM_PARITY_CTRL, MSS_CTRL_TMU_R5SS0_CORE0_ROM_PARITY_CTRL_TMU0_ROM_PARITY_ERR_CLR);
+        if (retVal != 0U)
+        {
+            testStatus++;
+        }
+    }
+    if (testStatus != SDL_APP_TEST_PASS)
+    {
+        DebugP_log("sdlEccAggr_negTest: failure on line no. %d \n", __LINE__);
+    }
 
     return (testStatus);
 }

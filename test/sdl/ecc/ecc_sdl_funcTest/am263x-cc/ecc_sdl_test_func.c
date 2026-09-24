@@ -5712,25 +5712,28 @@ int32_t ECC_sdl_funcTest(void)
 		DebugP_log("\r\nECC_Test_init: ECC Callback Init complete for MSS ESM \r\n");
 	}
 	
-    /*Execute ECC sdl function test*/
+    /* Execute ECC sdl function test set 1 */
     testResult = ECC_sdlFuncTest_1();
 
     if (testResult != SDL_PASS) {
-	/* print error and quit */
+	    /* print error and quit */
 	    DebugP_log("ECC_sdlFuncTest_1 Failed\r\n");
 	    testResult = -1;
 	} else {
 		DebugP_log("\r\nECC_sdlFuncTest_1 Pass \r\n");
-	}
-    /*Execute ECC sdl function test*/
-    testResult = ECC_sdlFuncTest_2();
+
+        /* Execute ECC sdl function test set 2*/
+        testResult = ECC_sdlFuncTest_2();
+
         if (testResult != SDL_PASS) {
-	/* print error and quit */
-	    DebugP_log("ECC_sdlFuncTest_2 Failed\r\n");
-	    testResult = -1;
-	} else {
-		DebugP_log("\r\nECC_sdlFuncTest_2 Pass \r\n");
+            /* print error and quit */
+            DebugP_log("ECC_sdlFuncTest_2 Failed\r\n");
+            testResult = -1;
+        } else {
+            DebugP_log("\r\nECC_sdlFuncTest_2 Pass \r\n");
+        }
 	}
+
     return (testResult);
 }
 

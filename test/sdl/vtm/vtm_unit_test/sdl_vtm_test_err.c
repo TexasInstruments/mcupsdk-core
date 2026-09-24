@@ -45,6 +45,7 @@ extern int32_t gNumCoreVoltageDomains;
 #endif
 
 #if defined (SOC_AM263PX) || defined (SOC_AM261X)
+#include <kernel/dpl/ClockP.h>
 SDL_VTM_configTs SDL_VTM_configTempSense1 =
 {
     1U,     /* TS0 Shut*/
@@ -1337,6 +1338,164 @@ int32_t sdlVTM_errTest(void)
         }
     }
 
+    if(testResult == 0)
+    {
+        /* Configured 2 sensors with maximum cycles gaps between them
+         and expected to catch waiting status bit of ADC conversion */
+        SDL_VTM_enableTs(0x3, 54U);
+        SDL_VTM_enableTc();
+        SDL_VTM_configTs SDL_VTM_configTempSenseTest = {0};
+        SDL_VTM_initTs(&SDL_VTM_configTempSenseTest);
+        int vtmTestLoop = 0;
+        int statusBits = 0;
+        int sdlResult1 = 0,sdlResult2 = 0,sdlResult3 = 0;
+        for(vtmTestLoop = 0; vtmTestLoop < 0xFFFF; vtmTestLoop++)
+        {
+            sdlResult1 = SDL_VTM_getTemp(SDL_VTM_INSTANCE_TS_0, &pTempVal);
+            sdlResult2 = SDL_VTM_getTemp(SDL_VTM_INSTANCE_TS_0, &pTempVal);
+            sdlResult3 = SDL_VTM_getTemp(SDL_VTM_INSTANCE_TS_0, &pTempVal);
+            if ((sdlResult1 != SDL_PASS) || (sdlResult2 != SDL_PASS) || (sdlResult3 != SDL_PASS))
+            {
+                statusBits |= 0x1;
+                break;
+            }
+        }
+        for(vtmTestLoop = 0; vtmTestLoop < 0xFFFF; vtmTestLoop++)
+        {
+            sdlResult1 = SDL_VTM_getTemp(SDL_VTM_INSTANCE_TS_1, &pTempVal);
+            sdlResult2 = SDL_VTM_getTemp(SDL_VTM_INSTANCE_TS_1, &pTempVal);
+            sdlResult3 = SDL_VTM_getTemp(SDL_VTM_INSTANCE_TS_1, &pTempVal);
+            if ((sdlResult1 != SDL_PASS) || (sdlResult2 != SDL_PASS) || (sdlResult3 != SDL_PASS))
+            {
+                statusBits |= 0x2;
+                break;
+            }
+        }
+
+        if(statusBits != 0x3)
+        {
+            DebugP_log("SDL_VTM_getTemp statusBits is %d  vtmTestLoop is %d \n", statusBits,vtmTestLoop);
+            DebugP_log("SDL_VTM_getTemp negative test failed on line no. %d \n", __LINE__);
+            testResult = -1;
+        }
+        SDL_VTM_disableTc();
+
+        /* Configured 2 sensors with maximum cycles gaps between them
+         and expected to catch waiting status bit of ADC conversion */
+        SDL_VTM_enableTs(0xC, 54U);
+        SDL_VTM_enableTc();
+        vtmTestLoop = 0;
+        statusBits = 0;
+
+        for(vtmTestLoop = 0; vtmTestLoop < 0xFFFF; vtmTestLoop++)
+        {
+            sdlResult1 = SDL_VTM_getTemp(SDL_VTM_INSTANCE_TS_2, &pTempVal);
+            sdlResult2 = SDL_VTM_getTemp(SDL_VTM_INSTANCE_TS_2, &pTempVal);
+            sdlResult3 = SDL_VTM_getTemp(SDL_VTM_INSTANCE_TS_2, &pTempVal);
+            if ((sdlResult1 != SDL_PASS) || (sdlResult2 != SDL_PASS) || (sdlResult3 != SDL_PASS))
+            {
+                statusBits |= 0x4;
+                break;
+            }
+        }
+        for(vtmTestLoop = 0; vtmTestLoop < 0xFFFF; vtmTestLoop++)
+        {
+            sdlResult1 = SDL_VTM_getTemp(SDL_VTM_INSTANCE_TS_3, &pTempVal);
+            sdlResult2 = SDL_VTM_getTemp(SDL_VTM_INSTANCE_TS_3, &pTempVal);
+            sdlResult3 = SDL_VTM_getTemp(SDL_VTM_INSTANCE_TS_3, &pTempVal);
+            if ((sdlResult1 != SDL_PASS) || (sdlResult2 != SDL_PASS) || (sdlResult3 != SDL_PASS))
+            {
+                statusBits |= 0x8;
+                break;
+            }
+        }
+
+        if(statusBits != 0xC)
+        {
+            DebugP_log("SDL_VTM_getTemp negative test failed on line no. %d \n", __LINE__);
+            testResult = -1;
+        }
+        SDL_VTM_disableTc();
+    }
+    if(testResult == 0)
+    {
+        /* Configured 2 sensors with maximum cycles gaps between them
+         and expected to catch waiting status bit of ADC conversion */
+        SDL_VTM_enableTs(0x3, 54U);
+        SDL_VTM_enableTc();
+        SDL_VTM_configTs SDL_VTM_configTempSenseTest = {0};
+        SDL_VTM_initTs(&SDL_VTM_configTempSenseTest);
+        int vtmTestLoop = 0;
+        int statusBits = 0;
+        int sdlResult1 = 0,sdlResult2 = 0,sdlResult3 = 0;
+        for(vtmTestLoop = 0; vtmTestLoop < 0xFFFF; vtmTestLoop++)
+        {
+            sdlResult1 = SDL_VTM_getAdcCode(SDL_VTM_INSTANCE_TS_0);
+            sdlResult2 = SDL_VTM_getAdcCode(SDL_VTM_INSTANCE_TS_0);
+            sdlResult3 = SDL_VTM_getAdcCode(SDL_VTM_INSTANCE_TS_0);
+            if ((sdlResult1 != SDL_PASS) || (sdlResult2 != SDL_PASS) || (sdlResult3 != SDL_PASS))
+            {
+                statusBits |= 0x1;
+                break;
+            }
+        }
+        for(vtmTestLoop = 0; vtmTestLoop < 0xFFFF; vtmTestLoop++)
+        {
+            sdlResult1 = SDL_VTM_getAdcCode(SDL_VTM_INSTANCE_TS_1);
+            sdlResult2 = SDL_VTM_getAdcCode(SDL_VTM_INSTANCE_TS_1);
+            sdlResult3 = SDL_VTM_getAdcCode(SDL_VTM_INSTANCE_TS_1);
+            if ((sdlResult1 != SDL_PASS) || (sdlResult2 != SDL_PASS) || (sdlResult3 != SDL_PASS))
+            {
+                statusBits |= 0x2;
+                break;
+            }
+        }
+
+        if(statusBits != 0x3)
+        {
+            DebugP_log("SDL_VTM_getAdcCode statusBits is %d  vtmTestLoop is %d \n", statusBits,vtmTestLoop);
+            DebugP_log("SDL_VTM_getAdcCode negative test failed on line no. %d \n", __LINE__);
+            testResult = -1;
+        }
+        SDL_VTM_disableTc();
+
+        /* Configured 2 sensors with maximum cycles gaps between them
+         and expected to catch waiting status bit of ADC conversion */
+        SDL_VTM_enableTs(0xC, 54U);
+        SDL_VTM_enableTc();
+        vtmTestLoop = 0;
+        statusBits = 0;
+
+        for(vtmTestLoop = 0; vtmTestLoop < 0xFFFF; vtmTestLoop++)
+        {
+            sdlResult1 = SDL_VTM_getAdcCode(SDL_VTM_INSTANCE_TS_2);
+            sdlResult2 = SDL_VTM_getAdcCode(SDL_VTM_INSTANCE_TS_2);
+            sdlResult3 = SDL_VTM_getAdcCode(SDL_VTM_INSTANCE_TS_2);
+            if ((sdlResult1 != SDL_PASS) || (sdlResult2 != SDL_PASS) || (sdlResult3 != SDL_PASS))
+            {
+                statusBits |= 0x4;
+                break;
+            }
+        }
+        for(vtmTestLoop = 0; vtmTestLoop < 0xFFFF; vtmTestLoop++)
+        {
+            sdlResult1 = SDL_VTM_getAdcCode(SDL_VTM_INSTANCE_TS_3);
+            sdlResult2 = SDL_VTM_getAdcCode(SDL_VTM_INSTANCE_TS_3);
+            sdlResult3 = SDL_VTM_getAdcCode(SDL_VTM_INSTANCE_TS_3);
+            if ((sdlResult1 != SDL_PASS) || (sdlResult2 != SDL_PASS) || (sdlResult3 != SDL_PASS))
+            {
+                statusBits |= 0x8;
+                break;
+            }
+        }
+
+        if(statusBits != 0xC)
+        {
+            DebugP_log("SDL_VTM_getAdcCode negative test failed on line no. %d \n", __LINE__);
+            testResult = -1;
+        }
+        SDL_VTM_disableTc();
+    }
     return (testResult);
 
 #endif

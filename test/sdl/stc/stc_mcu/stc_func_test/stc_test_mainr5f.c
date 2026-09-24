@@ -131,7 +131,7 @@ void STC_test_main(int32_t coreNumber,int32_t testType)
 
     DebugP_log("STC Test Application started for Core%d.\r\n",coreNumber);
     DebugP_log("If STC test is successfull, Core%d will go in to Reset.\r\n",coreNumber);
-    sdlResult=   SDL_STC_selfTest(test_case[coreNumber], (SDL_STC_TestType)testType,pConfig);
+    sdlResult=  SDL_STC_selfTest(test_case[coreNumber], (SDL_STC_TestType)testType,pConfig);
 
     if (sdlResult!=SDL_PASS)
     {
@@ -145,18 +145,20 @@ void STC_func_test_main(void *args)
     Board_driversOpen();
     /* disable IRQ */
     HwiP_disable();
+    int32_t sdlResult, testResult = 0;
+    SDL_STC_Config testNegConfig;
     static int32_t countInst=1,i;
 
     int32_t testTypePos = SDL_STC_TEST;
     int32_t testTypeNeg = SDL_STC_NEG_TEST;
 
-#ifdef SOC_AM263PX
+#if defined SOC_AM263PX || defined SOC_AM263X
     for (i=countInst; i>=1 ; i--)
 #else
     for (i=countInst; i>=0 ; i--)
 #endif
     {
-#ifdef SOC_AM263PX
+#if defined SOC_AM263PX || defined SOC_AM263X
         START:
 #endif
         test_Result=  SDL_STC_getStatus(test_case[i]);
@@ -185,7 +187,7 @@ void STC_func_test_main(void *args)
             case SDL_STC_NOT_RUN:
             {
                 STC_test_main(i,testTypePos);
-#ifdef SOC_AM263PX
+#if defined SOC_AM263PX || defined SOC_AM263X
                 volatile uint32_t cnt=0xFFFFU;
                 while(cnt-- != 0);
                 goto START;
@@ -202,12 +204,75 @@ void STC_func_test_main(void *args)
 
         }
     }
-    DebugP_log("Waiting in loop in STC_Main(). \r\n");
+
+    /* Coverage Testacses start */
+
+    sdlResult = SDL_STC_getStatus(SDL_STC_INST_MAINR5F0);
+    if(sdlResult == INVALID_RESULT)
+    {
+        testResult++;
+        DebugP_log("SDL_STC_getStatus positive test is failed %d\r\n", __LINE__);
+    }
+#if defined SOC_AM263PX || defined SOC_AM263X
+    sdlResult = SDL_STC_getStatus(SDL_STC_INST_MAINR5F1);
+    if(sdlResult == INVALID_RESULT)
+    {
+        testResult++;
+        DebugP_log("SDL_STC_getStatus positive test is failed %d\r\n", __LINE__);
+    }
+#endif
+    sdlResult = SDL_STC_getStatus(SDL_STC_INVALID_INSTANCE);
+    if(sdlResult != INVALID_RESULT)
+    {
+        testResult++;
+        DebugP_log("SDL_STC_getStatus negative test is failed %d\r\n", __LINE__);
+    }
+    sdlResult = SDL_STC_selfTest(SDL_STC_INST_MAINR5F0, SDL_STC_NEG_TEST,NULL);
+    if(sdlResult == SDL_PASS)
+    {
+        testResult++;
+        DebugP_log("SDL_STC_selfTest negative test is failed %d\r\n", __LINE__);
+    }
+#if defined SOC_AM263PX || defined SOC_AM263X
+    sdlResult = SDL_STC_selfTest(SDL_STC_INST_MAINR5F1, SDL_STC_NEG_TEST,NULL);
+    if(sdlResult == SDL_PASS)
+    {
+        testResult++;
+        DebugP_log("SDL_STC_selfTest negative test is failed %d\r\n", __LINE__);
+    }
+#endif
+    sdlResult = SDL_STC_selfTest(SDL_STC_INVALID_INSTANCE, SDL_STC_NEG_TEST,NULL);
+    if(sdlResult == SDL_PASS)
+    {
+        testResult++;
+        DebugP_log("SDL_STC_selfTest negative test is failed %d\r\n", __LINE__);
+    }
+    sdlResult = SDL_STC_selfTest(SDL_STC_INST_MAINR5F0, INVALID_TEST,&testNegConfig);
+    if(sdlResult == SDL_PASS)
+    {
+        testResult++;
+        DebugP_log("SDL_STC_selfTest negative test is failed %d\r\n", __LINE__);
+    }
+    sdlResult = SDL_STC_selfTest(SDL_STC_INVALID_INSTANCE, INVALID_TEST,&testNegConfig);
+    if(sdlResult == SDL_PASS)
+    {
+        testResult++;
+        DebugP_log("SDL_STC_selfTest negative test is failed %d\r\n", __LINE__);
+    }
+
+    if (testResult == 0)
+    {
+        DebugP_log("\n All tests have passed \n");
+    }
+    else
+    {
+        DebugP_log("\n %d Testcases Failed \n", testResult);
+    }
+
+    /* Coverage testacses end */
 
     Board_driversClose();
     Drivers_close();
-
-    while(1);
 
 }
 
