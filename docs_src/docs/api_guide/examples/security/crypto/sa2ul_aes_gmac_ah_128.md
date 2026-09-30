@@ -4,7 +4,7 @@
 
 # Introduction
 
-This example demonstrates the AES GMAC-128 Authentication Header (AH) Encryption and Decryptions using SA2UL module.
+This example demonstrates the AES GMAC-128 Authentication Header (AH) authentication using SA2UL module.
 
 # Supported Combinations {#EXAMPLES_DRIVERS_SA2UL_AES_GMAC_AH_128_COMBOS}
 

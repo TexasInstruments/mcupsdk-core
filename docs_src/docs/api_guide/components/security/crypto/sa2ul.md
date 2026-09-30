@@ -63,6 +63,7 @@ The SA2_UL subsystem is designed to provide a generic cryptographic acceleration
         - <b>AES-CBC</b>(128/256)(<b>C</b>ipher <b>B</b>lock <b>C</b>haining)
         - <b>AES-ECB</b>(128/256)(<b>E</b>lectronic <b>C</b>ode <b>B</b>ook)
         - <b>AES-CMAC</b>(128/256)(<b>C</b>ipher-based <b>M</b>essage <b>A</b>uthentication <b>C</b>ode)
+        - <b>AES-GMAC-AH</b>(128/256)(<b>G</b>alois <b>M</b>essage <b>A</b>uthentication <b>C</b>ode, Authentication Header only)
 - Supports random number generator(<b>RNG</b>)
     - Keys and initialization values (<b>IV</b>s) for encryption
     - Keys for <b>keyed MAC</b> algorithms
@@ -186,6 +187,21 @@ This sequence performs AES CMAC-128 and CMAC-256.
 - #Crypto_cmacGenSubKeys()      : This function Generate Sub keys for CMAC calculation.
 - #SA2UL_contextAlloc()         : Function to configure secure context.
 - #SA2UL_contextProcess()       : Function to transfer and receive data buffer.
+- #SA2UL_contextFree()          : Function to free secure context configuration.
+- #Crypto_close()               : De-initialize the SA2UL instance, disable Sa2ul hw engines and de-initialize dma and clears context.
+
+### API Sequence for AES-GMAC-AH Algorithm
+
+This sequence performs AES GMAC-AH-128 and GMAC-AH-256 (Authentication Header, authentication-only, no ciphertext output).
+
+GMAC-AH requires the GHASH key (H) to be generated first via AES-ECB encryption of a zero block. This requires two context allocation steps.
+
+- #Crypto_open()                : Initializes a Crypto context and Open an instance of the SA2UL module, enable Sa2ul hw engines and initialize dma.
+- #SA2UL_contextAlloc()         : Function to configure secure context for GHASH generation. Set encMode to #SA2UL_ENC_MODE_ECB, encDirection to #SA2UL_ENC_DIR_ENCRYPT, inputLen to 16 bytes (zero block).
+- #SA2UL_contextProcess()       : Function to process zero block and generate GHASH key (H) in output buffer.
+- #SA2UL_contextFree()          : Function to free secure context configuration.
+- #SA2UL_contextAlloc()         : Function to configure secure context for GMAC-AH. Set encMode to #SA2UL_ENC_MODE_GMAC_AH, use generated GHASH in ctxParams.ghash, set aadLen to length of AAD, inputLen to AAD length.
+- #SA2UL_contextProcess()       : Function to transfer AAD and compute ICV (authentication tag) in gSa2ulCtxObj.computedHash.
 - #SA2UL_contextFree()          : Function to free secure context configuration.
 - #Crypto_close()               : De-initialize the SA2UL instance, disable Sa2ul hw engines and de-initialize dma and clears context.
 
