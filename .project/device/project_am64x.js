@@ -64,6 +64,7 @@ const example_file_list = [
     "examples/drivers/adc/adc_singleshot/.project/project.js",
     "examples/drivers/boot/sbl_emmc/.project/project.js",
     "examples/drivers/boot/sbl_emmc_linux/.project/project.js",
+    "examples/drivers/boot/sbl_enet_uniflash/.project/project.js",
     "examples/drivers/boot/sbl_jtag_uniflash/.project/project.js",
     "examples/drivers/boot/sbl_null/.project/project.js",
     "examples/drivers/boot/sbl_ospi/.project/project.js",
