@@ -9,6 +9,7 @@ During the switcing between GP to HS or vise versa, make sure to do clean build 
 \cond SOC_AM64X || SOC_AM243X
    -# \subpage EXAMPLES_DRIVERS_SBL_NULL
    -# \subpage EXAMPLES_DRIVERS_SBL_OSPI
+   -# \subpage EXAMPLES_DRIVERS_SBL_OSPI_ENET
    -# \subpage EXAMPLES_DRIVERS_SBL_OSPI_MULTI_PARTITION
    -# \subpage EXAMPLES_DRIVERS_SBL_EMMC
    -# \subpage EXAMPLES_DRIVERS_SBL_PCIE_HOME
