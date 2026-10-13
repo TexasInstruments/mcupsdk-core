@@ -98,11 +98,11 @@ int32_t gCryptoCmac128DiffInputSizes[3] =
     16, 20, 64
 };
 
-/* Intermediate buffer to calculate Cmac */
-uint8_t gCryptoAesCmac_X[APP_CRYPTO_AES_BLOCK_LENGTH];
+/* Message handed to SA2UL CMAC (whole message, SA2UL pads a partial last block) */
+uint8_t gCryptoAesCmacMsg[APP_CRYPTO_AES_CMAC_128_INPUT_LENGTH] __attribute__ ((aligned (SA2UL_CACHELINE_ALIGNMENT)));
 
-/* Intermediate buffer to calculate Cmac */
-uint8_t gCryptoAesCmac_Y[APP_CRYPTO_AES_BLOCK_LENGTH];
+/* SA2UL CMAC pass-through data output (DMA output); the MAC itself is returned in gSa2ulCtxObj.computedHash */
+uint8_t gCryptoAesCmacMsgOut[APP_CRYPTO_AES_CMAC_128_INPUT_LENGTH] __attribute__ ((aligned (SA2UL_CACHELINE_ALIGNMENT)));
 
 /* Cmac output buf */
 uint8_t gCryptoAesCmac128ResultBuf[APP_CRYPTO_AES_CMAC_OUTPUT_LENGTH] __attribute__ ((aligned (SA2UL_CACHELINE_ALIGNMENT)));
@@ -115,7 +115,6 @@ SA2UL_ContextObject  gSa2ulCtxObj __attribute__ ((aligned (SA2UL_CACHELINE_ALIGN
 int32_t app_aes_ecb_128(uint8_t *input,uint8_t *key, uint8_t inputLen, uint8_t *output);
 void app_aes_cmac_128( uint8_t *key, uint8_t *input, int32_t length, uint8_t *mac);
 void app_padding ( uint8_t *lastb, uint8_t *pad, int32_t length );
-void app_xor_128(uint8_t *a, uint8_t *b, uint8_t *out);
 
 void crypto_aes_cmac_128(void *args)
 {
@@ -176,9 +175,10 @@ void crypto_aes_cmac_128(void *args)
 
 void app_aes_cmac_128( uint8_t *key, uint8_t *input, int32_t length, uint8_t *mac)
 {
-    int32_t             i, numOfRounds,flag;
-    uint8_t             M_last[APP_CRYPTO_AES_BLOCK_LENGTH], padded[APP_CRYPTO_AES_BLOCK_LENGTH];
+    uint32_t            msgLen;
+    uint8_t            *lastSubkey;
     Crypto_Params       params;
+    SA2UL_ContextParams ctxParams;
     int32_t             status;
     uint32_t            aesBlockLength = APP_CRYPTO_AES_BLOCK_LENGTH;
 
@@ -190,49 +190,60 @@ void app_aes_cmac_128( uint8_t *key, uint8_t *input, int32_t length, uint8_t *ma
     status = Crypto_cmacGenSubKeys(&params);
     DebugP_assert(SystemP_SUCCESS == status);
     
-    /* Number of rounds */
-    numOfRounds =  (length+15)/ aesBlockLength;
-    
-    if ( numOfRounds == 0 )
+    /* Copy the message to a DMA-able buffer, SA2UL runs the full CBC-MAC chain */
+    msgLen = (uint32_t)length;
+    memcpy(gCryptoAesCmacMsg, input, msgLen);
+
+    if(( length != 0 ) && (( length % aesBlockLength ) == 0 ))
     {
-        numOfRounds = 1;
-        flag = 0;
+        /* last block is a complete block, SA2UL applies Key1 */
+        lastSubkey = params.key1;
     }
     else
     {
-        if(( length % aesBlockLength ) == 0 )
-        {/* last block is a complete block */
-            flag = 1;
-        } 
-        else 
-        { /* last block is not complete block */
-            flag = 0;
+        /* last block is not complete block, SA2UL applies Key2 */
+        lastSubkey = params.key2;
+
+        if( length == 0 )
+        {
+            app_padding(input, gCryptoAesCmacMsg, 0);
+            msgLen = aesBlockLength;
         }
     }
 
-    if( flag )
-    { /* last block is complete block */
-        app_xor_128(&input[aesBlockLength*(numOfRounds-1)],params.key1,M_last);
-    } 
-    else
-    {
-        app_padding(&input[aesBlockLength*(numOfRounds-1)], padded, length % aesBlockLength);
-        app_xor_128(padded,params.key2, M_last);
-    }
+    /*
+     * Configure secure context for AES-128 CMAC over the whole message.
+     * All blocks, including the intermediate ones and the padding, are processed by SA2UL CMAC.
+     */
+    memset(&ctxParams, 0, sizeof(ctxParams));
+    ctxParams.opType       = SA2UL_OP_ENC;
+    ctxParams.encAlg       = SA2UL_ENC_ALG_AES;
+    ctxParams.encMode      = SA2UL_ENC_MODE_CMAC;
+    ctxParams.encKeySize   = SA2UL_ENC_KEYSIZE_128;
+    ctxParams.encDirection = SA2UL_ENC_DIR_ENCRYPT;
+    memcpy(&ctxParams.key[0], &key[0], APP_CRYPTO_AES_CMAC_128_MAXKEY_LENGTH);
+    memcpy(ctxParams.cmacSubkey, lastSubkey, SA2UL_CMAC_SUBKEY_LENGTH_BYTES);
+    ctxParams.inputLen     = msgLen;
+    gSa2ulCtxObj.totalLengthInBytes = msgLen;
 
-    memset(gCryptoAesCmac_X, 0x00, aesBlockLength);
-    for ( i=0; i<numOfRounds-1; i++ )
-    {
-        /* Y := Mi (+) X  */
-        app_xor_128(gCryptoAesCmac_X, &input[aesBlockLength*i], gCryptoAesCmac_Y);
-        /* X := AES-128(KEY, Y); */
-        app_aes_ecb_128(gCryptoAesCmac_Y, key, APP_CRYPTO_AES_BLOCK_LENGTH, gCryptoAesCmac_X);
-    }
+    /* Function to configure secure context */
+    status = SA2UL_contextAlloc(gCryptoAesEcb128Context.drvHandle, &gSa2ulCtxObj, &ctxParams);
+    DebugP_assert(SystemP_SUCCESS == status);
 
-    app_xor_128(gCryptoAesCmac_X, M_last, gCryptoAesCmac_Y);
-    app_aes_ecb_128(gCryptoAesCmac_Y, key, APP_CRYPTO_AES_BLOCK_LENGTH, gCryptoAesCmac_X);
+    /* Perform cache writeback */
+    CacheP_wb(gCryptoAesCmacMsg, msgLen, CacheP_TYPE_ALLD);
+    CacheP_inv(gCryptoAesCmacMsg, msgLen, CacheP_TYPE_ALLD);
 
-    memcpy(mac,gCryptoAesCmac_X, aesBlockLength);
+    /* Function to transfer and receive data buffer */
+    status = SA2UL_contextProcess(&gSa2ulCtxObj, gCryptoAesCmacMsg, msgLen, gCryptoAesCmacMsgOut);
+    DebugP_assert(SystemP_SUCCESS == status);
+
+   /* Function to free secure context configuration*/
+    status = SA2UL_contextFree(&gSa2ulCtxObj);
+    DebugP_assert(SystemP_SUCCESS == status);
+
+    /* The CMAC tag is returned in the context object */
+    memcpy(mac, gSa2ulCtxObj.computedHash, APP_CRYPTO_AES_CMAC_OUTPUT_LENGTH);
 }
 
 int32_t app_aes_ecb_128(uint8_t *input, uint8_t *key, uint8_t inputLen, uint8_t *output)
@@ -268,14 +279,6 @@ int32_t app_aes_ecb_128(uint8_t *input, uint8_t *key, uint8_t inputLen, uint8_t 
     DebugP_assert(SystemP_SUCCESS == status);
 
     return status;
-}
-void app_xor_128(uint8_t *a, uint8_t *b, uint8_t *out)
-{
-    int32_t i;
-      for (i=0;i<APP_CRYPTO_AES_BLOCK_LENGTH; i++)
-      {
-          out[i] = a[i] ^ b[i];
-      }
 }
 void app_padding ( uint8_t *lastb, uint8_t *pad, int32_t length )
   {
