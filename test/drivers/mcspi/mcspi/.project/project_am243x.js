@@ -58,6 +58,13 @@ const lnkfiles = {
     ]
 };
 
+const defines_r5f = {
+    common: [
+        "R5F_CORE",
+        "ENABLE_MT_TESTS",
+    ],
+};
+
 const syscfgfile = "../example.syscfg"
 
 const templates_freertos_r5f =
@@ -129,6 +136,7 @@ function getComponentBuildProperty(buildOption) {
                 build_property.libs = libs_freertos_r5f;
                 build_property.templates = templates_freertos_r5f;
             }
+            build_property.defines = defines_r5f;
         }
     }
 

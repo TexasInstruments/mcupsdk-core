@@ -65,6 +65,7 @@ INCLUDES_common := \
 DEFINES_common := \
 	-DSOC_AM64X \
 	-DR5F_CORE \
+	-DENABLE_MT_TESTS \
 	-DOS_FREERTOS \
 
 CFLAGS_common := \

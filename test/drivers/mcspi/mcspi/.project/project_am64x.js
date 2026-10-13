@@ -77,13 +77,15 @@ const lnkfiles = {
 
 const defines_r5f = {
     common: [
-        "R5F_CORE"
+        "R5F_CORE",
+        "ENABLE_MT_TESTS",
     ],
 };
 
 const defines_a53 = {
     common: [
-        "A53_CORE"
+        "A53_CORE",
+        "ENABLE_MT_TESTS",
     ],
 };
 
