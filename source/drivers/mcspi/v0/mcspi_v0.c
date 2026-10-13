@@ -574,18 +574,15 @@ int32_t MCSPI_transferCancel(MCSPI_Handle handle)
             lldStatus = MCSPI_lld_readWriteDmaCancel(mcspiLldHandle);
         }
 
-        obj->transaction->status = MCSPI_TRANSFER_CANCELLED;
-        obj->transaction = NULL;
-    }
-    if ((lldStatus != MCSPI_STATUS_SUCCESS) &&
-        (lldStatus == MCSPI_INVALID_PARAM)  &&
-        (lldStatus != MCSPI_TRANSFER_CANCELLED))
-    {
-        status = SystemP_FAILURE;
-    }
-    else
-    {
-        status = SystemP_SUCCESS;
+        if (lldStatus == MCSPI_TRANSFER_CANCELLED)
+        {
+            obj->transaction->status = MCSPI_TRANSFER_CANCELLED;
+            obj->transaction = NULL;
+        }
+        else
+        {
+            status = MCSPI_STATUS_FAILURE;
+        }
     }
 
     return (status);
