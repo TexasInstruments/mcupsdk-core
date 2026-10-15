@@ -2,9 +2,16 @@ let path = require('path');
 
 let device = "am261x";
 
-const files = {
+const nortos_files = {
     common: [
         "dfu_nortos.c",
+        "main.c",
+    ],
+};
+
+const freertos_files = {
+    common: [
+        "dfu_freertos.c",
         "main.c",
     ],
 };
@@ -56,7 +63,7 @@ const includes_freertos_r5f_common = {
     common: [
         "${MCU_PLUS_SDK_PATH}/source/kernel/freertos/FreeRTOS-Kernel/include",
         "${MCU_PLUS_SDK_PATH}/source/kernel/freertos/config/am261x/r5f",
-        "${MCU_PLUS_SDK_PATH}/source/usb/tinyusb/config/nortos/am261x/dfu_config",
+        "${MCU_PLUS_SDK_PATH}/source/usb/tinyusb/config/freertos/am261x/dfu_config",
         "${MCU_PLUS_SDK_PATH}/source/usb/tinyusb/tinyusb-stack_0.20.0/src",
     ],
 };
@@ -101,7 +108,7 @@ const libs_freertos_r5f_ti_arm_clang = {
         "drivers.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
         "board.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
         "usbd_synp_freertos.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
-        "usbd_tusb_dfu_nortos.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
+        "usbd_tusb_dfu_freertos.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
     ],
 };
 
@@ -111,7 +118,13 @@ const libs_freertos_r5f_iar_arm = {
         "drivers.am261x.r5f.iar-arm.${ConfigName}.lib",
         "board.am261x.r5f.iar-arm.${ConfigName}.lib",
         "usbd_synp_freertos.am261x.r5f.iar-arm.${ConfigName}.lib",
-        "usbd_tusb_dfu_nortos.am261x.r5f.iar-arm.${ConfigName}.lib",
+        "usbd_tusb_dfu_freertos.am261x.r5f.iar-arm.${ConfigName}.lib",
+    ],
+};
+
+const cflags_iar_arm = {
+    common: [
+        "--diag_suppress=Pe111",
     ],
 };
 
@@ -179,7 +192,6 @@ function getComponentProperty() {
 function getComponentBuildProperty(buildOption) {
     let build_property = {};
 
-    build_property.files = files;
     build_property.filedirs = filedirs;
     build_property.syscfgfile = syscfgfile;
     build_property.defines = defines;
@@ -190,6 +202,7 @@ function getComponentBuildProperty(buildOption) {
             build_property.lnkfiles = lnkfiles_ti_arm_clang;
             if(buildOption.os.match(/freertos*/) )
             {
+                build_property.files = freertos_files;
                 build_property.includes = includes_freertos_r5f_ti_arm_clang;
                 build_property.libdirs = libdirs_freertos;
                 build_property.libs = libs_freertos_r5f_ti_arm_clang;
@@ -197,6 +210,7 @@ function getComponentBuildProperty(buildOption) {
             }
             else
             {
+                build_property.files = nortos_files;
                 build_property.includes = includes_nortos_r5f;
                 build_property.libdirs = libdirs_nortos;
                 build_property.libs = libs_nortos_r5f_ti_arm_clang;
@@ -207,13 +221,16 @@ function getComponentBuildProperty(buildOption) {
             build_property.lnkfiles = lnkfiles_iar_arm;
             if(buildOption.os.match(/freertos*/) )
             {
+                build_property.files = freertos_files;
                 build_property.includes = includes_freertos_r5f_iar_arm;
                 build_property.libdirs = libdirs_freertos;
                 build_property.libs = libs_freertos_r5f_iar_arm;
                 build_property.templates = templates_freertos_r5f;
+                build_property.cflags = cflags_iar_arm;
             }
             else
             {
+                build_property.files = nortos_files;
                 build_property.includes = includes_nortos_r5f;
                 build_property.libdirs = libdirs_nortos;
                 build_property.libs = libs_nortos_r5f_iar_arm;

@@ -69,7 +69,7 @@ const includes_freertos_r5f_common = {
     common: [
         "${MCU_PLUS_SDK_PATH}/source/kernel/freertos/FreeRTOS-Kernel/include",
         "${MCU_PLUS_SDK_PATH}/source/kernel/freertos/config/am261x/r5f",
-        "${MCU_PLUS_SDK_PATH}/source/usb/tinyusb/config/nortos/am261x/ncm_config",
+        "${MCU_PLUS_SDK_PATH}/source/usb/tinyusb/config/freertos/am261x/ncm_config",
         "${MCU_PLUS_SDK_PATH}/source/usb/tinyusb/tinyusb-stack_0.20.0/src",
         "${MCU_PLUS_SDK_PATH}/source/usb/tinyusb/tinyusb-stack_0.20.0/lib/networking",
         "${MCU_PLUS_SDK_PATH}/source/networking/lwip/lwip-stack/src/include",

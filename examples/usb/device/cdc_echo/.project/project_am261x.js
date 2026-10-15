@@ -65,7 +65,7 @@ const includes_freertos_r5f_common = {
     common: [
         "${MCU_PLUS_SDK_PATH}/source/kernel/freertos/FreeRTOS-Kernel/include",
         "${MCU_PLUS_SDK_PATH}/source/kernel/freertos/config/am261x/r5f",
-        "${MCU_PLUS_SDK_PATH}/source/usb/tinyusb/config/nortos/am261x/cdc_config",
+        "${MCU_PLUS_SDK_PATH}/source/usb/tinyusb/config/freertos/am261x/cdc_config",
         "${MCU_PLUS_SDK_PATH}/source/usb/tinyusb/tinyusb-stack_0.20.0/src",
     ],
 };
@@ -111,7 +111,7 @@ const libs_freertos_r5f_ti_arm_clang = {
         "drivers.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
         "board.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
         "usbd_synp_freertos.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
-        "usbd_tusb_cdc_nortos.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
+        "usbd_tusb_cdc_freertos.am261x.r5f.ti-arm-clang.${ConfigName}.lib",
     ],
 };
 
@@ -121,10 +121,15 @@ const libs_freertos_r5f_iar_arm = {
         "drivers.am261x.r5f.iar-arm.${ConfigName}.lib",
         "board.am261x.r5f.iar-arm.${ConfigName}.lib",
         "usbd_synp_freertos.am261x.r5f.iar-arm.${ConfigName}.lib",
-        "usbd_tusb_cdc_nortos.am261x.r5f.iar-arm.${ConfigName}.lib",
+        "usbd_tusb_cdc_freertos.am261x.r5f.iar-arm.${ConfigName}.lib",
     ],
 };
 
+const cflags_iar_arm = {
+    common: [
+        "--diag_suppress=Pe111",
+    ],
+};
 
 const lnkfiles_ti_arm_clang = {
     common: [
@@ -226,6 +231,7 @@ function getComponentBuildProperty(buildOption) {
                 build_property.libdirs = libdirs_freertos;
                 build_property.libs = libs_freertos_r5f_iar_arm;
                 build_property.templates = templates_freertos_r5f;
+                build_property.cflags = cflags_iar_arm;
             }
             else
             {
