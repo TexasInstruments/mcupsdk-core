@@ -263,6 +263,7 @@ const example_file_list = [
     "examples/sdl/stog_r5f/.project/project.js",
     "examples/sdl/mtog/mtog_example/.project/project.js",
     "examples/sdl/ecc/.project/project.js",
+    "examples/sdl/ecc/sdl_ecc_pru/.project/project.js",
     "examples/sdl/ecc_r5f_cache/.project/project.js",
     "examples/sdl/ecc_sec/.project/project.js",
     "examples/sdl/ecc_tcm/.project/project.js",

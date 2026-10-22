@@ -257,6 +257,7 @@ const example_file_list = [
     "examples/sdl/r5f_cpu_utils/.project/project.js",
     "examples/sdl/esm/mcu_esm0/.project/project.js",
     "examples/sdl/ecc/.project/project.js",
+    "examples/sdl/ecc/sdl_ecc_pru/.project/project.js",
     "examples/sdl/ecc_r5f_cache/.project/project.js",
     "examples/sdl/ecc_sec/.project/project.js",
     "examples/sdl/ecc_tcm/.project/project.js",
@@ -515,7 +516,7 @@ function getEnableGccBuild() {
 }
 
 function getOsList(cpu) {
-    return ["nortos", "freertos"];    
+    return ["nortos", "freertos"];
 }
 
 module.exports = {
