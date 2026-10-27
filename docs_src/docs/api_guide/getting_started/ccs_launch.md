@@ -70,20 +70,33 @@ A quick recap of the steps that need to have been done before you proceed
 - Make sure you have built the example of interest as mentioned in \ref GETTING_STARTED_BUILD
 
 ## Launch CCS {#CCS_LAUNCH}
-
+\if SOC_AM64X 
+- Start Project-less Debug with the target configuration created with \ref CCS_NEW_TARGET_CONFIG
+\elseif SOC_AM243X
+- Start Project-less Debug with the target configuration created with \ref CCS_NEW_TARGET_CONFIG
+\else
 - Launch the target configuration created with \ref CCS_NEW_TARGET_CONFIG
+\endif
 
-    \imageStyle{ccs_launch_00.png,width:30%}
-    \image html ccs_launch_00.png "Launch Target Configuration"
+
+\imageStyle{ccs_launch_00.png,width:30%}
+\image html ccs_launch_00.png "Launch Target Configuration"
 
 \cond SOC_AM263X || SOC_AM261X || SOC_AM263PX
 \note When debugging an application with SBL NULL, ensure the Target configuration is created without an Initialization script.
 \endcond
 
+\if SOC_AM64X 
+- You will see the AM64X target configuration in the "Threads" tab of "Debug" window as shown below
+\elseif SOC_AM243X
+- You will see the AM243X target configuration in the "Threads" tab of "Debug" window as shown below
+\else
 - You will see the @VAR_SOC_NAME target configuration in the "Debug" window as shown below
+\endif
 
-    \imageStyle{ccs_launch_01.png,width:30%}
-    \image html ccs_launch_01.png "Target Configuration After Launch"
+
+\imageStyle{ccs_launch_01.png,width:30%}
+\image html ccs_launch_01.png "Target Configuration After Launch"
 
 \cond SOC_AM273X
 - When using the \ref EVM_FLASH_SOC_INIT you need to remove the gel files from CS_DAP_0 core.
@@ -175,7 +188,17 @@ continue debugging or reload application of interest on the cores.
     \image html ccs_load_run_02_am26.png "Load Program"
 \endcond
 
-\cond SOC_AM273X || SOC_AM64X || SOC_AM243X
+\cond SOC_AM64X
+<br/>
+    \imageStyle{ccs_load_run_02_theia.png,width:50%}
+    \image html ccs_load_run_02_theia.png "Load Program"
+\endcond
+\cond SOC_AM243X
+<br/>
+    \imageStyle{ccs_load_run_02_theia_243.png,width:50%}
+    \image html ccs_load_run_02_theia_243.png "Load Program"
+\endcond
+\cond SOC_AM273X 
 <br/>
     \imageStyle{ccs_load_run_02.png,width:50%}
     \image html ccs_load_run_02.png "Load Program"
@@ -187,10 +210,10 @@ continue debugging or reload application of interest on the cores.
     \image html ccs_load_run_03.png "Select Program for Makefile Build"
 
 - **When using CCS projects**,
-\cond SOC_AM263X || SOC_AM263PX || SOC_AM261X
+\cond SOC_AM263X || SOC_AM263PX || SOC_AM261X || SOC_AM64X || SOC_AM243X
   - In the "Load Program" dialog, select "Workspace", select the project and then select the program as shown below,
 \endcond
-\cond SOC_AM273X || SOC_AM64X || SOC_AM243X
+\cond SOC_AM273X 
   - In the "Load Program" dialog, select "Browse Project", select the project and then select the program as shown below,
 \endcond
 
@@ -200,10 +223,15 @@ continue debugging or reload application of interest on the cores.
     \image html ccs_load_run_04_am26.png "Select Program for CCS Projects Build"
 \endcond
 
-\cond SOC_AM273X || SOC_AM64X || SOC_AM243X
+\cond SOC_AM273X 
 <br/>
     \imageStyle{ccs_load_run_04.png,width:40%}
     \image html ccs_load_run_04.png "Select Program for CCS Projects Build"
+\endcond
+\cond SOC_AM64X || SOC_AM243X
+<br/>
+    \imageStyle{ccs_load_run_04_theia.png,width:40%}
+    \image html ccs_load_run_04_theia.png "Select Program for CCS Projects Build"
 \endcond
 <br/>
     \imageStyle{ccs_load_run_05.png,width:45%}
@@ -211,29 +239,45 @@ continue debugging or reload application of interest on the cores.
 
 - After the program is loaded, you will see the program is halted at "main" as shown below
 
-    \imageStyle{ccs_load_run_06.png,width:35%}
+    \imageStyle{ccs_load_run_06.png,width:40%}
     \image html ccs_load_run_06.png "Program at main()"
 
 - Depending on the example you are running, you may need to load more programs on other CPUs
   for the example to work as expected. Typically, this is needed for multi-core interprocessor
   communication (IPC) examples. For the "hello world" program shown above, no more programs need to be loaded.
 
+\if SOC_AM64X 
+- Select "Continue" to run the program and debug using the various CCS debug options
+\elseif SOC_AM243X
+- Select "Continue" to run the program and debug using the various CCS debug options
+\else
 - Select "Resume" to run the program and debug using the various CCS debug options
+\endif
 <br/> 
 \cond SOC_AM263X || SOC_AM263PX || SOC_AM261X
     \imageStyle{ccs_load_run_07_am26.png,width:30%}
     \image html ccs_load_run_07_am26.png "Load Program"
 \endcond
 
-\cond SOC_AM273X || SOC_AM64X || SOC_AM243X
+\cond SOC_AM273X
 <br/>
     \imageStyle{ccs_load_run_07.png,width:30%}
     \image html ccs_load_run_07.png "Load Program"
 \endcond
+\cond SOC_AM64X
+<br/>
+    \imageStyle{ccs_load_run_07_theia.png,width:30%}
+    \image html ccs_load_run_07_theia.png "Load Program"
+\endcond
+\cond SOC_AM243X
+<br/>
+    \imageStyle{ccs_load_run_07_theia_243.png,width:30%}
+    \image html ccs_load_run_07_theia_243.png "Load Program"
+\endcond
 - The program output will be seen on CCS console, and/or UART terminal, if enabled.
   Below shows a sample output on both CCS console and UART console, after running the "hello world" program.
 
-    \imageStyle{ccs_load_run_08.png,width:90%}
+    \imageStyle{ccs_load_run_08.png,width:80%}
     \image html ccs_load_run_08.png "Run the Program"
 
 \cond SOC_AM273X

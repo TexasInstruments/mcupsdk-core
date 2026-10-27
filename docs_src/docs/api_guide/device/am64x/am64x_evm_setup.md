@@ -54,15 +54,15 @@ Refer to SK page for more details on the AM64X-SK, https://www.ti.com/tool/SK-AM
     \imageStyle{ccs_uart_identify.png,width:30%}
     \image html ccs_uart_identify.png "Identify UART Port in Windows Device Manager"
 
-- In CCS, goto "View > Terminal"
+- In CCS, goto "View > Console > Serial Console"
 
-    \imageStyle{ccs_uart_00.png,width:20%}
-    \image html ccs_uart_00.png "UART Terminal Menu"
+    \imageStyle{serial_console_selection.png,width:40%}
+    \image html serial_console_selection.png "UART Terminal Menu"
 
 - Open a new UART terminal
 
-    \imageStyle{ccs_uart_01.png,width:50%}
-    \image html ccs_uart_01.png "Open New UART Terminal"
+    \imageStyle{open_uart_terminal.png,width:50%}
+    \image html open_uart_terminal.png "Open New UART Terminal"
 
 - Select the UART port, keep other options to default, i.e 115200 baud rate - 8 data bits - No parity - 1 stop bit,
 
@@ -73,8 +73,8 @@ Refer to SK page for more details on the AM64X-SK, https://www.ti.com/tool/SK-AM
 
   - We use the 2nd USB serial port, as seen in the device manager, as terminal output for examples which run from M4F
 
-      \imageStyle{ccs_uart_02.png,width:25%}
-      \image html ccs_uart_02.png "Connect to UART port"
+      \imageStyle{select_uart_options.png,width:25%}
+      \image html select_uart_options.png "Connect to UART port"
 
   - In this screenshot this happens to be COM13 and COM14 however on your machine this could be different.
     One tip to make sure there is no mistake in identifying the UART port is to disconnect all other UART to USB devices other than this EVM before checking in device manager.
@@ -97,15 +97,15 @@ Refer to SK page for more details on the AM64X-SK, https://www.ti.com/tool/SK-AM
     \imageStyle{sk_ccs_uart_identify.png,width:60%}
     \image html sk_ccs_uart_identify.png "Identify UART Port in Windows Device Manager"
 
-- In CCS, goto "View > Terminal"
+- In CCS, goto "View > Console > Serial Console"
 
-    \imageStyle{ccs_uart_00.png,width:20%}
-    \image html ccs_uart_00.png "UART Terminal Menu"
+    \imageStyle{serial_console_selection.png,width:40%}
+    \image html serial_console_selection.png "UART Terminal Menu"
 
 - Open a new UART terminal
 
-    \imageStyle{ccs_uart_01.png,width:50%}
-    \image html ccs_uart_01.png "Open New UART Terminal"
+    \imageStyle{open_uart_terminal.png,width:50%}
+    \image html open_uart_terminal.png "Open New UART Terminal"
 
 - Select the UART port, keep other options to default, i.e 115200 baud rate - 8 data bits - No parity - 1 stop bit,
 
@@ -116,8 +116,8 @@ Refer to SK page for more details on the AM64X-SK, https://www.ti.com/tool/SK-AM
 
   - We use the 1st USB serial port, as seen in the device manager, as terminal output for examples which run from M4F
 
-      \imageStyle{sk_ccs_uart_02.png,width:25%}
-      \image html sk_ccs_uart_02.png "Connect to UART port"
+      \imageStyle{select_uart_options.png,width:25%}
+      \image html select_uart_options.png "Connect to UART port"
 
   - In this screenshot this happens to be COM5 and COM6 however on your machine this could be different.
     One tip to make sure there is no mistake in identifying the UART port is to disconnect all other UART to USB devices other than this AM64X-SK before checking in device manager.

@@ -99,7 +99,7 @@
 
 - Launch CCS
 
-\cond SOC_AM273X || SOC_AM64X || SOC_AM243X
+\cond SOC_AM273X
 - Goto "Window > Preferences"
 
     \imageStyle{ccs_setup_00.png,width:20%}
@@ -116,6 +116,25 @@
 
     \imageStyle{ccs_setup_02.png,width:50%}
     \image html ccs_setup_02.png "CCS Compilers"
+\endcond
+
+\cond   SOC_AM64X || SOC_AM243X
+- Goto "File > Preferences > Code Composer Studio Settings"
+
+    \imageStyle{ccs_settings.png,width:40%}
+    \image html ccs_settings.png "CCS Preferences"
+
+- Goto "General > Products", make sure you see SysConfig @VAR_SYSCFG_VERSION listed here.
+  - Sometimes, you need to click "Restore Defaults" and then "Refresh"
+
+    \imageStyle{ccs_products.png,width:40%}
+    \image html ccs_products.png "CCS Products"
+
+- Goto "General > Compilers", make sure you see TI CLANG @VAR_TI_ARM_CLANG_VERSION listed here
+  - Sometimes, you need to click "Restore Defaults" and then "Refresh"
+
+    \imageStyle{ccs_compiler.png,width:40%}
+    \image html ccs_compiler.png "CCS Compilers"
 \endcond
 
 \cond SOC_AM263X || SOC_AM263PX || SOC_AM261X
@@ -138,36 +157,36 @@
 \cond SOC_AM64X
 ## Create Target Configuration {#CCS_NEW_TARGET_CONFIG}
 ### AM64X-EVM
-- Goto "View > Target Configuration"
+- Goto "Debug > Target Configurations"
 
-    \imageStyle{new_target_config_00.png,width:20%}
-    \image html new_target_config_00.png "Target Configuration Menu"
+    \imageStyle{new_target_config_am64.png,width:40%}
+    \image html new_target_config_am64.png "Target Configuration Menu"
 
 - Create a new target configuration
 
-    \imageStyle{new_target_config_01.png,width:25%}
-    \image html new_target_config_01.png "New Target Configuration"
+    \imageStyle{new_target_config_001.png,width:40%}
+    \image html new_target_config_001.png "New Target Configuration"
 
 - Give a nice name to the new target configuration, typically {soc name}_{JTAG type}
 
-    \imageStyle{target_config_name.png,width:50%}
-    \image html target_config_name.png "Target Configuration Name"
+    \imageStyle{am64_config_name.png,width:50%}
+    \image html am64_config_name.png "Target Configuration Name"
 
 - Select connection as XDS110 USB Debug Probe
 
-    \imageStyle{target_config_xds.png,width:50%}
-    \image html target_config_xds.png "Select JTAG Connection"
+    \imageStyle{xds110_selection.png,width:40%}
+    \image html xds110_selection.png "Select JTAG Connection"
 
 - In "Board or Device" type "@VAR_SOC_NAME" and select "AM64x_GP_EVM"
 
-    \imageStyle{ccs_target_config_00.png,width:50%}
-    \image html ccs_target_config_00.png "Select @VAR_SOC_NAME EVM"
+    \imageStyle{am64x_evm_selection.png,width:50%}
+    \image html am64x_evm_selection.png "Select @VAR_SOC_NAME EVM"
 
 - Bypass not used CPUs: Go to "Advanced" tab and enable the "Bypass" option as shown in the below image. typically, ICSS_Gx are not used by most developers, so these can be bypassed. Note, you can always
   undo this change later, by editing the target configuration, should you need these CPUs.
 
-    \imageStyle{ccs_target_config_01.png,width:50%}
-    \image html ccs_target_config_01.png "Bypass unused targets"
+    \imageStyle{am64x_advanced_config.png,width:30%}
+    \image html am64x_advanced_config.png "Bypass unused targets"
 
 - Click "Save" to save the newly created target configuration.
 
@@ -179,36 +198,36 @@
 - Now you can move on to \ref EVM_SETUP_PAGE to prepare your EVM for running programs.
 
 ### AM64X-SK
-- Goto "View > Target Configuration"
+- Goto "Debug > Target Configuration"
 
-    \imageStyle{new_target_config_00.png,width:20%}
-    \image html new_target_config_00.png "Target Configuration Menu"
+    \imageStyle{new_target_config_am64.png,width:40%}
+    \image html new_target_config_am64.png "Target Configuration Menu"
 
 - Create a new target configuration
 
-    \imageStyle{new_target_config_01.png,width:25%}
-    \image html new_target_config_01.png "New Target Configuration"
+    \imageStyle{new_target_config_001.png,width:40%}
+    \image html new_target_config_001.png "New Target Configuration"
 
 - Give a nice name to the new target configuration, typically {soc name}_{JTAG type}
 
-    \imageStyle{target_config_name.png,width:50%}
-    \image html target_config_name.png "Target Configuration Name"
+    \imageStyle{am64_sk_config_name.png,width:50%}
+    \image html am64_sk_config_name.png "Target Configuration Name"
 
 - Select connection as XDS110 USB Debug Probe
 
-    \imageStyle{target_config_xds.png,width:50%}
-    \image html target_config_xds.png "Select JTAG Connection"
+    \imageStyle{xds110_selection.png,width:40%}
+    \image html xds110_selection.png "Select JTAG Connection"
 
 - In "Board or Device" type "@VAR_SOC_NAME" and select "AM64x_SK_EVM"
 
-    \imageStyle{sk_ccs_target_config_00.png,width:50%}
-    \image html sk_ccs_target_config_00.png "Select @VAR_SOC_NAME EVM"
+    \imageStyle{am64_sk_selection.png,width:50%}
+    \image html am64_sk_selection.png "Select @VAR_SOC_NAME EVM"
 
 - Bypass not used CPUs: Go to "Advanced" tab and enable the "Bypass" option as shown in the below image. typically, ICSS_Gx are not used by most developers, so these can be bypassed. Note, you can always
   undo this change later, by editing the target configuration, should you need these CPUs.
 
-    \imageStyle{ccs_target_config_01.png,width:50%}
-    \image html ccs_target_config_01.png "Bypass unused targets"
+    \imageStyle{am64x_advanced_config.png,width:30%}
+    \image html am64x_advanced_config.png "Bypass unused targets"
 
 - Click "Save" to save the newly created target configuration.
 
@@ -268,36 +287,36 @@
 \cond SOC_AM243X
 ## Create Target Configuration {#CCS_NEW_TARGET_CONFIG}
 ### AM243X-LP
-- Goto "View > Target Configuration"
+- Goto "Debug > Target Configuration"
 
-    \imageStyle{new_target_config_00.png,width:20%}
-    \image html new_target_config_00.png "Target Configuration Menu"
+    \imageStyle{new_target_config_am64.png,width:40%}
+    \image html new_target_config_am64.png "Target Configuration Menu"
 
 - Create a new target configuration
 
-    \imageStyle{new_target_config_01.png,width:25%}
-    \image html new_target_config_01.png "New Target Configuration"
+    \imageStyle{new_target_config_001.png,width:40%}
+    \image html new_target_config_001.png "New Target Configuration"
 
 - Give a nice name to the new target configuration, typically {soc name}_{JTAG type}
 
-    \imageStyle{target_config_name.png,width:50%}
-    \image html target_config_name.png "Target Configuration Name"
+    \imageStyle{am243_lp_config.png,width:50%}
+    \image html am243_lp_config.png "Target Configuration Name"
 
 - Select connection as XDS110 USB Debug Probe
 
-    \imageStyle{target_config_xds.png,width:50%}
-    \image html target_config_xds.png "Select JTAG Connection"
+    \imageStyle{xds110_selection.png,width:40%}
+    \image html xds110_selection.png "Select JTAG Connection"
 
 - In "Board or Device" type "@VAR_SOC_NAME" and select "AM243x_LAUNCHPAD"
 
-    \imageStyle{lp_ccs_target_config_00.png,width:50%}
-    \image html lp_ccs_target_config_00.png "Select @VAR_SOC_NAME LP"
+    \imageStyle{select_am243_lp.png,width:50%}
+    \image html select_am243_lp.png "Select @VAR_SOC_NAME LP"
 
 - Bypass not used CPUs: Go to "Advanced" tab and enable the "Bypass" option as shown in the below image. typically, ICSS_Gx are not used by most developers, so these can be bypassed. Note, you can always
   undo this change later, by editing the target configuration, should you need these CPUs.
 
-    \imageStyle{ccs_target_config_01.png,width:50%}
-    \image html ccs_target_config_01.png "Bypass unused targets"
+    \imageStyle{am243_lp_advanced_config.png,width:30%}
+    \image html am243_lp_advanced_config.png "Bypass unused targets"
 
 - The AM2434_ALX target configuration is just barebone, no GELs associated with PSC/PLL/DDR are loaded.
   AM243x_LAUNCHPAD target configuration loads up and executes the appropriate GELs for the board.
@@ -309,36 +328,36 @@
 - Now you can move on to \ref EVM_SETUP_PAGE to prepare your AM243X-LP for running programs.
 
 ### AM243X-EVM
-- Goto "View > Target Configuration"
+- Goto "Debug > Target Configuration"
 
-    \imageStyle{new_target_config_00.png,width:20%}
-    \image html new_target_config_00.png "Target Configuration Menu"
+    \imageStyle{new_target_config_am64.png,width:40%}
+    \image html new_target_config_am64.png "Target Configuration Menu"
 
 - Create a new target configuration
 
-    \imageStyle{new_target_config_01.png,width:25%}
-    \image html new_target_config_01.png "New Target Configuration"
+    \imageStyle{new_target_config_001.png,width:40%}
+    \image html new_target_config_001.png "New Target Configuration"
 
 - Give a nice name to the new target configuration, typically {soc name}_{JTAG type}
 
-    \imageStyle{target_config_name.png,width:50%}
-    \image html target_config_name.png "Target Configuration Name"
+    \imageStyle{am243_evm_config.png,width:50%}
+    \image html am243_evm_config.png "Target Configuration Name"
 
 - Select connection as XDS110 USB Debug Probe
 
-    \imageStyle{target_config_xds.png,width:50%}
-    \image html target_config_xds.png "Select JTAG Connection"
+    \imageStyle{xds110_selection.png,width:40%}
+    \image html xds110_selection.png "Select JTAG Connection"
 
 - In "Board or Device" type "@VAR_SOC_NAME" and select "AM243x_GP_EVM"
 
-    \imageStyle{ccs_target_config_00.png,width:50%}
-    \image html ccs_target_config_00.png "Select @VAR_SOC_NAME EVM"
+    \imageStyle{select_am243_evm.png,width:50%}
+    \image html select_am243_evm.png "Select @VAR_SOC_NAME EVM"
 
 - Bypass not used CPUs, typically, ICSS_Gx are not used by most developers, so these can be bypassed. Note, you can always
   undo this change later, by editing the target configuration, should you need these CPUs.
 
-    \imageStyle{ccs_target_config_01.png,width:50%}
-    \image html ccs_target_config_01.png "Bypass unused targets"
+    \imageStyle{am243_evm_advanced_config.png,width:30%}
+    \image html am243_evm_advanced_config.png "Bypass unused targets"
 
 - Click "Save" to save the newly created target configuration.
 
