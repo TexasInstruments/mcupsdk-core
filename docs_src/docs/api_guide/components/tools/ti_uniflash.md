@@ -229,6 +229,15 @@ After setting up one of the above session launch type, Click the Start button to
 - Follow the same steps for flashing via JTAG/UART mentioned in \ref PROGRAM_THE_DEVICE.
 \endif
 
+\cond SOC_AM263PX || SOC_AM263X
+### Flashing to @VAR_LP_BOARD_NAME board
+- Go to Settings & Utilities tab.
+- Under 'Board Type' select LP.
+    \imageStyle{board_type_lp.png,width:30%}
+    \image html board_type_lp.png "Board Type - LP"
+- Follow the same steps for flashing via JTAG/UART mentioned in \ref PROGRAM_THE_DEVICE.
+\endcond
+
 \if SOC_AM263PX
 ### Flashing to AM263Px-SIP board
 - Go to Settings & Utilities tab.
