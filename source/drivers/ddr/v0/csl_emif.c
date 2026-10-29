@@ -245,7 +245,7 @@ int32_t CSL_emifGetECCErrorInfo(CSL_emif_sscfgRegs *pEmifSsRegs,
 
             if (bitSet == true)
             {
-                pECCErrorInfo->singlebitErrorAddress |= ((bitIndex-1) << 1u);
+                pECCErrorInfo->singlebitErrorAddress |= ((bitIndex-1) << 3u);
             }
         }
 
@@ -269,7 +269,7 @@ int32_t CSL_emifGetECCErrorInfo(CSL_emif_sscfgRegs *pEmifSsRegs,
             } while ((bitIndex < 4)  && (!bitSet));
             if (bitSet == true)
             {
-               pECCErrorInfo->doublebitErrorAddress |= ((bitIndex-1) << 1u);
+               pECCErrorInfo->doublebitErrorAddress |= ((bitIndex-1) << 3u);
             }
         }
     }
