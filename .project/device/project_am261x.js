@@ -412,6 +412,7 @@ const example_file_list = [
 	"test/drivers/ipc_notify/.project/project.js",
 	// "test/drivers/ipc_notify/ipc_notify_ut/ipc_notify_ut_am261x/.project/project.js",
 	"test/drivers/ipc_rpmsg/.project/project.js",
+	"test/drivers/ipc_rpmsg_burst/.project/project.js",
 	// "test/drivers/ipc_rpmsg/ipc_rpmsg_test_am261x/.project/project.js",
 	"test/drivers/lin/.project/project.js",
 	"test/drivers/mcan/mcan_lld/.project/project.js",

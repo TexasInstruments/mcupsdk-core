@@ -312,7 +312,7 @@ const example_file_list = [
     "test/drivers/i2c/.project/project.js",
     "test/drivers/ipc_notify/.project/project.js",
     "test/drivers/ipc_rpmsg/.project/project.js",
-    "test/drivers/ipc_rpmsg_a53/.project/project.js",
+    "test/drivers/ipc_rpmsg_burst/.project/project.js",
     "test/drivers/ipc_rpmsg/ipc_safeipc_test/.project/project.js",
     "test/drivers/mcan/mcan_lld/.project/project.js",
     "test/drivers/mcan/canfd_hld/.project/project.js",

@@ -218,7 +218,7 @@ help:
 	@echo  $(MAKE) -s -C drivers/ipc_notify/am64x-sk/system_freertos_nortos [all clean syscfg-gui syscfg]
 	@echo  $(MAKE) -s -C drivers/ipc_rpmsg/am64x-evm/system_freertos [all clean syscfg-gui syscfg]
 	@echo  $(MAKE) -s -C drivers/ipc_rpmsg/am64x-sk/system_freertos [all clean syscfg-gui syscfg]
-	@echo  $(MAKE) -s -C drivers/ipc_rpmsg_a53/am64x-evm/system_freertos_nortos [all clean syscfg-gui syscfg]
+	@echo  $(MAKE) -s -C drivers/ipc_rpmsg_burst/am64x-evm/system_freertos_nortos [all clean syscfg-gui syscfg]
 	@echo  $(MAKE) -s -C drivers/ipc_rpmsg/ipc_safeipc_test/am64x-evm/system_freertos_nortos [all clean syscfg-gui syscfg]
 	@echo  $(MAKE) -s -C drivers/mcspi/mcspi_controller_peripheral/am64x-evm/system_freertos [all clean syscfg-gui syscfg]
 	@echo  $(MAKE) -s -C drivers/soc/soc_r5f/am64x-evm/system_freertos [all clean syscfg-gui syscfg]
@@ -1030,7 +1030,7 @@ examples-private: $(BUILD_COMBO_EXAMPLE_PRIVATE_ALL)
 	$(MAKE) -C drivers/ipc_rpmsg/am64x-sk/system_freertos -f makefile all
 
  ipc_rpmsg_a53_am64x-evm_system_freertos_nortos:
-	$(MAKE) -C drivers/ipc_rpmsg_a53/am64x-evm/system_freertos_nortos -f makefile all
+	$(MAKE) -C drivers/ipc_rpmsg_burst/am64x-evm/system_freertos_nortos -f makefile all
 
  ipc_safeipc_test_am64x-evm_system_freertos_nortos:
 	$(MAKE) -C drivers/ipc_rpmsg/ipc_safeipc_test/am64x-evm/system_freertos_nortos -f makefile all
@@ -1772,7 +1772,7 @@ examples-private-clean: $(BUILD_COMBO_EXAMPLE_PRIVATE_CLEAN_ALL)
 	$(MAKE) -C drivers/ipc_rpmsg/am64x-sk/system_freertos -f makefile clean
 
  ipc_rpmsg_a53_am64x-evm_system_freertos_nortos_clean:
-	$(MAKE) -C drivers/ipc_rpmsg_a53/am64x-evm/system_freertos_nortos -f makefile clean
+	$(MAKE) -C drivers/ipc_rpmsg_burst/am64x-evm/system_freertos_nortos -f makefile clean
 
  ipc_safeipc_test_am64x-evm_system_freertos_nortos_clean:
 	$(MAKE) -C drivers/ipc_rpmsg/ipc_safeipc_test/am64x-evm/system_freertos_nortos -f makefile clean
@@ -2514,7 +2514,7 @@ examples-scrub-private: $(BUILD_COMBO_EXAMPLE_PRIVATE_SCRUB_ALL)
 	$(MAKE) -C drivers/ipc_rpmsg/am64x-sk/system_freertos -f makefile scrub
 
  ipc_rpmsg_a53_am64x-evm_system_freertos_nortos_scrub:
-	$(MAKE) -C drivers/ipc_rpmsg_a53/am64x-evm/system_freertos_nortos -f makefile scrub
+	$(MAKE) -C drivers/ipc_rpmsg_burst/am64x-evm/system_freertos_nortos -f makefile scrub
 
  ipc_safeipc_test_am64x-evm_system_freertos_nortos_scrub:
 	$(MAKE) -C drivers/ipc_rpmsg/ipc_safeipc_test/am64x-evm/system_freertos_nortos -f makefile scrub
