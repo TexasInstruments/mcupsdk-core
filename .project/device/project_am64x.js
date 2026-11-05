@@ -179,6 +179,7 @@ const example_file_list = [
     "examples/empty/.project/project_nortos.js",
     "examples/hello_world/.project/project.js",
     "examples/hello_world_cpp/.project/project.js",
+    "examples/memtester/.project/project.js",
     "examples/kernel/dpl/dpl_demo/.project/project.js",
     "examples/kernel/dpl/xip_benchmark/.project/project.js",
     "examples/kernel/freertos/dhrystone_benchmark/.project/project.js",
