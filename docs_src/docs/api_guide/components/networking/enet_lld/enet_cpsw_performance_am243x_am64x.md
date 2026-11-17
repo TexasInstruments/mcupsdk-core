@@ -197,7 +197,7 @@ UDMA interrupt pacing     | Yes (realized with timer based interrupt pacing) |
 RTOS                            | FreeRTOS                 |
 RTOS application                | \ref EXAMPLES_ENET_LWIP_CPSW in examples   |
 TCP/IP stack                    | LwIP version @VAR_LWIP_VERSION               |
-Host PC tool version            | iperf v2.0.10            |
+Host PC tool version            | iperf v2.0.5             |
 Number of Rx packet buffers     | 32                       |
 Number of Tx packet buffers     | 16                       |
 \n
@@ -217,7 +217,7 @@ UDMA interrupt pacing           | Yes (realized with timer based interrupt pacin
 RTOS                            | FreeRTOS                 |
 RTOS application                | \ref EXAMPLES_ENET_LWIP_CPSW in examples   |
 TCP/IP stack                    | LwIP version @VAR_LWIP_VERSION               |
-Host PC tool version            | iperf v2.0.10            |
+Host PC tool version            | iperf v2.0.5             |
 Number of Rx packet buffers     | 32                       |
 Number of Tx packet buffers     | 16                       |
 \n
@@ -234,13 +234,13 @@ Number of Tx packet buffers     | 16                       |
         <td style="text-align: center;"><b>CPU Load \n (%) </b></td>
     </tr>
     <tr>
-        <td>TCP RX</td><td>93</td><td>34</td>
+        <td>TCP RX</td><td>93.4</td><td>29.82</td>
     </tr>
     <tr>
-        <td>TCP TX</td><td>93</td><td>34</td>
+        <td>TCP TX</td><td>93.3</td><td>29.82</td>
     </tr>
     <tr>
-        <td>TCP Bidirectional</td><td>RX=93 \n TX=93</td><td>63</td>
+        <td>TCP Bidirectional</td><td>RX=93.2 \n TX=93.3</td><td>59.2</td>
     </tr>
 </table>
 \n
@@ -252,13 +252,13 @@ Number of Tx packet buffers     | 16                       |
         <td style="text-align: center;"><b>CPU Load \n (%) </b></td>
     </tr>
     <tr>
-        <td>TCP RX</td><td>93.3</td><td>43</td>
+        <td>TCP RX</td><td>93.2</td><td>49.62</td>
     </tr>
     <tr>
-        <td>TCP TX</td><td>93</td><td>72</td>
+        <td>TCP TX</td><td>93.1</td><td>49.62</td>
     </tr>
     <tr>
-        <td>TCP Bidirectional</td><td>RX=81.5 \n TX=81.5</td><td>99</td>
+        <td>TCP Bidirectional</td><td>RX=81.0 \n TX=83.0</td><td>92.72</td>
     </tr>
 </table>
 \endcond
@@ -272,13 +272,13 @@ Number of Tx packet buffers     | 16                       |
         <td style="text-align: center;"><b>CPU Load \n (%) </b></td>
     </tr>
     <tr>
-        <td>TCP RX</td><td>93.3</td><td>43</td>
+        <td>TCP RX</td><td>93.1</td><td>44.09</td>
     </tr>
     <tr>
-        <td>TCP TX</td><td>93</td><td>72</td>
+        <td>TCP TX</td><td>93.3</td><td>44.09</td>
     </tr>
     <tr>
-        <td>TCP Bidirectional</td><td>RX=81.5 \n TX=81.5</td><td>99</td>
+        <td>TCP Bidirectional</td><td>RX=92.3 \n TX=93.0</td><td>90.64</td>
     </tr>
 </table>
 
@@ -315,6 +315,7 @@ Number of Tx packet buffers     | 16                       |
 <table>
     <tr>
         <td rowspan="2" style="text-align: left;"><b>Test</b></td>
+        <td colspan="3" style="text-align: center;"><b>Datagram Length = 64B</b></td>
         <td colspan="3" style="text-align: center;"><b>Datagram Length = 256B</b></td>
         <td colspan="3" style="text-align: center;"><b>Datagram Length = 512B</b></td>
         <td colspan="3" style="text-align: center;"><b>Datagram Length = 1470B</b></td>
@@ -323,34 +324,40 @@ Number of Tx packet buffers     | 16                       |
         <td><b>Bandwidth (Mbps)</b></td><td><b>CPU Load (%)</b></td><td><b>Packet Loss (%)</b></td>
         <td><b>Bandwidth (Mbps)</b></td><td><b>CPU Load (%)</b></td><td><b>Packet Loss (%)</b></td>
         <td><b>Bandwidth (Mbps)</b></td><td><b>CPU Load (%)</b></td><td><b>Packet Loss (%)</b></td>
+        <td><b>Bandwidth (Mbps)</b></td><td><b>CPU Load (%)</b></td><td><b>Packet Loss (%)</b></td>
     </tr>
     <tr>
         <td rowspan="3">UDP RX</td>
-        <td>5</td><td>14</td><td>0.0</td>
-        <td>25</td><td>27</td><td>0.011</td>
-        <td>50</td><td>25</td><td>0.051</td>
+        <td>5</td><td>35.4</td><td>0.1</td>
+        <td>5</td><td>12.7</td><td>0</td>
+        <td>25</td><td>26.8</td><td>0.1</td>
+        <td>50</td><td>24.4</td><td>0.1</td>
     </tr>
     <tr>
-        <td>10</td><td>21</td><td>0.08</td>
-        <td>50</td><td>49</td><td>0.35</td>
-        <td>65</td><td>31</td><td>0.18</td>
+        <td>10</td><td>55</td><td>19</td>
+        <td>15</td><td>29.3</td><td>0.1</td>
+        <td>50</td><td>49.7</td><td>0.2</td>
+        <td>75</td><td>34.5</td><td>0.1</td>
     </tr>
     <tr>
-        <td>25</td><td>46</td><td>0.22</td>
-        <td>65</td><td>59</td><td>6.5</td>
-        <td>95</td><td>43</td><td>0.28</td>
+        <td>15</td><td>55.2</td><td>46</td>
+        <td>25</td><td>46</td><td>0.2</td>
+        <td>75</td><td>63.4</td><td>14</td>
+        <td>100</td><td>44.9</td><td>0.1</td>
     </tr>
     <tr>
         <td>UDP RX (Max)</td>
-        <td>28</td><td>50</td><td>0.29</td>
-        <td>59</td><td>57</td><td>0.6</td>
-        <td>155</td><td>68</td><td>0.26</td>
+        <td>7.2</td><td>49.5</td><td>0</td>
+        <td>30.9</td><td>55.7</td><td>0</td>
+        <td>63</td><td>61</td><td>0</td>
+        <td>180.9</td><td>79</td><td>0.2</td>
     </tr>
     <tr>
         <td>UDP TX (Max)</td>
-        <td>68</td><td>100</td><td>0.0</td>
-        <td>136</td><td>100</td><td>0.0</td>
-        <td>389</td><td>100</td><td>0.0</td>
+        <td>16.1</td><td>24.2</td><td>0</td>
+        <td>64.3</td><td>58.6</td><td>0</td>
+        <td>128</td><td>63.5</td><td>0</td>
+        <td>368</td><td>44.9</td><td>0</td>
     </tr>
 </table>
 
@@ -410,7 +417,7 @@ Number of Tx packet buffers     | 16                       |
 <table>
     <tr>
         <td rowspan="2" style="text-align: left;"><b>Test</b></td>
-        <td colspan="3" style="text-align: center;"><b>Datagram Length = 64B </b></td>
+        <td colspan="3" style="text-align: center;"><b>Datagram Length = 64B</b></td>
         <td colspan="3" style="text-align: center;"><b>Datagram Length = 256B</b></td>
         <td colspan="3" style="text-align: center;"><b>Datagram Length = 512B</b></td>
         <td colspan="3" style="text-align: center;"><b>Datagram Length = 1470B</b></td>
@@ -423,36 +430,36 @@ Number of Tx packet buffers     | 16                       |
     </tr>
     <tr>
         <td rowspan="3">UDP RX</td>
-        <td>5</td><td>25</td><td>0.0</td>
-        <td>5</td><td>7</td><td>0.0</td>
-        <td>25</td><td>18</td><td>0.0</td>
-        <td>50</td><td>16</td><td>0.0</td>
+        <td>5</td><td>30.1</td><td>0</td>
+        <td>5</td><td>10.4</td><td>0</td>
+        <td>25</td><td>21.4</td><td>0</td>
+        <td>50</td><td>17.7</td><td>0</td>
     </tr>
     <tr>
-        <td>10</td><td>36</td><td>22</td>
-        <td>15</td><td>19</td><td>0.0</td>
-        <td>50</td><td>34</td><td>0.1</td>
-        <td>65</td><td>21</td><td>0.0</td>
+        <td>10</td><td>46.9</td><td>18</td>
+        <td>15</td><td>24.1</td><td>0</td>
+        <td>50</td><td>39.5</td><td>0</td>
+        <td>75</td><td>24.9</td><td>0</td>
     </tr>
     <tr>
-        <td>15</td><td>36</td><td>48</td>
-        <td>25</td><td>31</td><td>0</td>
-        <td>65</td><td>42</td><td>4.6</td>
-        <td>95</td><td>68</td><td>0.0</td>
+        <td>15</td><td>46.9</td><td>46</td>
+        <td>25</td><td>38</td><td>0</td>
+        <td>75</td><td>50.1</td><td>14</td>
+        <td>100</td><td>32.1</td><td>0</td>
     </tr>
     <tr>
         <td>UDP RX (Max)</td>
-        <td>7</td><td>32</td><td>0.8</td>
-        <td>32</td><td>37</td><td>0.9</td>
-        <td>61</td><td>41</td><td>0.8</td>
-        <td>110</td><td>78</td><td>2.4</td>
+        <td>8</td><td>45.7</td><td>0.3</td>
+        <td>31.7</td><td>47.1</td><td>0.3</td>
+        <td>64</td><td>48.9</td><td>0.5</td>
+        <td>182.8</td><td>55.8</td><td>0.7</td>
     </tr>
     <tr>
         <td>UDP TX (Max)</td>
-        <td>40</td><td>100</td><td>0.0</td>
-        <td>90</td><td>100</td><td>0.0</td>
-        <td>161</td><td>100</td><td>0.0</td>
-        <td>535</td><td>100</td><td>0.0</td>
+        <td>19.1</td><td>23.1</td><td>0</td>
+        <td>76.3</td><td>48.3</td><td>0</td>
+        <td>152</td><td>50.2</td><td>0</td>
+        <td>437</td><td>32.1</td><td>0</td>
     </tr>
 </table>
 
@@ -460,6 +467,7 @@ Number of Tx packet buffers     | 16                       |
 <table>
     <tr>
         <td rowspan="2" style="text-align: left;"><b>Test</b></td>
+        <td colspan="3" style="text-align: center;"><b>Datagram Length = 64B</b></td>
         <td colspan="3" style="text-align: center;"><b>Datagram Length = 256B</b></td>
         <td colspan="3" style="text-align: center;"><b>Datagram Length = 512B</b></td>
         <td colspan="3" style="text-align: center;"><b>Datagram Length = 1470B</b></td>
@@ -468,34 +476,40 @@ Number of Tx packet buffers     | 16                       |
         <td><b>Bandwidth (Mbps)</b></td><td><b>CPU Load (%)</b></td><td><b>Packet Loss (%)</b></td>
         <td><b>Bandwidth (Mbps)</b></td><td><b>CPU Load (%)</b></td><td><b>Packet Loss (%)</b></td>
         <td><b>Bandwidth (Mbps)</b></td><td><b>CPU Load (%)</b></td><td><b>Packet Loss (%)</b></td>
+        <td><b>Bandwidth (Mbps)</b></td><td><b>CPU Load (%)</b></td><td><b>Packet Loss (%)</b></td>
     </tr>
     <tr>
         <td rowspan="3">UDP RX</td>
-        <td>5</td><td>14</td><td>0.0</td>
-        <td>25</td><td>27</td><td>0.011</td>
-        <td>50</td><td>25</td><td>0.051</td>
+        <td>5</td><td>36.6</td><td>0.1</td>
+        <td>5</td><td>13.7</td><td>0</td>
+        <td>25</td><td>28.2</td><td>0.1</td>
+        <td>50</td><td>25.7</td><td>0.1</td>
     </tr>
     <tr>
-        <td>10</td><td>21</td><td>0.08</td>
-        <td>50</td><td>49</td><td>0.35</td>
-        <td>65</td><td>31</td><td>0.18</td>
+        <td>10</td><td>56.3</td><td>19</td>
+        <td>15</td><td>30.4</td><td>0.1</td>
+        <td>50</td><td>51</td><td>0.2</td>
+        <td>75</td><td>36.1</td><td>0.1</td>
     </tr>
     <tr>
-        <td>25</td><td>46</td><td>0.22</td>
-        <td>65</td><td>59</td><td>6.5</td>
-        <td>95</td><td>43</td><td>0.28</td>
+        <td>15</td><td>56.3</td><td>46</td>
+        <td>25</td><td>47.4</td><td>0.1</td>
+        <td>75</td><td>64.6</td><td>14</td>
+        <td>100</td><td>46.3</td><td>0.1</td>
     </tr>
     <tr>
         <td>UDP RX (Max)</td>
-        <td>28</td><td>50</td><td>0.29</td>
-        <td>59</td><td>57</td><td>0.6</td>
-        <td>155</td><td>68</td><td>0.26</td>
+        <td>7.2</td><td>50.8</td><td>0.2</td>
+        <td>30.9</td><td>57</td><td>0.2</td>
+        <td>63</td><td>62.1</td><td>0</td>
+        <td>180.9</td><td>79.9</td><td>0.3</td>
     </tr>
     <tr>
         <td>UDP TX (Max)</td>
-        <td>68</td><td>100</td><td>0.0</td>
-        <td>136</td><td>100</td><td>0.0</td>
-        <td>389</td><td>100</td><td>0.0</td>
+        <td>15.8</td><td>25.7</td><td>0</td>
+        <td>63</td><td>60</td><td>0</td>
+        <td>126</td><td>64.6</td><td>0</td>
+        <td>359</td><td>46.4</td><td>0</td>
     </tr>
 </table>
 \endcond
