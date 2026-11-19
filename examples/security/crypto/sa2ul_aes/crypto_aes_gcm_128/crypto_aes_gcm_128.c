@@ -101,6 +101,13 @@ static const uint8_t gCryptoAesGcm128TestTag[APP_CRYPTO_AES_GCM_128_AUTHTAG_LENG
     0x1d, 0x82, 0x72, 0xdd
 };
 
+/* Expected ciphertext */
+static const uint8_t gCryptoAesGcm128ExpectedCipher[APP_CRYPTO_AES_GCM_128_INOUT_LENGTH] =
+{
+    0x93, 0xFE, 0x7D, 0x9E, 0x9B, 0xFD, 0x10, 0x34,
+    0x8A, 0x56, 0x06, 0xE5, 0xCA, 0xFA, 0x73, 0x54
+};
+
 /* Encryption output buf */
 uint8_t     gCryptoAesGcm128EncResultBuf[APP_CRYPTO_AES_GCM_128_INOUT_LENGTH] __attribute__ ((aligned (SA2UL_CACHELINE_ALIGNMENT)));
 /* Decryption output buf */
@@ -183,8 +190,9 @@ void crypto_aes_gcm_128(void *args)
     status = SA2UL_contextFree(&gSa2ulCtxObj);
     DebugP_assert(SystemP_SUCCESS == status);
 
-    /* Comparing result with expected test results */
-    if(memcmp(gSa2ulCtxObj.computedHash, gCryptoAesGcm128TestTag, APP_CRYPTO_AES_GCM_128_AUTHTAG_LENGTH) != 0)
+    /* Comparing ciphertext and tag with expected test results */
+    if((memcmp(gCryptoAesGcm128EncResultBuf, gCryptoAesGcm128ExpectedCipher, APP_CRYPTO_AES_GCM_128_INOUT_LENGTH) != 0) ||
+       (memcmp(gSa2ulCtxObj.computedHash, gCryptoAesGcm128TestTag, APP_CRYPTO_AES_GCM_128_AUTHTAG_LENGTH) != 0))
     {
         DebugP_log("[CRYPTO] AES GCM-128 example failed!!\r\n");
         status = SystemP_FAILURE;

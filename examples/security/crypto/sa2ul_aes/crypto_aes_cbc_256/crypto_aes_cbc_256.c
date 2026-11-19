@@ -69,6 +69,13 @@ static uint8_t gCryptoAesCbc256Iv[APP_CRYPTO_AES_CBC_256_MAXIV_LENGTH] =
     0x7C, 0xE2, 0xAB, 0xAF, 0x8B, 0xEF, 0x23, 0xC4,
     0x81, 0x6D, 0xC8, 0xCE, 0x84, 0x20, 0x48, 0xA7
 };
+/* Expected ciphertext */
+static const uint8_t gCryptoAesCbc256ExpectedCipher[APP_CRYPTO_AES_CBC_256_INOUT_LENGTH] =
+{
+    0x0E, 0x48, 0xED, 0xB3, 0xE9, 0x30, 0xC5, 0x43,
+    0xDA, 0x0C, 0x57, 0x6F, 0xA1, 0x08, 0x72, 0x09
+};
+
 /* Encryption output buf */
 uint8_t     gCryptoAesCbc256EncResultBuf[APP_CRYPTO_AES_CBC_256_INOUT_LENGTH] __attribute__ ((aligned (SA2UL_CACHELINE_ALIGNMENT)));
 /* Decryption output buf */
@@ -141,7 +148,11 @@ void crypto_aes_cbc_256(void *args)
     DebugP_assert(SystemP_SUCCESS == status);
 
     /* Comparing result with expected test results */
-    if(memcmp(gCryptoAesCbc256DecResultBuf, gCryptoAesCbc256InputBuf, APP_CRYPTO_AES_CBC_256_INOUT_LENGTH) != 0)
+    if(memcmp(gCryptoAesCbc256EncResultBuf, gCryptoAesCbc256ExpectedCipher, APP_CRYPTO_AES_CBC_256_INOUT_LENGTH) != 0)
+    {
+        DebugP_log("[CRYPTO] AES CBC-256 example failed!!\r\n");
+    }
+    else if(memcmp(gCryptoAesCbc256DecResultBuf, gCryptoAesCbc256InputBuf, APP_CRYPTO_AES_CBC_256_INOUT_LENGTH) != 0)
     {
         DebugP_log("[CRYPTO] AES CBC-256 example failed!!\r\n");
     }

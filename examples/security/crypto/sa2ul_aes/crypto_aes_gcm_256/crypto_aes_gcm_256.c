@@ -99,6 +99,18 @@ static const uint8_t gCryptoAesGcm256TestTag[APP_CRYPTO_AES_GCM_256_AUTHTAG_LENG
     0x7a, 0x4f, 0x56, 0xb4, 0x22, 0xac, 0xab, 0x49
 };
 
+/* Expected ciphertext */
+static const uint8_t gCryptoAesGcm256ExpectedCipher[APP_CRYPTO_AES_GCM_256_INOUT_LENGTH] =
+{
+    0x16, 0xE3, 0x75, 0xB4, 0x97, 0x3B, 0x33, 0x9D,
+    0x3F, 0x74, 0x6C, 0x1C, 0x5A, 0x56, 0x8B, 0xC7,
+    0x52, 0x6E, 0x90, 0x9D, 0xDF, 0xF1, 0xE1, 0x9C,
+    0x95, 0xC9, 0x4A, 0x6C, 0xCF, 0xF2, 0x10, 0xC9,
+    0xA4, 0xA4, 0x06, 0x79, 0xDE, 0x57, 0x60, 0xC3,
+    0x96, 0xAC, 0x0E, 0x2C, 0xEB, 0x12, 0x34, 0xF9,
+    0xF5, 0xFE, 0x26
+};
+
 /* Encryption output buf */
 uint8_t     gCryptoAesGcm256EncResultBuf[APP_CRYPTO_AES_GCM_256_INOUT_LENGTH] __attribute__ ((aligned (SA2UL_CACHELINE_ALIGNMENT)));
 /* Decryption output buf */
@@ -181,8 +193,9 @@ void crypto_aes_gcm_256(void *args)
     status = SA2UL_contextFree(&gSa2ulCtxObj);
     DebugP_assert(SystemP_SUCCESS == status);
 
-    /* Comparing result with expected test results */
-    if(memcmp(gSa2ulCtxObj.computedHash, gCryptoAesGcm256TestTag, APP_CRYPTO_AES_GCM_256_AUTHTAG_LENGTH) != 0)
+    /* Comparing ciphertext and tag with expected test results */
+    if((memcmp(gCryptoAesGcm256EncResultBuf, gCryptoAesGcm256ExpectedCipher, APP_CRYPTO_AES_GCM_256_INOUT_LENGTH) != 0) ||
+       (memcmp(gSa2ulCtxObj.computedHash, gCryptoAesGcm256TestTag, APP_CRYPTO_AES_GCM_256_AUTHTAG_LENGTH) != 0))
     {
         DebugP_log("[CRYPTO] AES GCM-256 example failed!!\r\n");
         status = SystemP_FAILURE;
