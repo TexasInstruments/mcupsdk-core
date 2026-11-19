@@ -117,7 +117,12 @@ Modified IRQ Handler Flow to Work With VIM
 \imageStyle{Fig13.PNG,width:80%}
  \image html Fig13.PNG "ARM Cortex R5 interrupt handling in MCU PLUS SDK for @VAR_SOC_NAME_LOWER"
 
+\cond SOC_AM263X || SOC_AM263PX
 The OS abstraction layer (DPL) of MCU PLUS SDK architected for networking applications introduces performance overheads (interrupt latencies). To support Real Time Control use cases the IRQ handlers are optimized, reducing software overheads down to 150ns. Use below steps to utilize the optimized IRQ handlers.
+\endcond
+\cond SOC_AM243X || SOC_AM64X
+The OS abstraction layer (DPL) of MCU PLUS SDK architected for networking applications introduces performance overheads (interrupt latencies). To support Real Time Control use cases the IRQ handlers are optimized, reducing software overheads down to 140ns. Use below steps to utilize the optimized IRQ handlers.
+\endcond
 
 #### Step by step guide for optimizations
 
@@ -192,7 +197,12 @@ For example, in below snippet from linker.cmd file the .text.hwi is placed in TC
 \note  Recommended R5 MPU settings for control peripherals: Device, Non-Shareable. 
 \note  MPU settings for On-Chip RAM shall not be kept shareable unless specifically intended shared region for IPC. 
 
+\cond SOC_AM263X || SOC_AM263PX
 Modify R5F MPU configuration for the ControlSS register space to enable posted writes.
+\endcond
+\cond SOC_AM243X || SOC_AM64X
+Modify R5F MPU configuration for the control and real-time peripheral register space (e.g., EPWM, GPIO) to enable posted writes.
+\endcond
 
 \imageStyle{Fig11.PNG,width:80%}
  \image html Fig11.PNG "MPU settings for EPWM periperals"
@@ -388,6 +398,8 @@ SoC hardware features:
 
 #### Peripheral Bus Architecture & Mapping
 
+\cond SOC_AM263X || SOC_AM263PX
+
 CONTROLSS interconnect is divided into below list of separate interconnect connected to the CORE VBUSP interconnect individually. 
 Since this are connected to the CORE VBUSP interconnect separately, each of this interconnect can be accessed in parallel by different initiators without any arbitration. 
 Accessing a single CONTROLSS interconnect by multiple initiators at the same time will be arbitrated.
@@ -413,6 +425,21 @@ After the interconnect, a 4:1 Static Mux can be configured per EPWM using CONTRO
 ADC0, ADC1, ADC2, ADC3, ADC4 and ADC5 are different interconnect per intiator (R5FSS0-0_AHB, R5FSS0-1_AHB,R5FSS1-0_AHB, R5FSS1-1_AHB, CORE VBUSP (Port0), and CORE VBUSP (Port1)). 
 The target ports are based on number of ADCs in the design. 
 Each initiator can independently access any ADC register without any arbitration.
+
+\endcond
+
+\cond SOC_AM243X || SOC_AM64X
+
+On AM243x and AM64x, the peripheral bus architecture utilizes the Central Backbone (CBASS) and VBUSP crossbar interconnect:
+
+- The dual Cortex-R5F cores (R5FSS0 and R5FSS1) operate at up to 800 MHz.
+- Real-time peripherals including ePWM, PRU-ICSSG, and GPIO instances are mapped to the Main domain peripheral bus (VBUSP).
+- For minimum latency:
+  - Time-critical ISR code and stack should be allocated to R5F TCM (ATCM/BTCM), providing single-cycle (1.25 ns) access.
+  - Peripheral registers should be configured as **Device, Non-Shareable** memory in the R5F MPU to enable posted writes, allowing CPU writes to complete without pipeline stalls.
+  - PRU-ICSSG shared memory can be leveraged for ultra-low latency co-processing, data movement, and multi-protocol industrial networking.
+
+\endcond
 
 
 ### Memory optimization {#CHAPTER_OPTIMIZATION_SECTION_6}

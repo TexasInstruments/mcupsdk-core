@@ -47,12 +47,31 @@ Benchmarks:
 
 
 
+\cond SOC_AM263X || SOC_AM263PX
+
+### AM263x Measured Execution Time
+
  Interrupt handler                                            | Measured execution time
  -------------------------------------------------------------|--------------------------
  1. Non Re-entrant, Without FPU context save                  | 310ns
  2. Non Re-entrant, With FPU context save                     | 426ns
  3. Re-entrant, Without FPU context save                      | 376ns
  4. Re-entrant, With FPU context save                         | 496ns
+
+\endcond
+
+\cond SOC_AM243X || SOC_AM64X
+
+### AM243x / AM64x Measured Execution Time
+
+ Interrupt handler                                            | Measured execution time
+ -------------------------------------------------------------|--------------------------
+ 1. Non Re-entrant, Without FPU context save                  | 340ns
+ 2. Non Re-entrant, With FPU context save                     | 410ns
+ 3. Re-entrant, Without FPU context save                      | 360ns
+ 4. Re-entrant, With FPU context save                         | 440ns
+
+\endcond
 
 
 # Supported Combinations
@@ -63,7 +82,29 @@ Benchmarks:
  ---------------|-----------
  CPU + OS       | r5fss0-0 nortos
  Toolchain      | ti-arm-clang
- Board          | @VAR_BOARD_NAME_LOWER, @VAR_LP_BOARD_NAME_LOWER
+ Board          | @VAR_BOARD_NAME_LOWER
+ Example folder | examples/kernel/dpl/dpl_low_latency_interrupt/
+
+\endcond
+
+\cond SOC_AM243X
+
+ Parameter      | Value
+ ---------------|-----------
+ CPU + OS       | r5fss0-0 nortos
+ Toolchain      | ti-arm-clang
+ Board          | @VAR_LP_BOARD_NAME_LOWER
+ Example folder | examples/kernel/dpl/dpl_low_latency_interrupt/
+
+\endcond
+
+\cond SOC_AM64X
+
+ Parameter      | Value
+ ---------------|-----------
+ CPU + OS       | r5fss0-0 nortos
+ Toolchain      | ti-arm-clang
+ Board          | @VAR_BOARD_NAME_LOWER
  Example folder | examples/kernel/dpl/dpl_low_latency_interrupt/
 
 \endcond
@@ -89,6 +130,8 @@ Benchmarks:
 
 Shown below is a sample output when the application is run,
 
+\note The GPIO pin numbers printed in the log depend on the board configuration (e.g., GPIO 43 on AM263x CC, or GPIO 62 on AM243x LP / AM64x EVM).
+
 \code
 DPL Low latency interrupt example started...
 
@@ -97,7 +140,7 @@ Interrupt Latency test...
 Configuring source of interrupts... Done.
 Registering interrupt handler in R5F VIM... Done.
 Configuring pin to toggle in background loop... Done.
-Please observe pin (GPIO 43)
+Please observe pin (GPIO 43 on AM263x / GPIO 62 on AM243x / AM64x)
    If toggling         -> Background loop running
    If gap/no toggling  -> Background loop interrupted. Interrupt routine running
 Waiting for few seconds... Done.
@@ -108,9 +151,9 @@ Nesting and float point context save test...
 Configuring source of interrupts... Done.
 Registering interrupt handlers in R5F VIM... Done.
 Configuring pins to use in interrupt routine... Done.
-Please observe pins (GPIO 44 and 45)
-   If pin 44 high -> ISR 1 running
-   If pin 45 high -> ISR 2 running
+Please observe pins (GPIO 44 and 45 on AM263x / GPIO 63 and 64 on AM243x)
+   If pin 44/63 high -> ISR 1 running
+   If pin 45/64 high -> ISR 2 running
 Waiting for few seconds...
 De-initializations... Done.
 

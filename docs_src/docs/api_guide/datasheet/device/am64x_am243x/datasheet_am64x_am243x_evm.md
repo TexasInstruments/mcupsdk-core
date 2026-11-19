@@ -170,6 +170,15 @@ Number of Words | Word Width (Bits)     | Polled mode Throughput / Transfer time
 - Theoretically for 400 Bytes at 50MHz time required for clocks is 64us.
 - Additionally hardware adds 160ns + 1bit time delay between each word transfer as measured in the scope
 
+### DPL Low latency interrupt performance
+
+Interrupt handler                         |   Measured execution time (ns)
+------------------------------------------|-------------------------------
+Non Re-entrant, Without FPU context save  |	            340
+Non Re-entrant, With FPU context save	  |             410
+Re-entrant, Without FPU context save	  |             360
+Re-entrant, With FPU context save	      |             440
+
 ### CPSW Performance
 
 For CPSW performance refer \ref enetlld_performance

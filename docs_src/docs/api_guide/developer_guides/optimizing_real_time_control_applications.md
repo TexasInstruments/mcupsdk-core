@@ -61,7 +61,12 @@ Following sections show optimizations relevant for each operation performed in t
 
 ### Operation 1: Latch and respond to interrupt {#CHAPTER_OPERATION_SECTION_1}
 
+\cond SOC_AM263X || SOC_AM263PX
 \note Latency to latch and repond to interrupt from ControlSS is 29 cycles (worst case) at 400MHz R5F core clock.
+\endcond
+\cond SOC_AM243X || SOC_AM64X
+\note Latency to latch and respond to interrupt from VIM is 30 cycles at 800MHz R5F core clock.
+\endcond
 
 This latency depends on
 1. Propagation of interrupt from peripheral to R5F. This is predominantly dependent on hardware latencies.
@@ -78,7 +83,12 @@ Optimization options:
 
 ### Operation 2: R5F Context save {#CHAPTER_OPERATION_SECTION_2}
 
+\cond SOC_AM263X || SOC_AM263PX
 \note Latency to save context is 53 cycles (best case) at 400MHz R5F core clock.
+\endcond
+\cond SOC_AM243X || SOC_AM64X
+\note Latency to save context is 56 cycles (best case) at 800MHz R5F core clock (~70ns).
+\endcond
 
 This latency depends on 
 1. Saving/preserving the context of interrupted task
@@ -101,7 +111,12 @@ Refer \ref CHAPTER_OPTIMIZATION for list of optimization options and trade-offs 
 
 ### Operation 3: R5F read accesses to sensed inputs {#CHAPTER_OPERATION_SECTION_3}
 
+\cond SOC_AM263X || SOC_AM263PX
 \note Latency to read inputs (one 16-bit ADC result) is 18 cycles (best case) at 400MHz R5F core clock
+\endcond
+\cond SOC_AM243X || SOC_AM64X
+\note On AM243x and AM64x, sensor inputs can be captured via external ADCs over high-speed SPI/FSI or PRU-ICSS sigma-delta interfaces directly into TCM (1 cycle access).
+\endcond
 
 This latency depends on 
 1. Hardware latency. ControlSS peripheral register read access
@@ -125,9 +140,16 @@ Optimization options and trade-offs:
 
 ### Operation 4: R5F executes calcuations/algorithm {#CHAPTER_OPERATION_SECTION_4}
 
+\cond SOC_AM263X || SOC_AM263PX
 \note Execution time of the control algorithm is specific to application use case. 
 	For example: Field Oriented Control computations for @VAR_SOC_NAME traction inverter executes for 985ns. Refer application note. SPRAD32
     https://www.ti.com/lit/an/sprad32/sprad32.pdf
+\endcond
+\cond SOC_AM243X || SOC_AM64X
+\note Execution time of the control algorithm is specific to application use case. 
+	For example: Field Oriented Control computations on AM243x / AM64x running on 800MHz Cortex-R5F execute in 0.4 µs (sub-500ns), leaving over 95% of the control budget for 100 kHz GaN (10 µs period) switching loops. Refer TI application report SPRACV1 (Section 4).
+    https://www.ti.com/lit/pdf/spracv1
+\endcond
 
 This depends on 
 1. Number of inputs and outputs required. For example: number of channels, phases, stages
@@ -145,7 +167,12 @@ Optimization options and trade-offs:
 
 ### Operation 5: R5F writes to outputs {#CHAPTER_OPERATION_SECTION_5}
 
+\cond SOC_AM263X || SOC_AM263PX
 \note Throughput to write outputs (For example: PWM compare values) is 2 cycles per write (best case) at 400MHz R5F core clock. Refer section CHAPTER_OPTIMIZATION_SECTION_3 on the settings to achieve this throughput.
+\endcond
+\cond SOC_AM243X || SOC_AM64X
+\note Throughput to write outputs (For example: EPWM compare values) is 2 cycles per write (best case) at 800MHz R5F core clock. Refer section CHAPTER_OPTIMIZATION_SECTION_3 on the settings to achieve this throughput.
+\endcond
 
 This latency depends on 
 1. Hardware latency (write access latency) 
