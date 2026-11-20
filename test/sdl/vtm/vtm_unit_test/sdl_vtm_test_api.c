@@ -43,11 +43,6 @@
 #define GT_THR1_DEFAULT          (105000)
 #define GT_THR2_DEFAULT          (115000)
 
-#if defined (SOC_AM64X) || defined (SOC_AM243X)
-extern int32_t gNumTempSensors;
-extern int32_t gNumCoreVoltageDomains;
-#endif
-
 #if defined (SOC_AM263PX) || defined (SOC_AM261X)
 SDL_VTM_configTs SDL_VTM_configTempSense =
 {

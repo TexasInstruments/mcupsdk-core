@@ -247,7 +247,7 @@ int32_t SDL_LBIST_isDone (const SDL_lbistRegs *pLBISTRegs, bool *pIsDone);
  *                                 Success: SDL_PASS
  */
 int32_t SDL_LBIST_programConfig(SDL_lbistRegs *pLBISTRegs,
-                                const SDL_LBIST_config_t *pConfig);
+                                const SDL_LBIST_config_t * const pConfig );
 
 /**
  *  \brief LBIST get MISR

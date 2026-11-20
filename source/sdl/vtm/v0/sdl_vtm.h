@@ -181,7 +181,7 @@ int32_t SDL_VTM_initVd(SDL_VTM_InstVd instance, const SDL_VTM_configVd *pConfig)
 int32_t SDL_VTM_initTs(SDL_VTM_InstTs instance, const SDL_VTM_configTs *pConfig);
 
 /**
- *  \brief Read VTM Temperature sensor values in degree celcius
+ *  \brief Read VTM Temperature sensor values in degree Celsius
  *
  *  \param instance         [IN]  VTM Temperature sensor instance
  *  \param pTempVal         [OUT]  Pointer to Temperature sensor values

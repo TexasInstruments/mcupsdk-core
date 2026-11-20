@@ -39,11 +39,6 @@
 
 #include "sdl_vtm_test_main.h"
 
-#if defined (SOC_AM64X) || defined (SOC_AM243X)
-extern int32_t gNumTempSensors;
-extern int32_t gNumCoreVoltageDomains;
-#endif
-
 #if defined (SOC_AM263PX) || defined (SOC_AM261X)
 #include <kernel/dpl/ClockP.h>
 SDL_VTM_configTs SDL_VTM_configTempSense1 =

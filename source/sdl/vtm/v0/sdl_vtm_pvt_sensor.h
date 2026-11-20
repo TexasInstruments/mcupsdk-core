@@ -102,38 +102,6 @@ typedef int8_t SDL_vtm_err_id;
 #define SDL_VTM_EFUSE0_S4_N40_MASK                           (0x3F000000U)
 #define SDL_VTM_EFUSE0_S4_N40_SHIFT                          (0x00000018U)
 
-
-
-/**
- *  \brief VTM Temperature ADC code to Temperature conversion
- *
- *  \param adc_code                 [IN]   10 Bit ADC code
- *  \param instance                 [IN]  VTM Temperature sensor instance
- *  \param p_milli_degree_temp_val  [OUT]  Pointer to Temperature in milli degree celcius
- *
- *  \return The SDL error code for the API.
- *                                 Success      : SDL_PASS
- *                                 Invalid Args : SDL_EBADARGS
- */
-int32_t SDL_VTM_tsConvADCToTemp (SDL_VTM_adc_code       adc_code,
-                                SDL_VTM_InstTs              instance,
-                                int32_t                *p_milli_degree_temp_val);
-
-/**
- *  \brief VTM Temperature to ADC conversion
- *
- *  \param milli_degree_temp_val        [IN] Temperature in milli degree celcius
- *  \param instance         [IN]  VTM Temperature sensor instance
- *  \param p_adc_code                   [OUT] pointer to 10 Bit ADC code
- *
- *  \return The SDL error code for the API.
- *                                 Success      : SDL_PASS
- *                                 Invalid Args : SDL_EBADARGS
- */
-int32_t SDL_VTM_tsConvTempToAdc (int32_t             milli_degree_temp_val,
-                                SDL_VTM_InstTs      instance,
-                                SDL_VTM_adc_code    *p_adc_code);
-
 #ifdef __cplusplus
 }
 #endif  /* extern "C" */

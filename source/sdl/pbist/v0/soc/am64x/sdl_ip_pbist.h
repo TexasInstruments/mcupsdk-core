@@ -194,7 +194,7 @@ int32_t SDL_PBIST_softReset(SDL_pbistRegs *pPBISTRegs);
  *                                 Success: SDL_PASS
  */
 int32_t SDL_PBIST_start(SDL_pbistRegs *pPBISTRegs,
-                        const SDL_PBIST_config * pConfig);
+                        const SDL_PBIST_config * const pConfig);
 
 /**
  *  \brief PBIST Failure Insertion Test Start
@@ -210,7 +210,7 @@ int32_t SDL_PBIST_start(SDL_pbistRegs *pPBISTRegs,
  *                                 Success: SDL_PASS
  */
 int32_t SDL_PBIST_startNeg(SDL_pbistRegs *pPBISTRegs,
-                           const SDL_PBIST_configNeg *pConfig);
+                           const SDL_PBIST_configNeg * const pConfig);
 
 /**
  *  \brief PBIST check result

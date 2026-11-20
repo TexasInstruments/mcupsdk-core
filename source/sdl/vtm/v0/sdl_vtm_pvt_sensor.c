@@ -88,16 +88,13 @@
 /* Delay (in us) after Reg Writes */
 #define SDL_VTM_REG_WRITE_DELAY             (uint64_t)(10)
 
-extern int32_t gNumTempSensors;
-extern int32_t gNumCoreVoltageDomains;
-
 /* Global variables */
 int32_t              gSDL_pvt_poly_work_around[SDL_VTM_NUM_OF_SENSOR_WA_COMP][SDL_VTM_NUM_OF_ADC_CODES];
 int32_t              gSDL_vtm_pvt_error[SDL_VTM_NUM_EFUSE_REGS];
 
 
 /* lut_computation done */
-bool gSDL_vtm_lut_done[SDL_VTM_NUM_OF_SENSOR_WA_COMP] = {(bool)false};
+static bool gSDL_vtm_lut_done[SDL_VTM_NUM_OF_SENSOR_WA_COMP] = {(bool)false};
 
 /* Internal functions */
 static void SDL_vtmPrepLookupTable(void);

@@ -411,6 +411,11 @@ typedef uint8_t SDL_VTM_vdEvt_status;
 #define SDL_VTM_VD_EVT_STAT_GT_TH1_ALERT                  (1u)
 #define SDL_VTM_VD_EVT_STAT_GT_TH2_ALERT                  (2u)
 
+/* Number of temperature sensors present on the device. */
+extern int32_t gNumTempSensors;
+/* Number of core voltage domains present on the device. */
+extern int32_t gNumCoreVoltageDomains;
+
 /** @} */
 /**
  * \ingroup SDL_VTM_API
@@ -734,7 +739,7 @@ int32_t SDL_VTM_tsGetThresholds (const SDL_VTM_cfg1Regs   *p_cfg1,
  *
  *  \param adc_code                 [IN]   10 Bit ADC code
  *  \param instance         [IN]  VTM Temperature sensor instance
- *  \param p_milli_degree_temp_val  [OUT]  Pointer to Temperature in milli degree celcius
+ *  \param p_milli_degree_temp_val  [OUT]  Pointer to Temperature in milli degree Celsius
  *
  *  \return The SDL error code for the API.
  *                                 Success      : SDL_PASS
@@ -747,7 +752,7 @@ int32_t SDL_VTM_tsConvADCToTemp (SDL_VTM_adc_code        adc_code,
 /**
  *  \brief VTM Temperature to ADC code conversion
  *
- *  \param milli_degree_temp_val    [IN]   Temperature in milli degree celcius
+ *  \param milli_degree_temp_val    [IN]   Temperature in milli degree Celsius
  *  \param instance                 [IN]   VTM Temperature sensor instance
  *  \param p_adc_code               [OUT]  Pointer to 10 Bit ADC code
  *
@@ -775,16 +780,16 @@ int32_t SDL_VTM_tsConvTempToAdc (int32_t milli_degree_temp_val,
  *
  *  \param p_cfg2            					[IN]    Pointer to the VTM configuration2 structure
  *  \param instance         					[IN]  VTM Temperature sensor instance
- *  \param high_temp_in_milli_degree_celcius    [IN]   high temperature in milli degree celcius
- *  \param low_temp_in_milli_degree_celcius     [IN]   low temperature in milli degree celcius
+ *  \param high_temp_in_milli_degree_celsius    [IN]   high temperature in milli degree Celsius
+ *  \param low_temp_in_milli_degree_celsius     [IN]   low temperature in milli degree Celsius
  *  \return The CSL error code for the API.
  *                                 Success      : SDL_PASS
  *                                 Invalid Args : SDL_EBADARGS
  */
 int32_t SDL_VTM_tsSetMaxTOutRgAlertThr(const SDL_VTM_cfg2Regs    	*p_cfg2,
                                       SDL_VTM_InstTs 				instance,
-                                      int32_t               high_temp_in_milli_degree_celcius,
-                                      int32_t               low_temp_in_milli_degree_celcius);
+                                      int32_t               high_temp_in_milli_degree_celsius,
+                                      int32_t               low_temp_in_milli_degree_celsius);
 
 /**
  *  \brief VTM Temperature Sensor Maximum Temperature Out of Range Alert threshold

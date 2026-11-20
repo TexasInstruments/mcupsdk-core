@@ -71,7 +71,7 @@
 /*                            Global Variables                                */
 /* ========================================================================== */
 
-SDL_lbistInstInfo SDL_LBIST_InstInfoArray[SDL_LBIST_NUM_INSTANCES] =
+static SDL_lbistInstInfo SDL_LBIST_InstInfoArray[SDL_LBIST_NUM_INSTANCES] =
 {
  /* M4F */
  {
