@@ -11908,9 +11908,9 @@
             "example"
         ],
         "resourceSubClass": [
-            "example.gettingstarted"
+            "example.general"
         ],
-        "description": "A Memtester Example.  CPU is R5FSS0-0 running NORTOS.",
+        "description": "A Memtester Example. CPU is R5FSS0-0 running NORTOS.",
         "name": "memtester",
         "location": "../../examples/memtester/am243x-evm/r5fss0-0_nortos/ti-arm-clang/example.projectspec",
         "devtools": [

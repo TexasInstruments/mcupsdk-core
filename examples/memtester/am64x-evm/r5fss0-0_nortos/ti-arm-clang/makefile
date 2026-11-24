@@ -21,15 +21,15 @@ endif
 PROFILE?=release
 ConfigName:=$(PROFILE)
 
-OUTNAME:=memtester.$(PROFILE).out
-COREOUTNAME:=memtester.$(PROFILE).optishare.out
+OUTNAME:=memtester_main.$(PROFILE).out
+COREOUTNAME:=memtester_main.$(PROFILE).optishare.out
 
 BOOTIMAGE_PATH=$(abspath .)
 oeconfig?=None
 
-BOOTIMAGE_NAME_MCELF:=memtester.$(PROFILE).mcelf
-BOOTIMAGE_NAME_MCELF_HS:=memtester.$(PROFILE).mcelf.hs
-BOOTIMAGE_NAME_HS_FS:=memtester.$(PROFILE).mcelf.hs_fs
+BOOTIMAGE_NAME_MCELF:=memtester_main.$(PROFILE).mcelf
+BOOTIMAGE_NAME_MCELF_HS:=memtester_main.$(PROFILE).mcelf.hs
+BOOTIMAGE_NAME_HS_FS:=memtester_main.$(PROFILE).mcelf.hs_fs
 TARGETS := $(BOOTIMAGE_NAME_MCELF)
 ifeq ($(DEVICE_TYPE), HS)
    TARGETS += $(BOOTIMAGE_NAME_MCELF_HS)
@@ -98,11 +98,13 @@ LNK_FILES_common = \
 LIBS_PATH_common = \
 	-Wl,-i${MCU_PLUS_SDK_PATH}/source/kernel/nortos/lib \
 	-Wl,-i${MCU_PLUS_SDK_PATH}/source/drivers/lib \
+	-Wl,-i${MCU_PLUS_SDK_PATH}/source/board/lib \
 	-Wl,-i${CG_TOOL_ROOT}/lib \
 
 LIBS_common = \
 	-lnortos.am64x.r5f.ti-arm-clang.${ConfigName}.lib \
 	-ldrivers.am64x.r5f.ti-arm-clang.nortos.${ConfigName}.lib \
+	-lboard.am64x.r5f.ti-arm-clang.nortos.${ConfigName}.lib \
 	-llibc.a \
 	-llibsysbm.a \
 
@@ -116,12 +118,14 @@ LFLAGS_common = \
 LIBS_NAME = \
 	nortos.am64x.r5f.ti-arm-clang.${ConfigName}.lib \
 	drivers.am64x.r5f.ti-arm-clang.nortos.${ConfigName}.lib \
+	board.am64x.r5f.ti-arm-clang.nortos.${ConfigName}.lib \
 	libc.a \
 	libsysbm.a \
 
 LIBS_PATH_NAME = \
 	${MCU_PLUS_SDK_PATH}/source/kernel/nortos/lib \
 	${MCU_PLUS_SDK_PATH}/source/drivers/lib \
+	${MCU_PLUS_SDK_PATH}/source/board/lib \
 	${CG_TOOL_ROOT}/lib \
 
 FILES := $(FILES_common) $(FILES_$(PROFILE))
@@ -205,7 +209,7 @@ clean:
 	$(RMDIR) generated/
 
 scrub:
-	@echo  Scrubing: am64x:r5fss0-0:nortos:ti-arm-clang memtester ...
+	@echo  Scrubing: am64x:r5fss0-0:nortos:ti-arm-clang memtester_main ...
 	$(RMDIR) obj
 ifeq ($(OS),Windows_NT)
 	$(RM) \*.out
@@ -334,12 +338,12 @@ endif
 
 .PHONY: coverage
 coverage:
-	@echo Creating Coverage Report for memtester.$(PROFILE) ...
+	@echo Creating Coverage Report for memtester_main.$(PROFILE) ...
 	$(MKDIR) coverage
-	$(PROFDATA) merge -sparse -obj-file=$(OUTNAME) $(OUTNAME).cnt -o memtester.$(PROFILE).profdata
-	$(COV) show --format=html --show-expansions --show-instantiations --show-branches=count --object=$(OUTNAME) -instr-profile=memtester.$(PROFILE).profdata --output-dir=$(COVERAGE_PATH)/coverage --ignore-filename-regex=build_jenkins
-	$(COV) export --format=text --object=$(OUTNAME) --instr-profile=memtester.$(PROFILE).profdata > coverage/memtester.$(PROFILE).profdata.json
-	node $(MCU_PLUS_SDK_PATH)/tools/smart_placement/clang_coverage_analyse.js --input=coverage/memtester.$(PROFILE).profdata.json --output-json=coverage/memtester.$(PROFILE).analysis.json --output=../memtester.annotations.$(PROFILE).S --top-function-count=500
+	$(PROFDATA) merge -sparse -obj-file=$(OUTNAME) $(OUTNAME).cnt -o memtester_main.$(PROFILE).profdata
+	$(COV) show --format=html --show-expansions --show-instantiations --show-branches=count --object=$(OUTNAME) -instr-profile=memtester_main.$(PROFILE).profdata --output-dir=$(COVERAGE_PATH)/coverage --ignore-filename-regex=build_jenkins
+	$(COV) export --format=text --object=$(OUTNAME) --instr-profile=memtester_main.$(PROFILE).profdata > coverage/memtester_main.$(PROFILE).profdata.json
+	node $(MCU_PLUS_SDK_PATH)/tools/smart_placement/clang_coverage_analyse.js --input=coverage/memtester_main.$(PROFILE).profdata.json --output-json=coverage/memtester_main.$(PROFILE).analysis.json --output=../memtester_main.annotations.$(PROFILE).S --top-function-count=500
 	@echo Coverage Report Generated at $(COVERAGE_PATH)/coverage folder !!!
 
 -include $(addprefix $(OBJDIR)/, $(DEPS))

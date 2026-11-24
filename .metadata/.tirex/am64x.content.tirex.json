@@ -14664,10 +14664,10 @@
             "example"
         ],
         "resourceSubClass": [
-            "example.gettingstarted"
+            "example.general"
         ],
-        "description": "A Memtester Example.  CPU is R5FSS0-0 running NORTOS.",
-        "name": "memtester",
+        "description": "A Memtester Example. CPU is R5FSS0-0 running NORTOS.",
+        "name": "memtester_main",
         "location": "../../examples/memtester/am64x-evm/r5fss0-0_nortos/ti-arm-clang/example.projectspec",
         "devtools": [
             "TMDS64EVM"
@@ -14695,10 +14695,10 @@
             "example"
         ],
         "resourceSubClass": [
-            "example.gettingstarted"
+            "example.general"
         ],
-        "description": "A Memtester Example.  CPU is R5FSS0-0 running NORTOS.",
-        "name": "memtester",
+        "description": "A Memtester Example. CPU is R5FSS0-0 running NORTOS.",
+        "name": "memtester_main",
         "location": "../../examples/memtester/am64x-sk/r5fss0-0_nortos/ti-arm-clang/example.projectspec",
         "devtools": [
             "SK-AM64B"

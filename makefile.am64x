@@ -1709,8 +1709,8 @@ BUILD_COMBO_EXAMPLE_ALL += hello_world_cpp_am64x-sk_r5fss0-0_nortos_ti-arm-clang
 BUILD_COMBO_EXAMPLE_ALL += hello_world_cpp_am64x-sk_r5fss0-0_freertos_ti-arm-clang
 BUILD_COMBO_EXAMPLE_ALL += hello_world_cpp_am64x-sk_m4fss0-0_nortos_ti-arm-clang
 BUILD_COMBO_EXAMPLE_ALL += hello_world_cpp_am64x-sk_m4fss0-0_freertos_ti-arm-clang
-BUILD_COMBO_EXAMPLE_ALL += memtester_am64x-evm_r5fss0-0_nortos_ti-arm-clang
-BUILD_COMBO_EXAMPLE_ALL += memtester_am64x-sk_r5fss0-0_nortos_ti-arm-clang
+BUILD_COMBO_EXAMPLE_ALL += memtester_main_am64x-evm_r5fss0-0_nortos_ti-arm-clang
+BUILD_COMBO_EXAMPLE_ALL += memtester_main_am64x-sk_r5fss0-0_nortos_ti-arm-clang
 BUILD_COMBO_EXAMPLE_ALL += dpl_demo_am64x-evm_r5fss0-0_nortos_ti-arm-clang
 BUILD_COMBO_EXAMPLE_ALL += dpl_demo_am64x-evm_r5fss0-0_freertos_ti-arm-clang
 BUILD_COMBO_EXAMPLE_ALL += dpl_demo_am64x-evm_m4fss0-0_nortos_ti-arm-clang
@@ -3103,10 +3103,10 @@ examples-private: $(BUILD_COMBO_EXAMPLE_PRIVATE_ALL)
  hello_world_cpp_am64x-sk_m4fss0-0_freertos_ti-arm-clang:
 	$(MAKE) -C examples/hello_world_cpp/am64x-sk/m4fss0-0_freertos/ti-arm-clang -f makefile all
 
- memtester_am64x-evm_r5fss0-0_nortos_ti-arm-clang:
+ memtester_main_am64x-evm_r5fss0-0_nortos_ti-arm-clang:
 	$(MAKE) -C examples/memtester/am64x-evm/r5fss0-0_nortos/ti-arm-clang -f makefile all
 
- memtester_am64x-sk_r5fss0-0_nortos_ti-arm-clang:
+ memtester_main_am64x-sk_r5fss0-0_nortos_ti-arm-clang:
 	$(MAKE) -C examples/memtester/am64x-sk/r5fss0-0_nortos/ti-arm-clang -f makefile all
 
  dpl_demo_am64x-evm_r5fss0-0_nortos_ti-arm-clang:
@@ -4076,8 +4076,8 @@ BUILD_COMBO_EXAMPLE_CLEAN_ALL += hello_world_cpp_am64x-sk_r5fss0-0_nortos_ti-arm
 BUILD_COMBO_EXAMPLE_CLEAN_ALL += hello_world_cpp_am64x-sk_r5fss0-0_freertos_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_CLEAN_ALL += hello_world_cpp_am64x-sk_m4fss0-0_nortos_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_CLEAN_ALL += hello_world_cpp_am64x-sk_m4fss0-0_freertos_ti-arm-clang_clean
-BUILD_COMBO_EXAMPLE_CLEAN_ALL += memtester_am64x-evm_r5fss0-0_nortos_ti-arm-clang_clean
-BUILD_COMBO_EXAMPLE_CLEAN_ALL += memtester_am64x-sk_r5fss0-0_nortos_ti-arm-clang_clean
+BUILD_COMBO_EXAMPLE_CLEAN_ALL += memtester_main_am64x-evm_r5fss0-0_nortos_ti-arm-clang_clean
+BUILD_COMBO_EXAMPLE_CLEAN_ALL += memtester_main_am64x-sk_r5fss0-0_nortos_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_CLEAN_ALL += dpl_demo_am64x-evm_r5fss0-0_nortos_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_CLEAN_ALL += dpl_demo_am64x-evm_r5fss0-0_freertos_ti-arm-clang_clean
 BUILD_COMBO_EXAMPLE_CLEAN_ALL += dpl_demo_am64x-evm_m4fss0-0_nortos_ti-arm-clang_clean
@@ -5465,10 +5465,10 @@ examples-private-clean: $(BUILD_COMBO_EXAMPLE_PRIVATE_CLEAN_ALL)
  hello_world_cpp_am64x-sk_m4fss0-0_freertos_ti-arm-clang_clean:
 	$(MAKE) -C examples/hello_world_cpp/am64x-sk/m4fss0-0_freertos/ti-arm-clang -f makefile clean
 
- memtester_am64x-evm_r5fss0-0_nortos_ti-arm-clang_clean:
+ memtester_main_am64x-evm_r5fss0-0_nortos_ti-arm-clang_clean:
 	$(MAKE) -C examples/memtester/am64x-evm/r5fss0-0_nortos/ti-arm-clang -f makefile clean
 
- memtester_am64x-sk_r5fss0-0_nortos_ti-arm-clang_clean:
+ memtester_main_am64x-sk_r5fss0-0_nortos_ti-arm-clang_clean:
 	$(MAKE) -C examples/memtester/am64x-sk/r5fss0-0_nortos/ti-arm-clang -f makefile clean
 
  dpl_demo_am64x-evm_r5fss0-0_nortos_ti-arm-clang_clean:
@@ -6438,8 +6438,8 @@ BUILD_COMBO_EXAMPLE_SCRUB_ALL += hello_world_cpp_am64x-sk_r5fss0-0_nortos_ti-arm
 BUILD_COMBO_EXAMPLE_SCRUB_ALL += hello_world_cpp_am64x-sk_r5fss0-0_freertos_ti-arm-clang_scrub
 BUILD_COMBO_EXAMPLE_SCRUB_ALL += hello_world_cpp_am64x-sk_m4fss0-0_nortos_ti-arm-clang_scrub
 BUILD_COMBO_EXAMPLE_SCRUB_ALL += hello_world_cpp_am64x-sk_m4fss0-0_freertos_ti-arm-clang_scrub
-BUILD_COMBO_EXAMPLE_SCRUB_ALL += memtester_am64x-evm_r5fss0-0_nortos_ti-arm-clang_scrub
-BUILD_COMBO_EXAMPLE_SCRUB_ALL += memtester_am64x-sk_r5fss0-0_nortos_ti-arm-clang_scrub
+BUILD_COMBO_EXAMPLE_SCRUB_ALL += memtester_main_am64x-evm_r5fss0-0_nortos_ti-arm-clang_scrub
+BUILD_COMBO_EXAMPLE_SCRUB_ALL += memtester_main_am64x-sk_r5fss0-0_nortos_ti-arm-clang_scrub
 BUILD_COMBO_EXAMPLE_SCRUB_ALL += dpl_demo_am64x-evm_r5fss0-0_nortos_ti-arm-clang_scrub
 BUILD_COMBO_EXAMPLE_SCRUB_ALL += dpl_demo_am64x-evm_r5fss0-0_freertos_ti-arm-clang_scrub
 BUILD_COMBO_EXAMPLE_SCRUB_ALL += dpl_demo_am64x-evm_m4fss0-0_nortos_ti-arm-clang_scrub
@@ -7827,10 +7827,10 @@ examples-scrub-private: $(BUILD_COMBO_EXAMPLE_PRIVATE_SCRUB_ALL)
  hello_world_cpp_am64x-sk_m4fss0-0_freertos_ti-arm-clang_scrub:
 	$(MAKE) -C examples/hello_world_cpp/am64x-sk/m4fss0-0_freertos/ti-arm-clang -f makefile scrub
 
- memtester_am64x-evm_r5fss0-0_nortos_ti-arm-clang_scrub:
+ memtester_main_am64x-evm_r5fss0-0_nortos_ti-arm-clang_scrub:
 	$(MAKE) -C examples/memtester/am64x-evm/r5fss0-0_nortos/ti-arm-clang -f makefile scrub
 
- memtester_am64x-sk_r5fss0-0_nortos_ti-arm-clang_scrub:
+ memtester_main_am64x-sk_r5fss0-0_nortos_ti-arm-clang_scrub:
 	$(MAKE) -C examples/memtester/am64x-sk/r5fss0-0_nortos/ti-arm-clang -f makefile scrub
 
  dpl_demo_am64x-evm_r5fss0-0_nortos_ti-arm-clang_scrub:
