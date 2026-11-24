@@ -633,6 +633,16 @@ int32_t Udma_getPeerData(Udma_ChHandle chHandle, uint32_t *peerData);
  */
 int32_t Udma_clearPeerData(Udma_ChHandle chHandle, uint32_t peerData);
 
+/**
+ * \brief Hard reset the channel if teardown fails
+ *
+ * \param chHandle     [IN] UDMA channel handle.
+ *                          This parameter can't be NULL.
+ *
+ * \return \ref Udma_ErrorCodes
+ */
+int32_t Udma_chReset(Udma_ChHandle chHandle);
+
 #if (UDMA_SOC_CFG_RA_NORMAL_PRESENT == 1)
 /**
  *  \brief Returns the global trigger event for the channel

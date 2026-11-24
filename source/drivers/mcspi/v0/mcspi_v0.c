@@ -475,7 +475,15 @@ int32_t MCSPI_transfer(MCSPI_Handle handle, MCSPI_Transaction *transaction)
                         }
                         else
                         {
-                            MCSPI_stop(mcspiLldHandle, &mcspiLldInithandle->chObj[chNum], chNum);
+                            /* Stop MCSPI Channel on timeout */
+                            if(MCSPI_OPER_MODE_DMA == attrs->operMode)
+                            {
+                                MCSPI_lld_dmaStop(mcspiLldHandle, &mcspiLldInithandle->chObj[chNum], chNum);
+                            }
+                            else
+                            {
+                                MCSPI_stop(mcspiLldHandle, &mcspiLldInithandle->chObj[chNum], chNum);
+                            }
                             status = SystemP_FAILURE;
                             /* update HLD current transaction status from LLD */
                             (void)memcpy(obj->transaction,

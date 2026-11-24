@@ -3023,3 +3023,161 @@ static void Udma_chSetPeerReg(Udma_DrvHandle drvHandle,
     regVal = CSL_FMK(PSILCFG_REG_STATIC_TR_Z, pdmaPrms->fifoCnt);
     CSL_REG32_WR(PEER1, regVal);
 }
+
+int32_t Udma_chReset(Udma_ChHandle chHandle)
+{
+    int32_t             retVal = UDMA_SOK;
+    Udma_DrvHandle      drvHandle;
+    Udma_ChHandle       chHandleInt = chHandle;
+
+    /* Error check */
+    if((NULL_PTR == chHandleInt) || (chHandleInt->chInitDone != UDMA_INIT_DONE))
+    {
+        retVal = UDMA_EBADARGS;
+    }
+    if(UDMA_SOK == retVal)
+    {
+        drvHandle = chHandleInt->drvHandle;
+        if((NULL_PTR == drvHandle) || (drvHandle->drvInitDone != UDMA_INIT_DONE))
+        {
+            retVal = UDMA_EFAIL;
+        }
+    }
+
+    if(retVal == UDMA_SOK)
+    {
+#if (UDMA_SOC_CFG_LCDMA_PRESENT == 1)
+        if(UDMA_INST_TYPE_LCDMA_BCDMA == drvHandle->instType)
+        {
+            CSL_BcdmaChanStats chStat;
+
+            if((chHandleInt->chType & UDMA_CH_FLAG_BLK_COPY) == UDMA_CH_FLAG_BLK_COPY)
+            {
+                /* Disable channel */
+                retVal = CSL_bcdmaDisableTxChan(&drvHandle->bcdmaRegs, chHandleInt->txChNum, CSL_BCDMA_CHAN_TYPE_BLOCK_COPY);
+
+                /* Reset stats */
+                if(retVal == UDMA_SOK)
+                {
+                    CSL_bcdmaGetChanStats(&drvHandle->bcdmaRegs, chHandleInt->txChNum, CSL_BCDMA_CHAN_DIR_TX, &chStat, CSL_BCDMA_CHAN_TYPE_BLOCK_COPY);
+                    CSL_bcdmaDecChanStats(&drvHandle->bcdmaRegs, chHandleInt->txChNum, CSL_BCDMA_CHAN_DIR_TX, &chStat, CSL_BCDMA_CHAN_TYPE_BLOCK_COPY);
+                }
+            }
+            else if((chHandleInt->chType & UDMA_CH_FLAG_TX) == UDMA_CH_FLAG_TX)
+            {
+                /* Disable channel */
+                retVal = CSL_bcdmaDisableTxChan(&drvHandle->bcdmaRegs, chHandleInt->txChNum + drvHandle->txChOffset, CSL_BCDMA_CHAN_TYPE_SPLIT_TX);
+
+                /* Disable PEER channel */
+                uint32_t peerVal = 0U;
+                retVal += CSL_bcdmaSetChanPeerReg(&drvHandle->bcdmaRegs, chHandleInt->txChNum + drvHandle->txChOffset, CSL_BCDMA_CHAN_DIR_TX, 8U, &peerVal, CSL_BCDMA_CHAN_TYPE_SPLIT_TX);
+
+                /* Reset stats */
+                if(retVal == UDMA_SOK)
+                {
+                    CSL_bcdmaGetChanStats(&drvHandle->bcdmaRegs, chHandleInt->txChNum + drvHandle->txChOffset, CSL_BCDMA_CHAN_DIR_TX, &chStat, CSL_BCDMA_CHAN_TYPE_SPLIT_TX);
+                    CSL_bcdmaDecChanStats(&drvHandle->bcdmaRegs, chHandleInt->txChNum + drvHandle->txChOffset, CSL_BCDMA_CHAN_DIR_TX, &chStat, CSL_BCDMA_CHAN_TYPE_SPLIT_TX);
+                }
+            }
+            else if((chHandleInt->chType & UDMA_CH_FLAG_RX) == UDMA_CH_FLAG_RX)
+            {
+                /* Disable channel */
+                retVal = CSL_bcdmaDisableRxChan(&drvHandle->bcdmaRegs, chHandleInt->rxChNum + drvHandle->rxChOffset, CSL_BCDMA_CHAN_TYPE_SPLIT_RX);
+
+                /* Disable PEER channel */
+                uint32_t peerVal = 0U;
+                retVal += CSL_bcdmaSetChanPeerReg(&drvHandle->bcdmaRegs, chHandleInt->rxChNum + drvHandle->rxChOffset, CSL_BCDMA_CHAN_DIR_RX, 8U, &peerVal, CSL_BCDMA_CHAN_TYPE_SPLIT_RX);
+
+                /* Reset stats */
+                if(retVal == UDMA_SOK)
+                {
+                    CSL_bcdmaGetChanStats(&drvHandle->bcdmaRegs, chHandleInt->rxChNum + drvHandle->rxChOffset, CSL_BCDMA_CHAN_DIR_RX, &chStat, CSL_BCDMA_CHAN_TYPE_SPLIT_RX);
+                    CSL_bcdmaDecChanStats(&drvHandle->bcdmaRegs, chHandleInt->rxChNum + drvHandle->rxChOffset, CSL_BCDMA_CHAN_DIR_RX, &chStat, CSL_BCDMA_CHAN_TYPE_SPLIT_RX);
+                }
+            }
+            else
+            {
+                retVal = UDMA_EBADARGS;
+            }
+        }
+        else if(UDMA_INST_TYPE_LCDMA_PKTDMA == drvHandle->instType)
+        {
+            uint32_t peerRtEnable;
+            uint32_t rtEnableRegOffset;
+
+            if((chHandleInt->chType & UDMA_CH_FLAG_TX) == UDMA_CH_FLAG_TX)
+            {
+                /* Disable channel */
+                retVal = CSL_pktdmaDisableTxChan(&drvHandle->pktdmaRegs, chHandleInt->txChNum);
+
+                /* Disable PEER channel */
+                rtEnableRegOffset = CSL_PSILCFG_REG_RT_ENABLE - CSL_PSILCFG_REG_STATIC_TR;
+                (void) CSL_pktdmaGetChanPeerReg(
+                    &drvHandle->pktdmaRegs,
+                    chHandleInt->txChNum,
+                    CSL_PKTDMA_CHAN_DIR_TX,
+                    rtEnableRegOffset,
+                    &peerRtEnable);
+                CSL_FINS(peerRtEnable, PSILCFG_REG_RT_ENABLE_ENABLE, (uint32_t) 0U);
+                (void) CSL_pktdmaSetChanPeerReg(
+                    &drvHandle->pktdmaRegs,
+                    chHandleInt->txChNum,
+                    CSL_PKTDMA_CHAN_DIR_TX,
+                    rtEnableRegOffset,
+                    &peerRtEnable);
+
+                /* Reset stats */
+                CSL_PktdmaChanStats chanStats;
+                CSL_pktdmaGetChanStats(&drvHandle->pktdmaRegs,
+                                        chHandleInt->txChNum,
+                                        CSL_PKTDMA_CHAN_DIR_TX, &chanStats);
+                CSL_pktdmaDecChanStats(&drvHandle->pktdmaRegs,
+                                        chHandleInt->txChNum,
+                                        CSL_PKTDMA_CHAN_DIR_TX, &chanStats);
+            }
+            else if((chHandleInt->chType & UDMA_CH_FLAG_RX) == UDMA_CH_FLAG_RX)
+            {
+                /* Disable channel */
+                retVal = CSL_pktdmaDisableRxChan(&drvHandle->pktdmaRegs, chHandleInt->rxChNum);
+
+                /* Disable PEER channel */
+                rtEnableRegOffset = CSL_PSILCFG_REG_RT_ENABLE - CSL_PSILCFG_REG_STATIC_TR;
+                (void) CSL_pktdmaGetChanPeerReg(
+                    &drvHandle->pktdmaRegs,
+                    chHandleInt->rxChNum,
+                    CSL_PKTDMA_CHAN_DIR_RX,
+                    rtEnableRegOffset,
+                    &peerRtEnable);
+                CSL_FINS(peerRtEnable, PSILCFG_REG_RT_ENABLE_ENABLE, (uint32_t) 0U);
+                (void) CSL_pktdmaSetChanPeerReg(
+                    &drvHandle->pktdmaRegs,
+                    chHandleInt->rxChNum,
+                    CSL_PKTDMA_CHAN_DIR_RX,
+                    rtEnableRegOffset,
+                    &peerRtEnable);
+
+                /* Reset stats */
+                CSL_PktdmaChanStats chanStats;
+                CSL_pktdmaGetChanStats(&drvHandle->pktdmaRegs,
+                                        chHandleInt->rxChNum,
+                                        CSL_PKTDMA_CHAN_DIR_RX, &chanStats);
+                CSL_pktdmaDecChanStats(&drvHandle->pktdmaRegs,
+                                        chHandleInt->rxChNum,
+                                        CSL_PKTDMA_CHAN_DIR_RX, &chanStats);
+            }
+            else
+            {
+                retVal = UDMA_EBADARGS;
+            }
+        }
+        else
+        {
+            retVal = UDMA_EBADARGS;
+        }
+#endif
+    }
+
+    return retVal;
+}
+
+
