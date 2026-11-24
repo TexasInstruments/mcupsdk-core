@@ -80,8 +80,8 @@ clean:
 
 post-build:
 		- $(CG_TOOL_ROOT)/bin/hexpru --diag_wrap=off --array --array:name_prefix=PRU0Firmware  -o pru0_load_bin.h empty_am263x-cc_icss_m0_pru0_fw_ti-pru-cgt.out
-		- $(SED) -i '0r ${MCU_PLUS_SDK_PATH}/source/pru_io/firmware/pru_load_bin_copyright.h' pru0_load_bin.h 
-		- $(MOVE) pru0_load_bin.h ${MCU_PLUS_SDK_PATH}/examples/pru_io/empty/firmware/am263x-cc/pru0_load_bin.h 
+		- $(CAT) ${MCU_PLUS_SDK_PATH}/source/pru_io/firmware/pru_load_bin_copyright.h pru0_load_bin.h > ${MCU_PLUS_SDK_PATH}/examples/pru_io/empty/firmware/am263x-cc/pru0_load_bin.h 
+		- $(RM) pru0_load_bin.h
 	-@echo ' '
 
 .PHONY: all clean

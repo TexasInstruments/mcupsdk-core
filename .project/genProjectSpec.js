@@ -317,6 +317,13 @@ function genProjectSpecExample(device) {
                         `${project.dirPath}/example.projectspec`,
                         args);
             }
+            else if(project.cgt == "ti-pru-cgt") {
+                common.convertTemplateToFile(
+                        `.project/templates/projectspec_${project.type}.xdt`,
+                        `${project.dirPath}/example.projectspec`,
+                        args);
+            }
+            
 
             if("syscfgfile" in args.project) {
                 common.convertTemplateToFile(

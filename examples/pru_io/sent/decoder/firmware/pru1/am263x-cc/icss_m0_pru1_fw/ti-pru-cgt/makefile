@@ -80,8 +80,8 @@ clean:
 
 post-build:
 		-$(CG_TOOL_ROOT)/bin/hexpru --diag_wrap=off --array --array:name_prefix=SentDecoderFirmwarePru1 -o sent_decoder_pru1_bin.h sent_decoder_pru1_fw_am263x-cc_icss_m0_pru1_fw_ti-pru-cgt.out
-		- $(SED) -i '0r ${MCU_PLUS_SDK_PATH}/source/pru_io/firmware/pru_load_bin_copyright.h' sent_decoder_pru1_bin.h 
-		- $(MOVE) sent_decoder_pru1_bin.h ${MCU_PLUS_SDK_PATH}/examples/pru_io/sent/decoder/firmware/pru1/am263x-cc/sent_decoder_pru1_bin.h
+		- $(CAT) ${MCU_PLUS_SDK_PATH}/source/pru_io/firmware/pru_load_bin_copyright.h sent_decoder_pru1_bin.h > ${MCU_PLUS_SDK_PATH}/examples/pru_io/sent/decoder/firmware/pru1/am263x-cc/sent_decoder_pru1_bin.h 
+		- $(RM) sent_decoder_pru1_bin.h
 	-@echo ' '
 
 .PHONY: all clean

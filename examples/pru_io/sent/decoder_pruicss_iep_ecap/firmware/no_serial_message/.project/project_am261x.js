@@ -72,7 +72,7 @@ function getmakefilePruPostBuildSteps(cpu, board)
     }
 
     return  [
-        "$(CG_TOOL_ROOT)/bin/hexpru --diag_wrap=off --array --array:name_prefix=SentDecoderFirmwarePru -o sent_decoder_using_iep_capture_pru0_bin.h sent_decoder_using_iep_capture_" + board + "_" + cpu + "_fw_ti-pru-cgt.out; $(SED) -i '0r ${MCU_PLUS_SDK_PATH}/source/pru_io/firmware/pru_load_bin_copyright.h' sent_decoder_using_iep_capture_pru0_bin.h ; $(MOVE) sent_decoder_using_iep_capture_pru0_bin.h ${MCU_PLUS_SDK_PATH}/examples/pru_io/sent/decoder_pruicss_iep_ecap/firmware/no_serial_message/am261x-lp/sent_decoder_using_iep_capture_pru0_bin.h"
+        "$(CG_TOOL_ROOT)/bin/hexpru --diag_wrap=off --array --array:name_prefix=SentDecoderFirmwarePru -o sent_decoder_using_iep_capture_pru0_bin.h sent_decoder_using_iep_capture_" + board + "_" + cpu + "_fw_ti-pru-cgt.out; $(CAT) ${MCU_PLUS_SDK_PATH}/source/pru_io/firmware/pru_load_bin_copyright.h sent_decoder_using_iep_capture_pru0_bin.h > ${MCU_PLUS_SDK_PATH}/examples/pru_io/sent/decoder_pruicss_iep_ecap/firmware/no_serial_message/am261x-lp/sent_decoder_using_iep_capture_pru0_bin.h ; $(RM) sent_decoder_using_iep_capture_pru0_bin.h"
     ];
 }
 
@@ -90,7 +90,7 @@ function getccsPruPostBuildSteps(cpu, board)
     }
 
     return  [
-        "$(CG_TOOL_ROOT)/bin/hexpru --diag_wrap=off --array --array:name_prefix=SentDecoderFirmwarePru -o sent_decoder_using_iep_capture_pru0_bin.h sent_decoder_using_iep_capture_" + board + "_" + cpu + "_fw_ti-pru-cgt.out; if ${CCS_HOST_OS} == win32 $(CCS_INSTALL_DIR)/utils/cygwin/sed -i '0r ${MCU_PLUS_SDK_PATH}/source/pru_io/firmware/pru_load_bin_copyright.h' sent_decoder_using_iep_capture_pru0_bin.h ; if ${CCS_HOST_OS} == linux sed -i '0r ${MCU_PLUS_SDK_PATH}/source/pru_io/firmware/pru_load_bin_copyright.h' sent_decoder_using_iep_capture_pru0_bin.h; if ${CCS_HOST_OS} == win32 $(CCS_INSTALL_DIR)/utils/cygwin/mv sent_decoder_using_iep_capture_pru0_bin.h ${MCU_PLUS_SDK_PATH}/examples/pru_io/sent/decoder_pruicss_iep_ecap/firmware/no_serial_message/am261x-lp/sent_decoder_using_iep_capture_pru0_bin.h; if ${CCS_HOST_OS} == linux mv sent_decoder_using_iep_capture_pru0_bin.h ${MCU_PLUS_SDK_PATH}/examples/pru_io/sent/decoder_pruicss_iep_ecap/firmware/no_serial_message/am261x-lp/sent_decoder_using_iep_capture_pru0_bin.h"
+        "$(CG_TOOL_ROOT)/bin/hexpru --diag_wrap=off --array --array:name_prefix=SentDecoderFirmwarePru -o sent_decoder_using_iep_capture_pru0_bin.h sent_decoder_using_iep_capture_" + board + "_" + cpu + "_fw_ti-pru-cgt.out &amp;&amp; $(if $(filter Windows_NT,$(OS)),${CCS_INSTALL_DIR}/utils/cygwin/cat,cat) ${MCU_PLUS_SDK_PATH}/source/pru_io/firmware/pru_load_bin_copyright.h sent_decoder_using_iep_capture_pru0_bin.h > ${MCU_PLUS_SDK_PATH}/examples/pru_io/sent/decoder_pruicss_iep_ecap/firmware/no_serial_message/am261x-lp/sent_decoder_using_iep_capture_pru0_bin.h &amp;&amp; $(if $(filter Windows_NT,$(OS)),${CCS_INSTALL_DIR}/utils/cygwin/rm,rm) sent_decoder_using_iep_capture_pru0_bin.h"
     ];
 }
 function getComponentProperty() {

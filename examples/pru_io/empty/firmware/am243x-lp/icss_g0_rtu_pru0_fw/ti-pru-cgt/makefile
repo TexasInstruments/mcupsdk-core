@@ -80,8 +80,8 @@ clean:
 
 post-build:
 		- $(CG_TOOL_ROOT)/bin/hexpru --diag_wrap=off --array --array:name_prefix=RTUPRU0Firmware  -o rtupru0_load_bin.h empty_am243x-lp_icss_g0_rtu_pru0_fw_ti-pru-cgt.out
-		- $(SED) -i '0r ${MCU_PLUS_SDK_PATH}/source/pru_io/firmware/pru_load_bin_copyright.h' rtupru0_load_bin.h 
-		- $(MOVE) rtupru0_load_bin.h ${MCU_PLUS_SDK_PATH}/examples/pru_io/empty/firmware/am243x-lp/rtupru0_load_bin.h 
+		- $(CAT) ${MCU_PLUS_SDK_PATH}/source/pru_io/firmware/pru_load_bin_copyright.h rtupru0_load_bin.h > ${MCU_PLUS_SDK_PATH}/examples/pru_io/empty/firmware/am243x-lp/rtupru0_load_bin.h 
+		- $(RM) rtupru0_load_bin.h
 	-@echo ' '
 
 .PHONY: all clean
