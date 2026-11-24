@@ -60,9 +60,9 @@ Benchmarks:
 
 \endcond
 
-\cond SOC_AM243X || SOC_AM64X
+\cond SOC_AM243X
 
-### AM243x / AM64x Measured Execution Time
+### AM243x Measured Execution Time
 
  Interrupt handler                                            | Measured execution time
  -------------------------------------------------------------|--------------------------
@@ -70,6 +70,19 @@ Benchmarks:
  2. Non Re-entrant, With FPU context save                     | 410ns
  3. Re-entrant, Without FPU context save                      | 360ns
  4. Re-entrant, With FPU context save                         | 440ns
+
+\endcond
+
+\cond SOC_AM64X
+
+### AM64x Measured Execution Time
+
+ Interrupt handler                                            | Measured execution time
+ -------------------------------------------------------------|--------------------------
+ 1. Non Re-entrant, Without FPU context save                  | 380ns
+ 2. Non Re-entrant, With FPU context save                     | 460ns
+ 3. Re-entrant, Without FPU context save                      | 400 - 420ns
+ 4. Re-entrant, With FPU context save                         | 480ns
 
 \endcond
 
@@ -130,7 +143,10 @@ Benchmarks:
 
 Shown below is a sample output when the application is run,
 
-\note The GPIO pin numbers printed in the log depend on the board configuration (e.g., GPIO 43 on AM263x CC, or GPIO 62 on AM243x LP / AM64x EVM).
+\note The GPIO pin numbers printed in the log depend on the board configuration:
+- **AM263x CC**: GPIO 43 (TC1), GPIO 44 (TC2 ISR 1), GPIO 45 (TC2 ISR 2).
+- **AM243x LP**: GPIO 62 (TC1, BoosterPack J3 pin 23), GPIO 63 (TC2 ISR 1, BoosterPack J3 pin 24), GPIO 64 (TC2 ISR 2, BoosterPack J3 pin 25).
+- **AM64x**: MCU_GPIO0_9 (TC1, MCU Header J1 pin 12), MCU_GPIO0_7 (TC2 ISR 1, MCU Header J1 pin 9), MCU_GPIO0_8 (TC2 ISR 2, MCU Header J1 pin 5). Ground on J1 pin 23.
 
 \code
 DPL Low latency interrupt example started...
@@ -140,7 +156,7 @@ Interrupt Latency test...
 Configuring source of interrupts... Done.
 Registering interrupt handler in R5F VIM... Done.
 Configuring pin to toggle in background loop... Done.
-Please observe pin (GPIO 43 on AM263x / GPIO 62 on AM243x / AM64x)
+Please observe pin (GPIO 43 on AM263x / GPIO 62 on AM243x LP / MCU GPIO 9 on AM64x)
    If toggling         -> Background loop running
    If gap/no toggling  -> Background loop interrupted. Interrupt routine running
 Waiting for few seconds... Done.
@@ -151,9 +167,9 @@ Nesting and float point context save test...
 Configuring source of interrupts... Done.
 Registering interrupt handlers in R5F VIM... Done.
 Configuring pins to use in interrupt routine... Done.
-Please observe pins (GPIO 44 and 45 on AM263x / GPIO 63 and 64 on AM243x)
-   If pin 44/63 high -> ISR 1 running
-   If pin 45/64 high -> ISR 2 running
+Please observe pins (GPIO 44 and 45 on AM263x / GPIO 63 and 64 on AM243x LP / MCU GPIO 7 and 8 on AM64x)
+   If pin 44/63/7 high -> ISR 1 running
+   If pin 45/64/8 high -> ISR 2 running
 Waiting for few seconds...
 De-initializations... Done.
 
