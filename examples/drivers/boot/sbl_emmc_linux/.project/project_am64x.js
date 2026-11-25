@@ -22,7 +22,6 @@ const libdirs_nortos = {
     common: [
         "${MCU_PLUS_SDK_PATH}/source/kernel/nortos/lib",
         "${MCU_PLUS_SDK_PATH}/source/drivers/lib",
-        "${MCU_PLUS_SDK_PATH}/source/sdl/lib",
     ],
 };
 
@@ -30,7 +29,6 @@ const libs_nortos_r5f = {
     common: [
         "nortos.am64x.r5f.ti-arm-clang.${ConfigName}.lib",
         "drivers.am64x.r5f.ti-arm-clang.${ConfigName}.lib",
-        "sdl.am64x.r5f.ti-arm-clang.${ConfigName}.lib",
     ],
 };
 
