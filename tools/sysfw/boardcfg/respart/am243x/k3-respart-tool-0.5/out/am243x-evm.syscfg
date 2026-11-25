@@ -1,13 +1,15 @@
 /**
  * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
  * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
- * @cliArgs --device "AM243x_ALV_beta" --package "ALV" --part "ALV" --product "K3-Respart-Tool@0.5"
- * @versions {"tool":"1.14.0+2667"}
+ * @cliArgs --device "AM243x_ALV_beta" --part "ALV" --package "ALV" --product "K3-Respart-Tool@0.5"
+ * @v2CliArgs --device "AM2434" --package "FCBGA (ALV)" --variant "AM2434-D" --product "K3-Respart-Tool@0.5"
+ * @versions {"tool":"1.26.2+4477"}
  */
 
 /**
  * Import the modules used in this configuration.
  */
+const ICSSG_0           = scripting.addModule("/modules/am243x/ICSSG_0");
 const M4_0              = scripting.addModule("/modules/am243x/M4_0");
 const MAIN_0_R5_0       = scripting.addModule("/modules/am243x/MAIN_0_R5_0");
 const MAIN_0_R5_1       = scripting.addModule("/modules/am243x/MAIN_0_R5_1");
@@ -42,10 +44,14 @@ const resourceSharing22 = resourceSharing.addInstance();
 const resourceSharing23 = resourceSharing.addInstance();
 const resourceSharing24 = resourceSharing.addInstance();
 const resourceSharing25 = resourceSharing.addInstance();
+const resourceSharing26 = resourceSharing.addInstance();
 
 /**
  * Write custom configuration values to the imported modules.
  */
+ICSSG_0.allocOrder                       = 7;
+ICSSG_0.Main_GPIO_Interrupt_Router_count = 12;
+
 M4_0.allocOrder                                          = 6;
 M4_0.Block_Copy_DMA_Block_copy_channels_count            = 1;
 M4_0.Packet_DMA_Free_Tx_channels_count                   = 1;
@@ -83,7 +89,6 @@ MAIN_0_R5_0.MCU_GPIO_Interrupt_Router_count                     = 4;
 MAIN_0_R5_0.DMASS_Interrupt_aggregator_Global_events_count      = 512;
 MAIN_0_R5_0.DMASS_Interrupt_aggregator_Virtual_interrupts_count = 14;
 MAIN_0_R5_0.Packet_DMA_Rings_for_ICSSG0_Rx_channel_count        = 64;
-MAIN_0_R5_0.Main_GPIO_Interrupt_Router_count                    = 8;
 
 MAIN_0_R5_1.allocOrder                                     = 2;
 MAIN_0_R5_1.Block_Copy_DMA_Block_copy_channels_count       = 6;
@@ -94,6 +99,7 @@ MAIN_0_R5_1.Packet_DMA_Free_Rx_channels_count              = 3;
 MAIN_0_R5_1.Packet_DMA_Rings_for_IPC_count                 = 2;
 MAIN_0_R5_1.Compare_event_Interrupt_Router_count           = 4;
 MAIN_0_R5_1.DMASS_Interrupt_aggregator_Global_events_count = 256;
+MAIN_0_R5_1.Main_GPIO_Interrupt_Router_count               = 8;
 
 MAIN_0_R5_3.allocOrder                                          = 3;
 MAIN_0_R5_3.Block_Copy_DMA_Block_copy_channels_count            = 2;
@@ -186,8 +192,8 @@ resourceSharing10.sharedToHostName   = "MAIN_0_R5_1";
 
 resourceSharing11.$name              = "modules_resourceSharing10";
 resourceSharing11.resourceName       = "Main GPIO Interrupt Router";
-resourceSharing11.sharedFromHostName = "MAIN_0_R5_0";
-resourceSharing11.sharedToHostName   = "MAIN_0_R5_1";
+resourceSharing11.sharedFromHostName = "MAIN_0_R5_1";
+resourceSharing11.sharedToHostName   = "MAIN_0_R5_0";
 
 resourceSharing12.$name              = "modules_resourceSharing11";
 resourceSharing12.resourceName       = "MCU GPIO Interrupt Router";
@@ -258,3 +264,8 @@ resourceSharing25.$name              = "modules_resourceSharing24";
 resourceSharing25.resourceName       = "Packet DMA SA2UL Rx channel2 flows";
 resourceSharing25.sharedFromHostName = "MAIN_0_R5_0";
 resourceSharing25.sharedToHostName   = "MAIN_0_R5_1";
+
+resourceSharing26.$name              = "modules_resourceSharing25";
+resourceSharing26.resourceName       = "Main GPIO Interrupt Router";
+resourceSharing26.sharedFromHostName = "ICSSG_0";
+resourceSharing26.sharedToHostName   = "MAIN_0_R5_0";

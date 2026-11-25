@@ -122,6 +122,14 @@ __attribute__(( aligned(128), section(".boardcfg_data") )) =
                     .allowed_priority = 0xAAAA,
                     .allowed_sched_priority = 0xAA
                 },
+                {
+                    .host_id = TISCI_HOST_ID_ICSSG_0,
+                    .allowed_atype = 0b101010,
+                    .allowed_qos   = 0xAAAA,
+                    .allowed_orderid = 0xAAAAAAAA,
+                    .allowed_priority = 0xAAAA,
+                    .allowed_sched_priority = 0xAA
+                },
             },
         },
         .resasg = {
@@ -129,7 +137,7 @@ __attribute__(( aligned(128), section(".boardcfg_data") )) =
                 .magic = TISCI_BOARDCFG_RM_RESASG_MAGIC_NUM,
                 .size = (uint16_t) sizeof(struct tisci_boardcfg_rm_resasg),
             },
-            .resasg_entries_size = 165 * sizeof(struct tisci_boardcfg_rm_resasg_entry),
+            .resasg_entries_size = 167 * sizeof(struct tisci_boardcfg_rm_resasg_entry),
         },
     },
     .resasg_entries = {
@@ -192,6 +200,18 @@ __attribute__(( aligned(128), section(".boardcfg_data") )) =
             .type = TISCI_RESASG_UTYPE (TISCI_DEV_MAIN_GPIOMUX_INTROUTER0, TISCI_RESASG_SUBTYPE_IR_OUTPUT),
             .start_resource = 14,
             .host_id = TISCI_HOST_ID_MAIN_1_R5_3,
+        },
+        {
+            .num_resource = 12,
+            .type = TISCI_RESASG_UTYPE (TISCI_DEV_MAIN_GPIOMUX_INTROUTER0, TISCI_RESASG_SUBTYPE_IR_OUTPUT),
+            .start_resource = 18,
+            .host_id = TISCI_HOST_ID_MAIN_0_R5_0,
+        },
+        {
+            .num_resource = 12,
+            .type = TISCI_RESASG_UTYPE (TISCI_DEV_MAIN_GPIOMUX_INTROUTER0, TISCI_RESASG_SUBTYPE_IR_OUTPUT),
+            .start_resource = 18,
+            .host_id = TISCI_HOST_ID_ICSSG_0,
         },
         {
             .num_resource = 4,
