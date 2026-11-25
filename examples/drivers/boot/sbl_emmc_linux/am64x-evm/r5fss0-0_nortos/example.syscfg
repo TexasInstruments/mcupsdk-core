@@ -15,6 +15,8 @@ const bootloader2     = bootloader.addInstance();
 const ddr             = scripting.addModule("/drivers/ddr/ddr", {}, false);
 const ddr1            = ddr.addInstance();
 const gtc             = scripting.addModule("/drivers/gtc/gtc");
+const mcu_pbist       = scripting.addModule("/drivers/mcu_pbist/mcu_pbist", {}, false);
+const mcu_pbist1      = mcu_pbist.addInstance();
 const debug_log       = scripting.addModule("/kernel/dpl/debug_log");
 const dpl_cfg         = scripting.addModule("/kernel/dpl/dpl_cfg");
 const mpu_armv7       = scripting.addModule("/kernel/dpl/mpu_armv7", {}, false);
@@ -50,6 +52,13 @@ bootloader2.bootMedia          = "EMMC";
 bootloader2.EMMCAppImageOffset = "0xA00000";
 
 ddr1.$name = "CONFIG_DDR0";
+
+mcu_pbist1.$name                = "CONFIG_MCU_PBIST0";
+mcu_pbist1.enableMcuPbist       = true;
+mcu_pbist1.SDL_PBIST_INST_MCU   = true;
+mcu_pbist1.SDL_PBIST_INST_R5F1  = true;
+mcu_pbist1.SDL_PBIST_INST_INFRA = true;
+mcu_pbist1.SDL_PBIST_INST_MPU   = true;
 
 const mmcsd              = scripting.addModule("/drivers/mmcsd/mmcsd", {}, false);
 const mmcsd1             = mmcsd.addInstance({}, false);
