@@ -91,7 +91,6 @@ LNK_FILES_common = \
 LIBS_PATH_common = \
 	-L${MCU_PLUS_SDK_PATH}/source/kernel/nortos/lib \
 	-L${MCU_PLUS_SDK_PATH}/source/drivers/lib \
-	-L${MCU_PLUS_SDK_PATH}/source/sdl/lib \
 	-L${CGT_GCC_ARMV7_PATH}/lib \
 
 LIBS_common = \
@@ -119,7 +118,6 @@ LIBS_NAME = \
 LIBS_PATH_NAME = \
 	${MCU_PLUS_SDK_PATH}/source/kernel/nortos/lib \
 	${MCU_PLUS_SDK_PATH}/source/drivers/lib \
-	${MCU_PLUS_SDK_PATH}/source/sdl/lib \
 	${CGT_GCC_ARMV7_PATH}/lib \
 
 FILES := $(FILES_common) $(FILES_$(PROFILE))
