@@ -19,6 +19,7 @@ During the switcing between GP to HS or vise versa, make sure to do clean build 
    -# \subpage EXAMPLES_DRIVERS_SBL_JTAG_UNIFLASH
    -# \subpage EXAMPLES_DRIVERS_SBL_DFU_UNIFLASH
    -# \subpage EXAMPLES_DRIVERS_SBL_DFU
+   -# \subpage EXAMPLES_DRIVERS_SBL_ENET_BOOTLOADER
    \cond SOC_AM64X
    -# \subpage EXAMPLES_DRIVERS_SBL_OSPI_LINUX
    -# \subpage EXAMPLES_DRIVERS_SBL_EMMC_LINUX

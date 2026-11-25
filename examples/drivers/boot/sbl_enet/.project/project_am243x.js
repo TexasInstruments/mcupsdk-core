@@ -109,7 +109,7 @@ const lnkfiles = {
 
 const syscfgfile = "../example.syscfg";
 
-const readmeDoxygenPageTag = "EXAMPLES_DRIVERS_SBL_OSPI_ENET";
+const readmeDoxygenPageTag = "EXAMPLES_DRIVERS_SBL_ENET_BOOTLOADER";
 
 const buildOptionCombos = [
     { device: device, cpu: "r5fss0-0", cgt: "ti-arm-clang", board: "am243x-evm", os: "nortos"},
