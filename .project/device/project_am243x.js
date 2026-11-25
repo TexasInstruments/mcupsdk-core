@@ -336,6 +336,7 @@ const example_file_list = [
     "test/drivers/uart/.project/project.js",
     "test/drivers/gp_timer/.project/project.js",
     "test/kernel/dpl/.project/project.js",
+    "test/kernel/dpl_timer/.project/project.js",
     "test/kernel/dpl/dpl_ut/nortos/common/ClockP_nortos/.project/project.js",
     "test/kernel/dpl/dpl_ut/nortos/common/HeapP_nortos/.project/project.js",
 	"test/kernel/dpl/dpl_ut/nortos/common/DebugP_memTraceLogWriter/.project/project.js",
