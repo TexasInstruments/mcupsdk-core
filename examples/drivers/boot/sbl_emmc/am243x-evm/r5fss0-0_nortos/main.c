@@ -121,6 +121,21 @@ int main(void)
     Bootloader_profileAddProfilePoint("Sciclient Get Version");
     if(SystemP_SUCCESS == status)
     {
+        /*
+         * Wait for completion of Positive PBIST tests
+         * that are started in System_init()
+         */
+        status = SDL_PBIST_completeAllTests();
+        DebugP_assert(status == SDL_PASS);
+        DebugP_log("PBIST Positive Tests completed ... \r\n");
+        Bootloader_profileAddProfilePoint("PBIST Positive Tests");
+        DebugP_log("PBIST Positive Tests passed ... \r\n");
+
+        status = App_runPbistTests(SDL_PBIST_NEG_TEST);
+        DebugP_assert(status == SDL_PASS);
+        DebugP_log("PBIST Negative Tests passed ... \r\n");
+        Bootloader_profileAddProfilePoint("PBIST Negative Tests");
+
         Bootloader_BootImageInfo bootImageInfo;
         Bootloader_Params bootParams;
         Bootloader_Handle bootHandle;
