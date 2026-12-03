@@ -31,6 +31,15 @@ NA
   - In both cases ISR's are still active
   - In RTOS case, actual sleep will be in the range of `sleep time - ClockP_ticksToUsec(1)` to `sleep time`. If you need to guarantee atleast minimum
     sleep of `sleep time`, you need to sleep for `sleep time + ClockP_ticksToUsec(1)`, i.e there will be a error on 1 OS tick at max.
+  - In FreeRTOS case, \ref ClockP_usleep does not sleep accurately, because it is based on OS ticks:
+    - If `sleep time` is one tick or more, only the whole number of ticks (`sleep time / ClockP_ticksToUsec(1)`, rounded down) is slept and the sub-tick remainder is dropped.
+      The sleep starts at an arbitrary point within the current tick, so the first tick is only partial and the sleep can return up to 1 OS tick earlier than requested.
+      E.g. with a 1000us tick, `ClockP_usleep(1900)` sleeps for 1 tick, which is anywhere between 0us and 1000us.
+    - If `sleep time` is less than one tick, the task busy-waits on the high resolution time and this is accurate, but the CPU is not released to other tasks.
+    - The sleep can also return later than requested if the task is delayed by ISRs or higher priority tasks.
+  - In FreeRTOS case, if precise sleep time is needed (sleep must never return earlier than requested), use `ClockP_usleep_precision` instead of \ref ClockP_usleep
+- `ClockP_usleep_precision` (FreeRTOS only) behaves like \ref ClockP_usleep but guarantees that the sleep never returns earlier than the requested time.
+  - The whole ticks are slept (task is 'pended' in RTOS case) and the remaining sub-tick duration is busy-waited on the high resolution time
 - When using multiple CPUs, make sure each CPU uses a different HW timer else the tick ISR will not trigger as expected.
 - Recommended value of tick period is 1ms or 1000us
 - Adding any module in SysConfig, automatically adds a clock module with a timer configured for 1ms. The default timer is chosen

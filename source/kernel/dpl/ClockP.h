@@ -275,8 +275,32 @@ uint64_t ClockP_getTimeUsec(void);
  * \note Actual sleep will be in the range of `usec - ClockP_ticksToUsec(1)`
  *       to `usec`. If you need to guarantee atleast minimum
  *       sleep of `usec`, you need to sleep for `usec + ClockP_ticksToUsec(1)`.
+ * \note In FreeRTOS case, this API does not sleep accurately. For `usec` of
+ *       one tick or more, only the whole ticks are slept (the sub-tick remainder
+ *       is dropped) and the sleep can return up to one tick earlier than
+ *       requested. For `usec` less than one tick, it busy-waits and is accurate.
+ *       If precise sleep time is needed, use
+ *       `ClockP_usleep_precision` instead.
  */
 void ClockP_usleep(uint32_t usec);
+
+#if defined (OS_FREERTOS) || defined (OS_FREERTOS_SMP) || defined (OS_FREERTOS_MPU)
+
+/**
+ * \brief Sleep for at least the user specified usecs (FreeRTOS only)
+ *
+ * Blocks the calling task for the whole number of ticks in the requested
+ * time (releasing the CPU in RTOS case) and then busy-waits, polling the
+ * high resolution time, for the remaining sub-tick duration.
+ *
+ * \param usec [in] Time to sleep in units of usecs
+ *
+ * \note Unlike \ref ClockP_usleep, the sleep is guaranteed to never return
+ *       earlier than `usec`, at the cost of a busy-wait of up to one tick.
+ */
+void ClockP_usleep_precision(uint32_t usec);
+
+#endif
 
 /**
  * \brief Sleep for user specified seconds
