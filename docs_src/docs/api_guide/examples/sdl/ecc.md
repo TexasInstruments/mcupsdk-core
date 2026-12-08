@@ -20,6 +20,9 @@ UC-0     | Single DED error on Main ESM for wrapper RAM ID type
 UC-1     | Single SEC error on Main ESM for wrapper RAM ID type
 UC-2     | Parity error injection on Main ESM for interconnect RAM ID type
 
+\cond SOC_AM64X || SOC_AM243X
+\note SDL also provides ECC-PRU example at path: examples/sdl/ecc/sdl_ecc_pru. This example demonstrates specifically the ECC aggregators of the PRU-ICSSG cores
+\endcond
 
 # Supported Combinations {#EXAMPLES_SDL_ECC_COMBOS}
 
