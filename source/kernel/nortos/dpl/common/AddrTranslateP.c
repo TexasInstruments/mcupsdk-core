@@ -115,11 +115,9 @@ void *AddrTranslateP_getLocalAddr(uint64_t systemAddr)
     {
         uint64_t startAddr, endAddr;
         uint32_t sizeMask;
-        uint32_t size = gAddrTranslateConfig.regionConfig[regionId].size;
 
         /* we assume gAddrTranslateConfig.regionConfig[] address and size is aligned */
-        DebugP_assertNoLog(size < 64U);
-        sizeMask = ( (uint32_t)( ((uint64_t)1U << size) - 1U) );
+        sizeMask = ( (uint32_t)( ((uint64_t)1U << gAddrTranslateConfig.regionConfig[regionId].size) - 1U) );
 
         startAddr = gAddrTranslateConfig.regionConfig[regionId].systemAddr;
 
@@ -137,10 +135,9 @@ void *AddrTranslateP_getLocalAddr(uint64_t systemAddr)
     if(found != 0U)
     {
         /* translate input address to output address */
-        uint64_t offset = systemAddr - gAddrTranslateConfig.regionConfig[regionId].systemAddr;
-        DebugP_assertNoLog(offset <= 0xFFFFFFFFU);
+        uint32_t offset = systemAddr - gAddrTranslateConfig.regionConfig[regionId].systemAddr;
 
-        localAddr = (void *) (gAddrTranslateConfig.regionConfig[regionId].localAddr + (uint32_t)offset);
+        localAddr = (void *) (gAddrTranslateConfig.regionConfig[regionId].localAddr + offset);
     }
     else
     {
