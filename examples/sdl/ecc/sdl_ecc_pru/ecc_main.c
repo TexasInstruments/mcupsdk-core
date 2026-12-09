@@ -116,24 +116,30 @@ int32_t SDL_ESM_applicationCallbackFunction(SDL_ESM_Inst esmInst,
         gMainEsmIntSrc = intSrc;
     }
 
-    /* Any additional customer specific actions can be added here */
-    retVal = SDL_ECC_getErrorInfo(eccmemtype, eccIntrSrc, &eccErrorInfo);
+    if (retVal == SDL_PASS)
+    {
+        /* Any additional customer specific actions can be added here */
+        retVal = SDL_ECC_getErrorInfo(eccmemtype, eccIntrSrc, &eccErrorInfo);
+    }
 
     if (retVal == SDL_PASS)
     {
         gEccRamId = eccErrorInfo.memSubType;
     }
 
-    if (eccErrorInfo.injectBitErrCnt != 0)
+    if (retVal == SDL_PASS)
     {
-        SDL_ECC_clearNIntrPending(eccmemtype, eccErrorInfo.memSubType, eccIntrSrc, SDL_ECC_AGGR_ERROR_SUBTYPE_INJECT, eccErrorInfo.injectBitErrCnt);
-    }
-    else
-    {
-        SDL_ECC_clearNIntrPending(eccmemtype, eccErrorInfo.memSubType, eccIntrSrc, SDL_ECC_AGGR_ERROR_SUBTYPE_NORMAL, eccErrorInfo.bitErrCnt);
-    }
+        if (eccErrorInfo.injectBitErrCnt != 0)
+        {
+            SDL_ECC_clearNIntrPending(eccmemtype, eccErrorInfo.memSubType, eccIntrSrc, SDL_ECC_AGGR_ERROR_SUBTYPE_INJECT, eccErrorInfo.injectBitErrCnt);
+        }
+        else
+        {
+            SDL_ECC_clearNIntrPending(eccmemtype, eccErrorInfo.memSubType, eccIntrSrc, SDL_ECC_AGGR_ERROR_SUBTYPE_NORMAL, eccErrorInfo.bitErrCnt);
+        }
 
-    retVal = SDL_ECC_ackIntr(eccmemtype, eccIntrSrc);
+        retVal = SDL_ECC_ackIntr(eccmemtype, eccIntrSrc);
+    }
     esmError = true;
     return retVal;
 }

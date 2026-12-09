@@ -99,37 +99,27 @@ int32_t SDL_ESM_applicationCallbackFunction(SDL_ESM_Inst esmInst,
     SDL_ECC_ErrorInfo_t eccErrorInfo;
     int32_t retVal;
 
-
-    DebugP_log("\r\n  ESM Call back function called : instType 0x%x, intType 0x%x, " \
-                "grpChannel 0x%x, index 0x%x, intSrc 0x%x \n",
-                esmInst, esmIntrType, grpChannel, index, intSrc);
-    DebugP_log("\r  Take action \n");
-    if(esmIntrType == 1u){
-        DebugP_log("\r High Priority Interrupt Executed\n");
-    }
-    else{
-        DebugP_log("\r Low Priority Interrupt Executed\n");
-    }
     retVal = SDL_ECC_getESMErrorInfo(esmInst, intSrc, &eccmemtype, &eccIntrSrc);
 
     /* Any additional customer specific actions can be added here */
-    retVal = SDL_ECC_getErrorInfo(eccmemtype, eccIntrSrc, &eccErrorInfo);
-
-    DebugP_log("\r\n  ECC Error Call back function called : eccMemType %d, errorSrc 0x%x, " \
-               "ramId %d, bitErrorOffset 0x%04x%04x, bitErrorGroup %d\n",
-               eccmemtype, eccIntrSrc, eccErrorInfo.memSubType, (uint32_t)(eccErrorInfo.bitErrorOffset >> 32),
-               (uint32_t)(eccErrorInfo.bitErrorOffset & 0x00000000FFFFFFFF), eccErrorInfo.bitErrorGroup);
-
-    if (eccErrorInfo.injectBitErrCnt != 0)
+    if (retVal == SDL_PASS)
     {
-        SDL_ECC_clearNIntrPending(eccmemtype, eccErrorInfo.memSubType, eccIntrSrc, SDL_ECC_AGGR_ERROR_SUBTYPE_INJECT, eccErrorInfo.injectBitErrCnt);
-    }
-    else
-    {
-        SDL_ECC_clearNIntrPending(eccmemtype, eccErrorInfo.memSubType, eccIntrSrc, SDL_ECC_AGGR_ERROR_SUBTYPE_NORMAL, eccErrorInfo.bitErrCnt);
+        retVal = SDL_ECC_getErrorInfo(eccmemtype, eccIntrSrc, &eccErrorInfo);
     }
 
-    retVal = SDL_ECC_ackIntr(eccmemtype, eccIntrSrc);
+    if (retVal == SDL_PASS)
+    {
+        if (eccErrorInfo.injectBitErrCnt != 0)
+        {
+            SDL_ECC_clearNIntrPending(eccmemtype, eccErrorInfo.memSubType, eccIntrSrc, SDL_ECC_AGGR_ERROR_SUBTYPE_INJECT, eccErrorInfo.injectBitErrCnt);
+        }
+        else
+        {
+            SDL_ECC_clearNIntrPending(eccmemtype, eccErrorInfo.memSubType, eccIntrSrc, SDL_ECC_AGGR_ERROR_SUBTYPE_NORMAL, eccErrorInfo.bitErrCnt);
+        }
+
+        retVal = SDL_ECC_ackIntr(eccmemtype, eccIntrSrc);
+    }
 
     esmError = true;
 
