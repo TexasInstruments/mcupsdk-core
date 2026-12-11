@@ -930,6 +930,11 @@ void test_freertos_run()
     /* Wait for ping & pong tasks to complete its tests */
     xSemaphoreTake(gSyncSem, portMAX_DELAY);
 
+#if (configGENERATE_RUN_TIME_STATS == 1)
+    /** Run Load Test
+     * TaskP_load APIs can be used only from privileged task. */
+    RUN_TEST(test_taskLoad, 1372, NULL);
+#endif
 #if defined(__ARM_ARCH_7R__)
     /** Run atomics test for R5F 
      * Creating multiple tasks and semaphore for atomics test can be done only from privileged task */
@@ -939,11 +944,6 @@ void test_freertos_run()
      * `taskENTER_CRITICAL` and `taskEXIT_CRITICAL` APIs can be used only from privileged task */
     test_freertos_critical_section_run();
 #endif
-#endif
-#if (configGENERATE_RUN_TIME_STATS == 1)
-    /** Run Load Test
-     * TaskP_load APIs can be used only from privileged task. */
-    RUN_TEST(test_taskLoad, 1372, NULL);
 #endif
 
     /* Destruct ping & pong tasks */
