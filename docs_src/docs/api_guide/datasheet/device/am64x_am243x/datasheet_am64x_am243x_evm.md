@@ -124,17 +124,17 @@ appimage is allocated in OCRAM, so it's limited. This is not the case in OSPI.
 
 Caching status                          | Cycles taken
 ----------------------------------------|-------------
-Code/Data fully cached                  |    24004
-Code/Data not cached                    |    47857
-Code/Data not cached 1 of 10 iterations |    26389
+Code/Data fully cached                  |    24072
+Code/Data not cached                    |    48041
+Code/Data not cached 1 of 10 iterations |    26471
 
 - MEMCPY operation
 
 Caching status                          | Cycles taken
 ----------------------------------------|-------------
-Code/Data fully cached                  |    1564
-Code/Data not cached                    |    3535
-Code/Data not cached 1 of 10 iterations |    1772
+Code/Data fully cached                  |    1563
+Code/Data not cached                    |    3952
+Code/Data not cached 1 of 10 iterations |    1808
 
 ### MCAN performance
 
@@ -146,7 +146,7 @@ Code/Data not cached 1 of 10 iterations |    1772
 
 Frame Type              | Arbitration BitRate(Mbps) | Data BitRate(Mbps)  | Arb Phase bits  | Data Phase bits | Throughput (Msg/Sec)
 ------------------------|---------------------------|---------------------|-----------------|-----------------|----------------------------
-CAN FD STANDARD FORMAT  | 1                         | 5                   |  27             | 538             | 6666
+CAN FD STANDARD FORMAT  | 1                         | 5                   |  27             | 538             | 6685
 CAN FD EXTENDED FORMAT  | 1                         | 5                   |  46             | 538             | 5780
 
 ### MCSPI performance
@@ -162,9 +162,9 @@ CAN FD EXTENDED FORMAT  | 1                         | 5                   |  46 
 
 Number of Words | Word Width (Bits)     | Polled mode Throughput / Transfer time  | Interrupt mode (Mbps) Throughput / Transfer time | Dma mode (Mbps) Throughput / Transfer time
 ----------------|-----------------------|-------------------------------|-------------------------------|-------------------------------
- 400		| 08			| 10.57 Mbps / 302.81 us 	| 23.57 Mbps / 135.76 us 	|  0.91 Mbps / 3502.12 us
- 200		| 16			| 21.55 Mbps / 148.51 us 	| 31.18 Mbps / 102.62 us 	|  0.95 Mbps / 3358.21 us
- 100		| 32			| 38.56 Mbps / 82.98 us 	| 37.16 Mbps / 86.12 us 	|  0.97 Mbps / 3286.31 us
+ 400		| 08			| 10.57 Mbps / 302.82 us 	| 23.53 Mbps / 136.02 us 	|  0.91 Mbps / 3502.58 us
+ 200		| 16			| 21.48 Mbps / 149.00 us 	| 31.10 Mbps / 102.89 us 	|  0.95 Mbps / 3358.72 us
+ 100		| 32			| 38.51 Mbps / 83.09 us 	| 37.05 Mbps / 86.38 us 	|  0.97 Mbps / 3286.80 us
 
 
 - Theoretically for 400 Bytes at 50MHz time required for clocks is 64us.
@@ -294,9 +294,9 @@ Local Core  | Remote Core | Average Message Latency (us)
 ------------|-------------|------------------------------
  r5f0-0	| m4f0-0	|  1.72
  r5f0-0	| r5f0-1	|  0.80
- r5f0-0	| r5f1-0	|  0.86
+ r5f0-0	| r5f1-0	|  0.87
  r5f0-0	| r5f1-1	|  0.92
- r5f0-0	| a530-0	|  1.03
+ r5f0-0	| a530-0	|  1.00
  r5f0-0	| a530-1	|  0.00
 
 
@@ -306,15 +306,15 @@ Local Core  | Remote Core | Average Message Latency (us)
 
 Local Core  | Remote Core | Message Size | Average Message Latency (us)
 ------------|-------------|--------------|------------------------------
- r5f0-0	| r5f0-1	| 32	| 8.609
- r5f0-0	| r5f0-1	| 64	| 11.141
- r5f0-0	| r5f0-1	| 112	| 14.970
- r5f0-0	| m4f0-0	| 32	| 17.766
- r5f0-0	| m4f0-0	| 64	| 23.682
- r5f0-0	| m4f0-0	| 112	| 32.675
- r5f0-0	| a530-0	| 32	| 7.873
- r5f0-0	| a530-0	| 64	| 9.296
- r5f0-0	| a530-0	| 112	| 11.473
+ r5f0-0	| r5f0-1	| 32	| 8.686
+ r5f0-0	| r5f0-1	| 64	| 11.237
+ r5f0-0	| r5f0-1	| 112	| 15.017
+ r5f0-0	| m4f0-0	| 32	| 17.895
+ r5f0-0	| m4f0-0	| 64	| 23.804
+ r5f0-0	| m4f0-0	| 112	| 32.813
+ r5f0-0	| a530-0	| 32	| 7.536
+ r5f0-0	| a530-0	| 64	| 8.935
+ r5f0-0	| a530-0	| 112	| 11.129
 
 ### MATHLIB
 
@@ -325,14 +325,14 @@ Local Core  | Remote Core | Message Size | Average Message Latency (us)
 - The max error for each operation between the optimized Mathlib mcusdk functions and the compiler mathlib version is printed
 Function	| Err		| Max Cycles Mathlib (mcusdk) 	| avg cycles Mathlib (mcusdk) 	| max cycles mathlib (clang) 	| avg cycles mathlib (clang) 	|
 ----------------|---------------|-----------------------|-----------------------|-----------------------|-----------------------|
-sin 		|0.0000007150	| 52			| 52.203999 		| 765			| 278.556000		|
-cos  		|0.0000002870	| 66			| 66.015999 		| 971			| 280.813995		|
-sincos sin  	|0.0000001790	| 79			| 79.103996 		| 467			| 275.118011		|
+sin 		|0.0000007150	| 52			| 52.358002 		| 714			| 278.441986		|
+cos  		|0.0000002870	| 66			| 66.015999 		| 938			| 280.574005		|
+sincos sin  	|0.0000001790	| 79			| 79.103996 		| 467			| 275.119995		|
 sincos cos	|0.0000001900	|			|			|			|			|
-asin 		|0.0000003430	| 74			| 74.000000 		| 1225			| 431.264008		|
-acos 		|0.0000004770	| 76			| 76.096001 		| 565			| 384.160004		|
-atan 		|0.0000005360	| 80			| 80.001999 		| 652			| 372.014008		|
-atan2 		|0.0000007150	| 117			| 104.702003 		| 608			| 480.313995		|
+asin 		|0.0000003430	| 74			| 74.000000 		| 1214			| 431.470001		|
+acos 		|0.0000004770	| 76			| 76.094002 		| 1099			| 385.604004		|
+atan 		|0.0000005360	| 80			| 80.001999 		| 652			| 372.071991		|
+atan2 		|0.0000007150	| 117			| 104.806000 		| 609			| 480.350006		|
 
 ### SA2UL
 
@@ -344,8 +344,8 @@ atan2 		|0.0000007150	| 117			| 104.702003 		| 608			| 480.313995		|
 - OS used                   : nortos
 | ECDSA            | Sign/sec  | Verify/sec  | Sign and verify/sec |
 |------------------|-----------|-------------|---------------------|
-| 2048 | 631 | 8771 | 589 |
-| 4096 | 97 | 2770 | 94 |
+| 2048 | 632 | 8849 | 590 |
+| 4096 | 97 | 2785 | 94 |
 
 ### SHA
 
@@ -356,20 +356,20 @@ atan2 		|0.0000007150	| 117			| 104.702003 		| 608			| 480.313995		|
 - CPU with operating speed  : R5F with 800MHZ
 | SHA | Size | Performance (Mbps) |
 |-----|------|-------------|
-| 512 | 32.00 KB | 2036.504885 |
-| 512 | 16.00 KB | 1803.412218 |
-| 512 | 8.00 KB | 1394.679719 |
-| 512 | 4.00 KB | 946.299906 |
-| 512 | 2.00 KB | 570.995426 |
-| 512 | 1024.00 B | 328.303777 |
-| 512 | 512.00 B | 173.983222 |
-| 256 | 32.00 KB | 1575.656852 |
-| 256 | 16.00 KB | 1400.136198 |
-| 256 | 8.00 KB | 1139.211681 |
-| 256 | 4.00 KB | 821.278862 |
-| 256 | 2.00 KB | 529.284445 |
-| 256 | 1024.00 B | 311.187085 |
-| 256 | 512.00 B | 168.942050 |
+| 512 | 32.00 KB | 2041.023844 |
+| 512 | 16.00 KB | 1798.802601 |
+| 512 | 8.00 KB | 1387.409034 |
+| 512 | 4.00 KB | 950.141356 |
+| 512 | 2.00 KB | 583.086436 |
+| 512 | 1024.00 B | 332.974291 |
+| 512 | 512.00 B | 178.368080 |
+| 256 | 32.00 KB | 1581.992094 |
+| 256 | 16.00 KB | 1409.130125 |
+| 256 | 8.00 KB | 1145.058641 |
+| 256 | 4.00 KB | 832.467450 |
+| 256 | 2.00 KB | 539.413145 |
+| 256 | 1024.00 B | 319.625439 |
+| 256 | 512.00 B | 172.281809 |
 
 ### PKA ECDSA
 
@@ -379,7 +379,7 @@ atan2 		|0.0000007150	| 117			| 104.702003 		| 608			| 480.313995		|
 - OS used                   : nortos
 | ECDSA            | Sign/sec  | Verify/sec  | Sign and verify/sec |
 |------------------|-----------|-------------|---------------------|
-| 256 | 1135 | 693 | 430 |
+| 256 | 1136 | 693 | 430 |
 | 384 | 585 | 349 | 218 |
 
 ### AES
@@ -391,48 +391,48 @@ atan2 		|0.0000007150	| 117			| 104.702003 		| 608			| 480.313995		|
 - CPU with operating speed  : R5F with 800MHZ
 | Key Length | operation  | Size | Performance (Mbps) |
 |-------------|------------|------|-------------|
-| 128 | GHASH generation | 0.03 MB | 11004.050792 |
-| 128 | Encryption | 0.03 MB | 959.154066 |
-| 128 | Decryption | 0.03 MB | 1222.080942 |
-| 128 | GHASH generation | 0.02 MB | 7113.812754 |
-| 128 | Encryption | 0.02 MB | 884.836927 |
-| 128 | Decryption | 0.02 MB | 1131.564975 |
-| 128 | GHASH generation | 0.01 MB | 3634.326910 |
-| 128 | Encryption | 0.01 MB | 780.097607 |
-| 128 | Decryption | 0.01 MB | 974.947932 |
-| 128 | GHASH generation | 0.00 MB | 1908.861866 |
-| 128 | Encryption | 0.00 MB | 645.468200 |
-| 128 | Decryption | 0.00 MB | 782.753061 |
-| 128 | GHASH generation | 0.00 MB | 976.909890 |
-| 128 | Encryption | 0.00 MB | 478.557085 |
-| 128 | Decryption | 0.00 MB | 555.884473 |
-| 128 | GHASH generation | 1024.00 B | 488.709918 |
-| 128 | Encryption | 1024.00 B | 310.995112 |
-| 128 | Decryption | 1024.00 B | 352.211533 |
-| 128 | GHASH generation | 512.00 B | 248.204817 |
-| 128 | Encryption | 512.00 B | 188.192051 |
-| 128 | Decryption | 512.00 B | 201.376598 |
-| 256 | GHASH generation | 0.03 MB | 14435.242291 |
-| 256 | Encryption | 0.03 MB | 865.894011 |
-| 256 | Decryption | 0.03 MB | 1061.951276 |
-| 256 | GHASH generation | 0.02 MB | 7234.552229 |
-| 256 | Encryption | 0.02 MB | 794.959933 |
-| 256 | Decryption | 0.02 MB | 993.082547 |
-| 256 | GHASH generation | 0.01 MB | 3655.103179 |
-| 256 | Encryption | 0.01 MB | 708.372853 |
-| 256 | Decryption | 0.01 MB | 870.303111 |
-| 256 | GHASH generation | 0.00 MB | 1863.538779 |
-| 256 | Encryption | 0.00 MB | 593.126230 |
-| 256 | Decryption | 0.00 MB | 713.258782 |
-| 256 | GHASH generation | 0.00 MB | 988.625735 |
-| 256 | Encryption | 0.00 MB | 448.784496 |
-| 256 | Decryption | 0.00 MB | 522.032818 |
-| 256 | GHASH generation | 1024.00 B | 502.885206 |
-| 256 | Encryption | 1024.00 B | 298.882656 |
-| 256 | Decryption | 1024.00 B | 336.237238 |
-| 256 | GHASH generation | 512.00 B | 245.361288 |
-| 256 | Encryption | 512.00 B | 177.826016 |
-| 256 | Decryption | 512.00 B | 195.117304 |
+| 128 | GHASH generation | 0.03 MB | 11400.043488 |
+| 128 | Encryption | 0.03 MB | 968.089074 |
+| 128 | Decryption | 0.03 MB | 1225.960178 |
+| 128 | GHASH generation | 0.02 MB | 7187.935289 |
+| 128 | Encryption | 0.02 MB | 894.895582 |
+| 128 | Decryption | 0.02 MB | 1136.175100 |
+| 128 | GHASH generation | 0.01 MB | 3714.139983 |
+| 128 | Encryption | 0.01 MB | 789.959168 |
+| 128 | Decryption | 0.01 MB | 995.382746 |
+| 128 | GHASH generation | 0.00 MB | 1964.655625 |
+| 128 | Encryption | 0.00 MB | 654.264108 |
+| 128 | Decryption | 0.00 MB | 801.247058 |
+| 128 | GHASH generation | 0.00 MB | 1045.481375 |
+| 128 | Encryption | 0.00 MB | 489.805680 |
+| 128 | Decryption | 0.00 MB | 568.370843 |
+| 128 | GHASH generation | 1024.00 B | 517.008520 |
+| 128 | Encryption | 1024.00 B | 327.729159 |
+| 128 | Decryption | 1024.00 B | 364.737311 |
+| 128 | GHASH generation | 512.00 B | 258.280129 |
+| 128 | Encryption | 512.00 B | 189.563809 |
+| 128 | Decryption | 512.00 B | 209.916720 |
+| 256 | GHASH generation | 0.03 MB | 15048.450057 |
+| 256 | Encryption | 0.03 MB | 868.598125 |
+| 256 | Decryption | 0.03 MB | 1065.777651 |
+| 256 | GHASH generation | 0.02 MB | 7449.918295 |
+| 256 | Encryption | 0.02 MB | 798.665560 |
+| 256 | Decryption | 0.02 MB | 998.700878 |
+| 256 | GHASH generation | 0.01 MB | 3826.081880 |
+| 256 | Encryption | 0.01 MB | 718.921661 |
+| 256 | Decryption | 0.01 MB | 883.041113 |
+| 256 | GHASH generation | 0.00 MB | 1973.975904 |
+| 256 | Encryption | 0.00 MB | 604.255123 |
+| 256 | Decryption | 0.00 MB | 724.555003 |
+| 256 | GHASH generation | 0.00 MB | 1048.659893 |
+| 256 | Encryption | 0.00 MB | 461.082773 |
+| 256 | Decryption | 0.00 MB | 533.637326 |
+| 256 | GHASH generation | 1024.00 B | 515.584926 |
+| 256 | Encryption | 1024.00 B | 308.462769 |
+| 256 | Decryption | 1024.00 B | 343.282175 |
+| 256 | GHASH generation | 512.00 B | 256.701919 |
+| 256 | Encryption | 512.00 B | 185.339367 |
+| 256 | Decryption | 512.00 B | 199.731805 |
 
 ### RSA ENCRYPT DECRYPT
 
@@ -443,10 +443,10 @@ atan2 		|0.0000007150	| 117			| 104.702003 		| 608			| 480.313995		|
 - Software/Application used : test_sa2ul_rsa
 | Key Length | operation  | Size | Performance(Mbps) |
 |-------------|------------|------|-------------|
-| 2048 | Encryption | 256.00 B | 0.263871 |
-| 2048 | Decryption | 256.00 B | 1.294870 |
-| 4096 | Encryption | 512.00 B | 0.512152 |
-| 4096 | Decryption | 512.00 B | 0.400639 |
+| 2048 | Encryption | 256.00 B | 0.486405 |
+| 2048 | Decryption | 256.00 B | 1.295306 |
+| 4096 | Encryption | 512.00 B | 0.555093 |
+| 4096 | Decryption | 512.00 B | 0.400667 |
 
 ### USB
 
