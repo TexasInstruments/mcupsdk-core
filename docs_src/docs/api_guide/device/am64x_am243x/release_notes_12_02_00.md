@@ -320,6 +320,21 @@ Benchmark demo              | 4xR5F's        | YES               | NORTOS       
     <td> -
 </tr>
 <tr>
+    <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-409, EXT_SITMPUSW-409}
+    <td> AM64x/AM243x: OSPI flash XIP application failure
+    <td> -
+</tr>
+<tr>
+    <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-347, EXT_SITMPUSW-347}
+    <td> QoS DDR docs are wrong
+    <td> -
+</tr>
+<tr>
+    <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-153, EXT_SITMPUSW-153}
+    <td> MCU+ SDK CCS Project Build Generates Invalid/Redundant Boot Image Files
+    <td> Build
+</tr>
+<tr>
     <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-406, EXT_SITMPUSW-406}
     <td> Last Byte not being transferred over the Ethernet
     <td> CPSW
@@ -328,6 +343,16 @@ Benchmark demo              | 4xR5F's        | YES               | NORTOS       
     <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-404, EXT_SITMPUSW-404}
     <td> Ciphertext is not matched in the AES examples
     <td> Crypto
+</tr>
+<tr>
+    <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-322, EXT_SITMPUSW-322}
+    <td> IV is set incorrectly in the SA2UL driver
+    <td> Crypto
+</tr>
+<tr>
+    <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-354, EXT_SITMPUSW-354}
+    <td> Udma_defaultVirtToPhyFxn does not takes the compiler dependency into account
+    <td> DMA
 </tr>
 <tr>
     <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-351, EXT_SITMPUSW-351}
@@ -340,6 +365,16 @@ Benchmark demo              | 4xR5F's        | YES               | NORTOS       
     <td> Flash
 </tr>
 <tr>
+    <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-348, EXT_SITMPUSW-348}
+    <td> PRIMASK Implementation based critical sections
+    <td> FreeRTOS
+</tr>
+<tr>
+    <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-86, EXT_SITMPUSW-86}
+    <td> The configurations of GPIO interrupt routers are based on banks rather than individual pins.
+    <td> GPIO
+</tr>
+<tr>
     <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-386, EXT_SITMPUSW-386}
     <td> [AM64x,AM243x : I2C] I2C_lld_recoverBus having bitwise calculation error
     <td> I2C
@@ -350,6 +385,11 @@ Benchmark demo              | 4xR5F's        | YES               | NORTOS       
     <td> IPC
 </tr>
 <tr>
+    <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-262, EXT_SITMPUSW-262}
+    <td> mmcsd_raw_io_emmc_lld example is not working
+    <td> MMCSD
+</tr>
+<tr>
     <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-396, EXT_SITMPUSW-396}
     <td> SBL memory layout on AM243x-lp
     <td> SBL
@@ -358,11 +398,6 @@ Benchmark demo              | 4xR5F's        | YES               | NORTOS       
     <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-384, EXT_SITMPUSW-384}
     <td> UART: UART_EFR2_TIMEOUT_BEHAVE_MASK is set incorrectly to 6h
     <td> UART
-</tr>
-<tr>
-    <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-409, EXT_SITMPUSW-409}
-    <td> OSPI flash XIP application fails on AM64x and AM243x. Fixed by enabling the `Flash_quirkOSPIEarlyFixup` boot quirks function and flash init at boot in the ospi_flash_xip example SysConfig
-    <td> OSPI
 </tr>
 </table>
 
@@ -413,6 +448,21 @@ Benchmark demo              | 4xR5F's        | YES               | NORTOS       
     <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-370, EXT_SITMPUSW-370}
     <td> ICSSG-specific documentation sections not rendering in ENET LLD documentation
     <td> CPSW
+</tr>
+<tr>
+    <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-24, EXT_SITMPUSW-24}
+    <td> [SA2UL][PKA] ECDSA Sign/verify not working with P-521 and BrainPool P-512R1 Curves
+    <td> Crypto
+</tr>
+<tr>
+    <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-346, EXT_SITMPUSW-346}
+    <td> ENET-ICSS: Low Tx throughput for TCP iperf bidirectional tests
+    <td> ENET_ICSS
+</tr>
+<tr>
+    <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-81, EXT_SITMPUSW-81}
+    <td> MCU+ SDK: EPWM_tbTimebaseClkCfg does not choose the optimal pre-scaler combination
+    <td> EPWM
 </tr>
 <tr>
     <td> \htmllink{https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-365, EXT_SITMPUSW-365}
