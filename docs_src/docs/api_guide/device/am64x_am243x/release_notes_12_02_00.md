@@ -29,6 +29,7 @@ Feature                                                                         
  Software Bill of Materials report in SPDX format                                            | Documentation
  Software test of PBIST for PRU-ICSS diagnostics                                             | SDL
  ECC self-test support for PRU-ICSS memory ECC aggregators                                   | SDL
+ Ethernet Secondary Bootloader on CPSW                                                       | CPSW
 \endcond
 
 \cond SOC_AM243X
@@ -42,6 +43,7 @@ Feature                                                                         
  Software Bill of Materials report in SPDX format                                            | Documentation
  Software test of PBIST for PRU-ICSS diagnostics                                             | SDL
  ECC self-test support for PRU-ICSS memory ECC aggregators                                   | SDL
+ Ethernet Secondary Bootloader on CPSW                                                       | CPSW
 \endcond
 
 ## Device and Validation Information
@@ -554,3 +556,4 @@ Crypto       |  When signing an application image with a key from a KEYRING, use
 Crypto       |  `SA2UL_ContextParams` now includes `cmacSubkey`, changing its size and the layout of `SA2UL_ContextObject`. Rebuild applications and libraries using these structures. For CMAC, provide the appropriate subkey in `cmacSubkey`.   |   <= 12.01.00  | >= 12.02.00
 McSPI        |  `MCSPI_transferCancel()` now returns failure when the handle is NULL or there is no active transaction. Applications relying on the previous success return should handle the failure.   |   <= 12.01.00  | >= 12.02.00
 DPL          |  The FreeRTOS-only `ClockP_usleep_precision()` API is available for sleeps that must not return early. Existing `ClockP_usleep()` behavior is unchanged.   |   <= 12.01.00  | >= 12.02.00
+CPSW         | `CpswCpts_HwPushNotifyCb` function pointer type has changed from `typedef void (*CpswCpts_HwPushNotifyCb)(void *hwPushNotifyCbArg, CpswCpts_HwPush hwPushNum);` to `typedef void (*CpswCpts_HwPushNotifyCb)(void *hwPushNotifyCbArg, CpswCpts_HwPush hwPushNum, uint64_t tsVal);` |   <= 12.01.00  | >= 12.02.00
